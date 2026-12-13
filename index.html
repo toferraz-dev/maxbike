@@ -7,26 +7,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Renato Bicicleta">
-<meta name="theme-color" content="#173d2a">
-<title>Renato Bicicleta na Selva</title>
-<meta name="claude:search" content="Jogo de plataforma 2D na selva para celular, com 9 fases e uma intro animada. O herói junta bicicletinhas e enfrenta peças de bicicleta que ganharam vida. O jogador corre, pula, se agarra em cipós e balança sobre rios, apaga tocos de árvore pegando fogo com um toque, pega bicicletinhas, pisa em correntes, catracas, pinhões e guidões, desvia de pneus que pulam da água, anda de jangada e chega ao totem no fim de cada fase. Feito para o celular deitado, com a selva em camadas em cima e uma faixa de botões de toque embaixo; também funciona no teclado do computador. Também conhecido como jogo de cipó, jungle platformer ou jogo de aventura na floresta.">
+<meta name="theme-color" content="#121a2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Renato Bicicleta - MaxBike</title>
+<meta name="claude:search" content="Renato Bicicleta - MaxBike: jogo de plataforma 2D na cidade para celular deitado, com 9 fases e uma intro animada. O Renato, de camisa social de manga curta, junta bicicletinhas, se pendura em cabos, pula andaimes, atravessa canais de balsa, apaga tocos de árvore pegando fogo com um toque e enfrenta peças de bicicleta que ganharam vida: correntes, catracas, pinhões, guidões e pneus. Fala frases zoando o Sérgio cachaceiro. Abre em tela cheia no Android e pode ser instalado na tela de início do iPhone">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--leaf:#2f8f4e;--deep:#0f2e20;--sun:#ffd25a;--ink:#fff8e6;--berry:#e8503a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;background:#0f2e20;overscroll-behavior:none}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#121a2a;overscroll-behavior:none}
 body{position:fixed;inset:0;touch-action:none;font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
 canvas{position:absolute;left:0;top:0;display:block;touch-action:none}
 :root{--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--bs:62px}
 body.rot{--sl:env(safe-area-inset-top);--sr:env(safe-area-inset-bottom);--st:env(safe-area-inset-right);--sb:env(safe-area-inset-left)}
 #stage{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0}
-#pad{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px calc(var(--sr) + 14px) calc(var(--sb) + 6px) calc(var(--sl) + 14px);background:linear-gradient(#3d2815,#1e1309);border-top:3px solid #7a4f26}
+#pad{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px calc(var(--sr) + 14px) calc(var(--sb) + 6px) calc(var(--sl) + 14px);background:linear-gradient(#3a3f48,#1c1f25);border-top:3px solid #f2c230}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #hud{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
-#hud .pill{display:flex;align-items:center;gap:6px;background:rgba(10,30,20,.55);border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px}
+#hud .pill{display:flex;align-items:center;gap:6px;background:rgba(12,18,32,.6);border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px}
 #lv{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Lilita One',Nunito,sans-serif;font-size:16px;text-shadow:0 2px 0 rgba(0,0,0,.35);opacity:.9}
-#hud button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,30,20,.55);display:grid;place-items:center}
+#hud button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(12,18,32,.6);display:grid;place-items:center}
 #hud svg{display:block}
 .b{flex:none;width:var(--bs);height:var(--bs);border-radius:50%;background:rgba(255,248,230,.12);border:2px solid rgba(255,248,230,.35);display:grid;place-items:center;transition:background .08s,transform .08s}
 .b.on{background:rgba(255,210,90,.45);transform:scale(.94)}
@@ -34,9 +37,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #bj span{font-family:'Lilita One',sans-serif;font-size:14px;margin-top:-6px}
 #bj div{display:grid;place-items:center}
 .hide{display:none!important}
-.ov{position:absolute;inset:0;display:grid;place-items:center;padding:calc(var(--st) + 10px) calc(var(--sr) + 14px) calc(var(--sb) + 10px) calc(var(--sl) + 14px);background:rgba(8,26,18,.55);overflow:auto;touch-action:pan-y}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:calc(var(--st) + 10px) calc(var(--sr) + 14px) calc(var(--sb) + 10px) calc(var(--sl) + 14px);background:rgba(10,16,30,.55);overflow:auto;touch-action:pan-y}
 .ov>*{margin:auto}
-.card{width:min(560px,100%);background:linear-gradient(160deg,#1f5a37,#123825);border:3px solid #6cbf5d;border-radius:22px;padding:20px 22px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.card{width:min(560px,100%);background:linear-gradient(160deg,#2b3d5c,#172238);border:3px solid #f2c230;border-radius:22px;padding:20px 22px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.25)}
 h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05;color:var(--sun);text-shadow:0 3px 0 #7a3b12}
 h1{font-size:clamp(32px,7vw,48px)}
 h2{font-size:clamp(28px,6vw,38px)}
@@ -46,7 +49,7 @@ h2{font-size:clamp(28px,6vw,38px)}
 .lvls .btn small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn{min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:var(--sun);color:#3b1d06;font-family:'Lilita One',sans-serif;font-size:18px;box-shadow:0 4px 0 #b9791d}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b9791d}
-.btn.alt{background:#e8f3df;color:#173d2a;box-shadow:0 4px 0 #8fb08a}
+.btn.alt{background:#e6edf7;color:#1c2a44;box-shadow:0 4px 0 #8a9ab3}
 .btn:disabled{opacity:.4}
 .btn small{display:block;font-family:Nunito,sans-serif;font-size:12px;font-weight:800;opacity:.75}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px;text-align:left;font-size:14px}
@@ -59,8 +62,13 @@ h2{font-size:clamp(28px,6vw,38px)}
 .card.wide{width:min(860px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 20px;align-items:center}
 .card.wide .how{grid-template-columns:1fr;margin-top:0}
 body.intro #pad{visibility:hidden}
-#skip{position:absolute;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px);min-height:44px;padding:8px 18px;border-radius:14px;border:2px solid rgba(255,248,230,.5);background:rgba(10,30,20,.6);color:var(--ink);font-family:'Lilita One',sans-serif;font-size:17px}
-#rotHint{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(8,26,18,.92);text-align:center;padding:24px}
+#fsB{display:inline-flex;align-items:center;gap:8px}
+#iosHint{margin-top:10px;background:rgba(242,194,48,.14);border:2px solid rgba(242,194,48,.55);border-radius:14px;padding:8px 12px;font-size:14px;text-align:left;display:flex;gap:10px;align-items:center}
+#iosHint p{margin:0;max-width:none;font-size:14px}
+#iosHint button{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
+body.app #fsB{display:none!important}
+#skip{position:absolute;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px);min-height:44px;padding:8px 18px;border-radius:14px;border:2px solid rgba(255,248,230,.5);background:rgba(12,18,32,.6);color:var(--ink);font-family:'Lilita One',sans-serif;font-size:17px}
+#rotHint{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(10,16,30,.92);text-align:center;padding:24px}
 #rotHint b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;color:var(--sun);margin:14px 0 6px}
 @keyframes tilt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #rotHint svg{animation:tilt 2s ease-in-out infinite alternate}
@@ -88,17 +96,18 @@ body.intro #pad{visibility:hidden}
 <div id="sTitle" class="ov">
   <div class="card wide">
     <div>
-    <h1>Renato Bicicleta na Selva</h1>
-    <p>A bicicleta do Renato voou em pedaços e as peças ganharam vida. Junte as bicicletinhas, apague os tocos em chamas e chegue ao totem. São 9 fases, com 5 vidas em cada.</p>
+    <h1>Renato Bicicleta - MaxBike</h1>
+    <p>A bicicleta do Renato voou em pedaços no meio da cidade e as peças ganharam vida. Junte as bicicletinhas, apague os tocos em chamas e chegue à loja MaxBike. São 9 fases, com 5 vidas em cada.</p>
     <div class="lvls" id="lvls"></div>
-    <div class="row" style="margin-top:10px"><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
+    <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
       <div><b>Correr:</b> setas na esquerda.</div>
       <div><b>Pular:</b> botão grande na direita. Segure para pular mais alto.</div>
-      <div><b>Cipó:</b> pule num cipó para se agarrar. Use as setas para balançar e aperte Pular para se soltar.</div>
+      <div><b>Cabo:</b> pule num cabo pendurado para se agarrar. Use as setas para balançar e aperte Pular para se soltar.</div>
       <div><b>Fogo:</b> chegue perto de um toco pegando fogo e toque nas chamas para apagar. Não dá para pular por cima.</div>
-      <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do rio e use as jangadas para atravessar.</div>
+      <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
   </div>
 </div>
@@ -117,7 +126,7 @@ body.intro #pad{visibility:hidden}
 <div id="sOver" class="ov hide">
   <div class="card">
     <h2>Acabaram as vidas</h2>
-    <p>A selva venceu desta vez. Cada fase dá 5 vidas, e as bandeiras guardam seu progresso dentro da fase.</p>
+    <p>A cidade venceu desta vez. Cada fase dá 5 vidas, e as bandeiras guardam seu progresso dentro da fase.</p>
     <div class="row">
       <button class="btn" id="bRetry">Tentar de novo</button>
       <button class="btn alt" id="bMenu3">Menu</button>
@@ -178,6 +187,26 @@ function resize(){
 }
 $('rotHint').addEventListener('click',()=>{rotSeen=true;$('rotHint').classList.add('hide');audio()});
 addEventListener('resize',resize);
+try{visualViewport&&visualViewport.addEventListener('resize',()=>setTimeout(resize,50))}catch(e){}
+document.addEventListener('fullscreenchange',()=>setTimeout(resize,100));
+document.addEventListener('webkitfullscreenchange',()=>setTimeout(resize,100));
+const isApp=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+document.body.classList.toggle('app',isApp);
+const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const de=document.documentElement,fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(de.requestFullscreen||de.webkitRequestFullscreen);
+const inFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function goFull(){
+  if(isApp||!fsOK||inFs())return;
+  try{const pr=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});
+    const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
+    if(pr&&pr.then)pr.then(lock).catch(()=>{});else lock();
+  }catch(e){}
+}
+if(fsOK&&!isApp)$('fsB').classList.remove('hide');
+$('fsB').onclick=()=>{audio();goFull()};
+let iosSeen=false;try{iosSeen=localStorage.getItem('maxbike-ios-dica')==='1'}catch(e){}
+if(isIOS&&!isApp&&!fsOK&&!iosSeen)$('iosHint').classList.remove('hide');
+$('iosOk').onclick=()=>{$('iosHint').classList.add('hide');try{localStorage.setItem('maxbike-ios-dica','1')}catch(e){}};
 try{document.fonts.ready.then(resize)}catch(e){}
 addEventListener('orientationchange',()=>setTimeout(resize,200));
 resize();
@@ -216,18 +245,18 @@ function mk(w,name,pal){
   return L;
 }
 const PAL=[
-  {sky:['#fff1b8','#a8dc8a','#3f9a5c'],far:'#5aa86a',mid:'#2f7d4c',near:'#1d5a36',ray:.18},
-  {sky:['#d9f4ff','#8fd3b0','#2f8a63'],far:'#4f9f78',mid:'#2a7253',near:'#174d36',ray:.14},
-  {sky:['#ffd08a','#f08a5d','#7a3d5c'],far:'#8a4a5e',mid:'#5a2f4a',near:'#3a1f33',ray:.22},
-  {sky:['#1a1424','#2a2036','#1c1826'],far:'#2e2638',mid:'#241e2e',near:'#17131f',ray:0},
-  {sky:['#e6fbff','#9ee0d0','#2c8a7a'],far:'#4aa79a',mid:'#24776a',near:'#124b42',ray:.12},
-  {sky:['#ffc27a','#e5603a','#5a1f2a'],far:'#8a3a34',mid:'#5c2426',near:'#3a1518',ray:.2},
-  {sky:['#c9f0ff','#9fd8f2','#7ab8d8'],far:'#8fc9a0',mid:'#5aa070',near:'#3d7a50',ray:.25},
-  {sky:['#d8b4ff','#8a72d6','#2e2d63'],far:'#5a4f9a',mid:'#3a3577',near:'#211f4a',ray:.1,night:true},
-  {sky:['#ffeaa8','#ffb44f','#7a4a24'],far:'#b0773a',mid:'#7d5226',near:'#4a3014',ray:.25}
+  {sky:['#fff1c4','#bfe3f5','#8fc1e3'],far:'#a9bdd3',mid:'#7189a6',near:'#3f4f66',ray:.14},
+  {sky:['#e4f6ff','#a6d8f2','#6fb0d8'],far:'#9fb8cf',mid:'#6a86a3',near:'#3a4c63',ray:.1},
+  {sky:['#ffd08a','#f08a5d','#7a3d5c'],far:'#9a5a6e',mid:'#5e3552',near:'#3a1f33',ray:.18},
+  {sky:['#1a1a24','#22222e','#16161f'],far:'#2c2c38',mid:'#24242f',near:'#17171f',ray:0},
+  {sky:['#eefbff','#b5e2f0','#7cc0d8'],far:'#a7c3cf',mid:'#6e93a3',near:'#3d5a66',ray:.1},
+  {sky:['#ffc27a','#e5603a','#5a1f2a'],far:'#94473e',mid:'#5c2a2a',near:'#3a1518',ray:.16},
+  {sky:['#d6f2ff','#a3d6f2','#78b4de'],far:'#a9c0d6',mid:'#7690ad',near:'#41536b',ray:.18},
+  {sky:['#3b3a78','#2a2a5e','#141632'],far:'#3a3e6e',mid:'#272a52',near:'#161833',ray:0,night:true},
+  {sky:['#ffeaa8','#ffb44f','#7a4a24'],far:'#b98a56',mid:'#7d5a3a',near:'#4a3420',ray:.2}
 ];
-const NAMES=['Trilha da manhã','Pontes que andam','Copa ao pôr do sol','Caverna escura','Corredeira','Muralhas de fogo','Pontes que caem','Avalanche de pneus','Fuga da roda gigante'];
-const TIPS=['Corra, pule e aprenda a usar o cipó.','As tábuas andam sobre o rio. Suba na hora certa.','Uma sequência longa de cipós lá no alto.','Escuro total. Cuidado com as pedras pontudas no teto: não pule embaixo delas.','Atravesse a correnteza em cima das jangadas.','Muralhas de fogo fecham o caminho. Apague para passar.','As pontes de madeira caem logo depois que você pisa. Não pare!','Pneus descem rolando. Pule por cima ou pise neles.','Uma roda gigante vem atrás de você. Corra sem parar!'];
+const NAMES=['Rua de manhã','Andaimes que andam','Telhados ao pôr do sol','Túnel do metrô','Canal da cidade','Muralhas de fogo','Andaimes que caem','Ladeira dos pneus','Fuga da roda gigante'];
+const TIPS=['Corra, pule e aprenda a usar os cabos pendurados.','Os andaimes andam sobre o canal. Suba na hora certa.','Uma sequência longa de cabos lá no alto dos prédios.','Escuro total no túnel. Cuidado com as pontas de ferro no teto: não pule embaixo delas.','Atravesse o canal em cima das balsas.','Muralhas de fogo fecham o caminho. Apague para passar.','As tábuas do andaime caem logo depois que você pisa. Não pare!','Pneus descem a ladeira rolando. Pule por cima ou pise neles.','Uma roda gigante vem atrás de você. Corra sem parar!'];
 const LEVELS=[
   ()=>mk(106,NAMES[0],PAL[0]).at(2,12)
     .ground(0,14,13).fruits(5,9,11)
@@ -679,13 +708,13 @@ function tryFire(wx,wy){
 }
 
 const LINES={
-  idle:['Eu sou o Renato Bicicleta!','Eu amo o Sérgio!','Sérgio, meu amor, cadê você?','Saudade do Sérgio... e ele com saudade da cachaça.','Sérgio, se você me ama, larga o copo!','O Sérgio diz que é só uma. Nunca é só uma.','Ô Sérgio cachaceiro, larga o copo!','Sérgio, a selva não tem boteco, não!','Se tivesse cachaça nesse rio, o Sérgio já tinha secado!','O Sérgio chama ressaca de café da manhã!','Última cerveja, Sérgio? Já é a vigésima!','O Sérgio pedala torto até sem beber!','O Sérgio bebe mais que esse rio!','Aposto que o Sérgio tá no boteco de novo...','O Sérgio acha que cipó é canudinho de cachaça!','Sérgio, eu te amo mesmo com bafo de pinga!','Meu coração é do Sérgio. O fígado dele é da cachaça.','O dono do boteco já chama o Sérgio de sócio!','O Sérgio tem cartão fidelidade no boteco!','Quando o Sérgio some, é só procurar no balcão.','Sérgio, água também é bebida, viu?','O Sérgio fez a dieta da cerveja: só cerveja.','O Sérgio jura que a caipirinha é por causa do limão.','Sérgio, vem pra selva! Aqui tem coco, sem cachaça.','Escrevi Sérgio no meu coração. Ele escreveu na conta do boteco.','Quero ficar com o Sérgio até a última rodada!','Sérgio, sem você essa selva fica sem graça.','O Sérgio bebe tanto que o boteco fechou pra descansar.','Saudade do Sérgio. Ele deve estar na décima cerveja.','O Sérgio diz que ressaca é coisa da cabeça. Da dele.','Sérgio, para de pedir saideira! Já foram cinco.','Bebeu demais e diz que é sede. Isso é o Sérgio!','O Sérgio confunde garrafa com microfone!','Te amo, Sérgio! Mas devolve a cachaça.','Sérgio, o médico mandou parar de beber, não parar de beber água!','Cadê o resto da minha bicicleta?','Ninguém segura o Renato!','Sérgio, olha eu aqui! Larga o boteco e vem ver!','A ressaca do Sérgio dura mais que essa fase!','O Sérgio jura que só tomou um copinho. De dois litros.','Sérgio, o coração é meu, o fígado é seu!','Domingo é dia de quê? Pro Sérgio, de cachaça.','Se amar o Sérgio fosse crime, eu tava preso!','O Sérgio não bebe pra esquecer. Ele esquece que bebeu.','Sérgio, cerveja não é suplemento!','O Sérgio diz que tá de dieta: só toma a cerveja light.','Quando eu chegar no fim, quero um abraço do Sérgio!','Mandei um beijo pro Sérgio. Ele mandou uma foto do copo.','O Sérgio tem mais tampinha que eu tenho bicicleta!','O garçom vê o Sérgio e já abre a garrafa.','Sérgio, vou fazer essa fase inteira pensando em você!','O Sérgio só sai do boteco quando apagam a luz.','Sérgio, me espera que eu já tô chegando!','O Sérgio jura que cachaça é remédio. Toma de hora em hora.'],
-  vine:['Uhuuu!','Lá vou eu!','Sérgio, isso é cipó, não é mangueira de chope!','Mais rápido que o Sérgio indo pro boteco!','Sérgio, olha que lindo eu voando por você!','Balança igual o Sérgio na saída do bar!','Esse cipó é mais firme que as pernas do Sérgio depois das dez!','Vou voando pro Sérgio!','Se o Sérgio pegasse esse cipó, pedia uma dose no meio!','Segura, peão! O Sérgio não segura nem o copo!'],
+  idle:['Eu sou o Renato Bicicleta!','Eu amo o Sérgio!','Sérgio, meu amor, cadê você?','Saudade do Sérgio... e ele com saudade da cachaça.','Sérgio, se você me ama, larga o copo!','O Sérgio diz que é só uma. Nunca é só uma.','Ô Sérgio cachaceiro, larga o copo!','Sérgio, nessa cidade tem boteco em cada esquina, né?','Se tivesse cachaça nesse canal, o Sérgio já tinha secado!','O Sérgio chama ressaca de café da manhã!','Última cerveja, Sérgio? Já é a vigésima!','O Sérgio pedala torto até sem beber!','O Sérgio bebe mais que esse canal!','Aposto que o Sérgio tá no boteco de novo...','O Sérgio acha que cabo de aço é canudinho de cachaça!','Sérgio, eu te amo mesmo com bafo de pinga!','Meu coração é do Sérgio. O fígado dele é da cachaça.','O dono do boteco já chama o Sérgio de sócio!','O Sérgio tem cartão fidelidade no boteco!','Quando o Sérgio some, é só procurar no balcão.','Sérgio, água também é bebida, viu?','O Sérgio fez a dieta da cerveja: só cerveja.','O Sérgio jura que a caipirinha é por causa do limão.','Sérgio, vem pedalar comigo! Água de coco, sem cachaça.','Escrevi Sérgio no meu coração. Ele escreveu na conta do boteco.','Quero ficar com o Sérgio até a última rodada!','Sérgio, sem você essa cidade fica sem graça.','O Sérgio bebe tanto que o boteco fechou pra descansar.','Saudade do Sérgio. Ele deve estar na décima cerveja.','O Sérgio diz que ressaca é coisa da cabeça. Da dele.','Sérgio, para de pedir saideira! Já foram cinco.','Bebeu demais e diz que é sede. Isso é o Sérgio!','O Sérgio confunde garrafa com microfone!','Te amo, Sérgio! Mas devolve a cachaça.','Sérgio, o médico mandou parar de beber, não parar de beber água!','Cadê o resto da minha bicicleta?','Ninguém segura o Renato!','Sérgio, olha eu aqui! Larga o boteco e vem ver!','A ressaca do Sérgio dura mais que essa fase!','O Sérgio jura que só tomou um copinho. De dois litros.','Sérgio, o coração é meu, o fígado é seu!','Domingo é dia de quê? Pro Sérgio, de cachaça.','Se amar o Sérgio fosse crime, eu tava preso!','O Sérgio não bebe pra esquecer. Ele esquece que bebeu.','Sérgio, cerveja não é suplemento!','O Sérgio diz que tá de dieta: só toma a cerveja light.','Quando eu chegar no fim, quero um abraço do Sérgio!','Mandei um beijo pro Sérgio. Ele mandou uma foto do copo.','O Sérgio tem mais tampinha que eu tenho bicicleta!','O garçom vê o Sérgio e já abre a garrafa.','Sérgio, vou fazer essa fase inteira pensando em você!','O Sérgio só sai do boteco quando apagam a luz.','Sérgio, me espera que eu já tô chegando!','O Sérgio jura que cachaça é remédio. Toma de hora em hora.','O Sérgio pede saideira até no ponto de ônibus!','Cada boteco dessa cidade tem uma conta no nome do Sérgio!','Sérgio, semáforo vermelho é pra parar, não é pra pedir mais uma!','Vou passar na MaxBike e depois buscar o Sérgio no boteco!','Sérgio, essa camisa social é pra te levar pra jantar. Sem cachaça!'],
+  vine:['Uhuuu!','Lá vou eu!','Sérgio, isso é cabo, não é mangueira de chope!','Mais rápido que o Sérgio indo pro boteco!','Sérgio, olha que lindo eu voando por você!','Balança igual o Sérgio na saída do bar!','Esse cabo é mais firme que as pernas do Sérgio depois das dez!','Vou voando pro Sérgio!','Se o Sérgio pegasse esse cabo, pedia uma dose no meio!','Segura, peão! O Sérgio não segura nem o copo!'],
   fruit:['Mais uma bicicletinha!','Essa vai pro Sérgio, com laço e tudo!','O Sérgio coleciona tampinha, eu coleciono bicicleta!','Vou dar essa pro Sérgio ir pro boteco pedalando!','Bicicletinha pra mim, cerveja pro Sérgio!','Uma pra mim, uma pro meu Sérgio!','Pedala, Sérgio! Mas sem beber!','Coleção aumentando!'],
   fire:['Fogo apagado!','Bombeiro Renato!','Ainda bem que o Sérgio não soprou nesse fogo!','Se o Sérgio soprar com esse bafo de cachaça, pega fogo de novo!','Esse fogo tava mais quente que o Sérgio na saideira!','Apaguei! O Sérgio ia jogar cachaça nisso...','Sérgio, isso aqui é fogo, não é churrasco do boteco!'],
   stomp:['Sai daqui, peça doida!','Toma essa!','Vai pro lugar, catraca!','Pinhão solto não!','Guidão maluco!','Tá mais desgovernado que o Sérgio!','Essa peça bebeu com o Sérgio!','Volta pra bicicleta!'],
   back:['Essa doeu...','Agora vai!','Tô parecendo o Sérgio depois da cachaça...','Caí que nem o Sérgio saindo do boteco!','Tô mais tonto que o Sérgio na sexta-feira!','Sérgio, me dá um beijo que passa!','Levantei! O Sérgio ainda tá no chão do boteco.','Cair eu caio, mas não largo o Sérgio!'],
-  start:['Eu sou o Renato Bicicleta!','Bora, Sérgio! Essa é pra você!','Sérgio, me espera que eu volto!','Hoje eu termino essa fase e o Sérgio termina a garrafa.','Eu amo o Sérgio! Agora bora!','Renato Bicicleta na área!']
+  start:['Eu sou o Renato Bicicleta!','Bora, Sérgio! Essa é pra você!','Sérgio, me espera que eu volto!','Hoje eu termino essa fase e o Sérgio termina a garrafa.','Eu amo o Sérgio! Agora bora!','Renato Bicicleta na área!','MaxBike, lá vou eu!','Camisa passada e bora pra rua!']
 };
 let bubble=null,talkT=6;
 function say(kind,chance){
@@ -722,78 +751,73 @@ function drawBg(){
   const g=ctx.createLinearGradient(0,0,0,VH);
   g.addColorStop(0,pal.sky[0]);g.addColorStop(.55,pal.sky[1]);g.addColorStop(1,pal.sky[2]);
   ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
-  // sun glow
   const sx=VW*.72-camX*.03,sy=40-camY*.05;
   if(pal.night){
-    for(let i=0;i<40;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.5*hash(i*7)})`;ctx.fillRect(hash(i)*VW,hash(i+9)*VH*.5,1.2,1.2)}
+    for(let i=0;i<40;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.5*hash(i*7)})`;ctx.fillRect(hash(i)*VW,hash(i+9)*VH*.45,1.2,1.2)}
     const mg=ctx.createRadialGradient(sx,sy,10,sx,sy,90);mg.addColorStop(0,'rgba(220,235,255,.5)');mg.addColorStop(1,'rgba(220,235,255,0)');
     ctx.fillStyle=mg;ctx.fillRect(0,0,VW,VH);
     ctx.fillStyle='#f3f6ff';ctx.beginPath();ctx.arc(sx,sy,18,0,7);ctx.fill();
     ctx.fillStyle='rgba(180,195,225,.6)';ctx.beginPath();ctx.arc(sx-5,sy-4,4,0,7);ctx.arc(sx+6,sy+5,3,0,7);ctx.fill();
   }else{
-  const rg=ctx.createRadialGradient(sx,sy,4,sx,sy,170);
-  rg.addColorStop(0,'rgba(255,250,210,.95)');rg.addColorStop(.25,'rgba(255,240,170,.45)');rg.addColorStop(1,'rgba(255,240,170,0)');
-  ctx.fillStyle=rg;ctx.fillRect(0,0,VW,VH);
+    const rg=ctx.createRadialGradient(sx,sy,4,sx,sy,170);
+    rg.addColorStop(0,'rgba(255,250,210,.95)');rg.addColorStop(.25,'rgba(255,240,170,.45)');rg.addColorStop(1,'rgba(255,240,170,0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,VW,VH);
+    ctx.save();ctx.globalAlpha=pal.ray;ctx.fillStyle='#fffbe0';
+    for(let i=0;i<4;i++){const x=sx-120+i*80+Math.sin(clock*.3+i)*10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+22,0);ctx.lineTo(x-90+i*30,VH);ctx.lineTo(x-130+i*30,VH);ctx.fill()}
+    ctx.restore();
+    // clouds
+    ctx.fillStyle='rgba(255,255,255,.55)';
+    for(let i=0;i<5;i++){const cx=((hash(i*5)*VW*1.5-camX*.05+clock*4)%(VW*1.5)+VW*1.5)%(VW*1.5)-VW*.25,cy=20+hash(i*3)*50;ctx.beginPath();ctx.ellipse(cx,cy,26,8,0,0,7);ctx.ellipse(cx+14,cy-5,14,8,0,0,7);ctx.fill()}
   }
-  // rays
-  ctx.save();ctx.globalAlpha=pal.ray;ctx.fillStyle='#fffbe0';
-  for(let i=0;i<5;i++){const x=sx-160+i*80+Math.sin(clock*.3+i)*10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+26,0);ctx.lineTo(x-90+i*30,VH);ctx.lineTo(x-140+i*30,VH);ctx.fill()}
-  ctx.restore();
-  layer(.15,pal.far,70,150,.55);
-  layer(.35,pal.mid,95,110,.8);
-  // hanging lianas mid layer
-  ctx.strokeStyle=pal.mid;ctx.lineWidth=2;
-  const off=camX*.45,base=-camY*.45;
-  for(let i=Math.floor(off/55)-1;i<(off+VW)/55+1;i++){
-    const x=i*55-off+hash(i)*30,len=60+hash(i+9)*110;
-    ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(x,base-20);ctx.quadraticCurveTo(x+Math.sin(clock+i)*6,base+len/2,x+3,base+len);ctx.stroke();
-  }
-  ctx.globalAlpha=1;
-  // canopy frame
-  canopy(.6,pal.near);
+  skyline(.15,pal.far,.6,0,pal);
+  skyline(.35,pal.mid,.9,1,pal);
+  wires(.55,pal.near,pal);
 }
-function layer(k,col,spacing,height,alpha){
-  const off=camX*k,baseY=13*T-camY*k;
-  ctx.fillStyle=col;ctx.globalAlpha=alpha;
-  ctx.fillRect(0,baseY,VW,VH-baseY+10);
-  for(let i=Math.floor(off/spacing)-2;i<(off+VW)/spacing+2;i++){
-    const x=i*spacing-off+hash(i*3+k*100)*spacing*.6,h=height*(.6+hash(i+k*50)*.7),tw=6+hash(i+7)*6;
-    ctx.fillRect(x-tw/2,baseY-h,tw,h+2);
-    const r=22+hash(i+3)*18;
-    ctx.beginPath();
-    ctx.arc(x,baseY-h,r,0,7);ctx.arc(x-r*.8,baseY-h+r*.4,r*.75,0,7);ctx.arc(x+r*.8,baseY-h+r*.35,r*.8,0,7);
-    ctx.fill();
-  }
-  // bushes
-  for(let i=Math.floor(off/40)-1;i<(off+VW)/40+1;i++){
-    const x=i*40-off;ctx.beginPath();ctx.arc(x,baseY+4,18+hash(i*5+k)*12,Math.PI,0);ctx.fill();
+function skyline(k,col,alpha,lvl,pal){
+  const off=camX*k,baseY=13*T-camY*k,sp=lvl?62:46;
+  ctx.globalAlpha=alpha;ctx.fillStyle=col;ctx.fillRect(0,baseY,VW,VH-baseY+10);
+  for(let i=Math.floor(off/sp)-2;i<(off+VW)/sp+2;i++){
+    const w=sp*(.72+hash(i*3+lvl*100)*.45),x=i*sp-off+hash(i+lvl*31)*sp*.25,h=(lvl?78:120)*(.45+hash(i*2+lvl*50)*.9),top=baseY-h;
+    ctx.fillStyle=col;ctx.fillRect(x,top,w,h+2);
+    const d=hash(i*7+lvl*3);
+    if(d>.62){ctx.fillRect(x+w*.18,top-9,9,9);ctx.fillRect(x+w*.18+1,top-11,7,2)}
+    else if(d>.4){ctx.fillRect(x+w*.62,top-20,1.6,20);ctx.fillRect(x+w*.62-3,top-14,7.6,1.2)}
+    else if(d<.12){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x+w/2,top-14);ctx.lineTo(x+w,top);ctx.fill()}
+    if(lvl){
+      for(let wy=top+7;wy<baseY-8;wy+=11)for(let wx=x+5;wx<x+w-7;wx+=10){
+        const hv=hash(i*13.1+wx*.71+wy*.37);
+        if(pal.night){if(hv>.55)continue;ctx.fillStyle=hv<.3?'rgba(255,214,120,.9)':'rgba(255,236,180,.45)'}
+        else{if(hv>.55)continue;ctx.fillStyle=hv<.18?'rgba(255,255,255,.28)':'rgba(10,16,30,.18)'}
+        ctx.fillRect(wx,wy,4.5,5.5);
+      }
+    }
   }
   ctx.globalAlpha=1;
 }
-function canopy(k,col){
-  const off=camX*k,top=-camY*k-60;
-  if(top+90<0)return;
-  ctx.fillStyle=col;
-  for(let i=Math.floor(off/34)-1;i<(off+VW)/34+1;i++){
-    const x=i*34-off,r=26+hash(i*11)*16;
-    ctx.beginPath();ctx.arc(x,top+20+hash(i*2)*20,r,0,7);ctx.fill();
+function wires(k,col,pal){
+  const off=camX*k,baseY=13*T-camY*k+6,sp=150;
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.globalAlpha=.85;
+  for(let i=Math.floor(off/sp)-1;i<(off+VW)/sp+1;i++){
+    const x=i*sp-off,top=baseY-78;
+    ctx.fillRect(x-1.5,top,3,80);ctx.fillRect(x-10,top+4,20,2.4);
+    ctx.lineWidth=1;ctx.beginPath();
+    for(const dy of[5,10]){ctx.moveTo(x-8,top+dy);ctx.quadraticCurveTo(x+sp/2,top+dy+16,x+sp-8,top+dy)}
+    ctx.stroke();
+    if(hash(i*9)>.5){ // street lamp
+      ctx.fillRect(x+sp*.5-1,baseY-56,2.4,58);ctx.fillRect(x+sp*.5-1,baseY-56,10,2);
+      ctx.fillStyle=pal.night?'#ffe08a':'rgba(255,255,255,.5)';ctx.fillRect(x+sp*.5+6,baseY-54,5,3);ctx.fillStyle=col;
+      if(pal.night){ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.moveTo(x+sp*.5+6,baseY-52);ctx.lineTo(x+sp*.5-8,baseY);ctx.lineTo(x+sp*.5+24,baseY);ctx.fill();ctx.restore();ctx.fillStyle=col}
+    }
   }
-  ctx.fillRect(0,-200,VW,top+220>0?Math.max(0,top+200+20):0);
-  // leaves hanging
-  for(let i=Math.floor(off/70);i<(off+VW)/70+1;i++){
-    const x=i*70-off+hash(i)*30,y=top+50+hash(i+1)*20;
-    leaf(x,y,10,1.6+Math.sin(clock+i)*.2,col);
-  }
+  ctx.globalAlpha=1;
 }
-function leaf(x,y,s,a,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,s,s*.45,s,0,0,7);ctx.fill();ctx.restore()}
-
 const STY={
-  jungle:{a:'#7a4a26',b:'#74462a',sp:'#5c3418',g1:'#3e9d45',g2:'#62c454',g3:'#2c7a35',g4:'#4fb84a'},
-  cave:{a:'#4b4558',b:'#453f52',sp:'#2f2a3a',g1:'#3f5a48',g2:'#6a8f6a',g3:'#2e4436',g4:'#557a58'},
-  ash:{a:'#4a3328',b:'#45302a',sp:'#2a1c16',g1:'#6b5a3a',g2:'#9a8550',g3:'#4a3d26',g4:'#7f6c40'},
-  bark:{a:'#6b4a2e',b:'#634429',sp:'#4a321d',g1:'#4f9a3c',g2:'#7fd060',g3:'#3c7a2e',g4:'#66b84d'},
-  rock:{a:'#77726a',b:'#6e6a63',sp:'#4f4b45',g1:'#4f8f45',g2:'#7cc266',g3:'#3c6e36',g4:'#64a856'},
-  sand:{a:'#b07a40',b:'#a8733c',sp:'#7d5226',g1:'#c9a44a',g2:'#ecd07a',g3:'#9c7d34',g4:'#d8b85e'}
+  jungle:{a:'#8a5a44',b:'#83543f',sp:'#5e3a2a',g1:'#b9bcc2',g2:'#e1e4e8',g3:'#8d9097',g4:'#f2c230'},
+  cave:{a:'#3d4352',b:'#384050',sp:'#262b36',g1:'#7d8596',g2:'#a3abbb',g3:'#5a6170',g4:'#f2c230'},
+  ash:{a:'#4a3328',b:'#45302a',sp:'#2a1c16',g1:'#6e6a66',g2:'#8f8a84',g3:'#4f4b47',g4:'#e8503a'},
+  bark:{a:'#7a6f6a',b:'#736864',sp:'#554c48',g1:'#a39a92',g2:'#cfc6bc',g3:'#7f766e',g4:'#e8503a'},
+  rock:{a:'#8b8f96',b:'#848890',sp:'#62666d',g1:'#b9bcc2',g2:'#e1e4e8',g3:'#8d9097',g4:'#f2c230'},
+  sand:{a:'#9c6a3a',b:'#946436',sp:'#6d4522',g1:'#d9a441',g2:'#f2c96a',g3:'#9c7d34',g4:'#26282c'}
 };
 function drawTiles(){
   const Z=STY[L.st||'jungle'];
@@ -804,60 +828,59 @@ function drawTiles(){
     if(c==='#'){
       const top=tile(tx,ty-1)!=='#';
       ctx.fillStyle=(tx+ty)%2?Z.a:Z.b;ctx.fillRect(x,y,T+.6,T+.6);
-      if(L.st==='bark'){ctx.fillStyle=Z.sp;ctx.fillRect(x+4+hash(tx)*4,y,2,T);ctx.fillRect(x+15+hash(tx*3)*4,y,2,T)}
       ctx.fillStyle=Z.sp;
-      for(let k=0;k<3;k++){const h=hash(tx*31+ty*17+k);ctx.fillRect(x+h*20,y+hash(h*99)*20,3,2)}
+      ctx.fillRect(x,y+7.5,T+.6,1);ctx.fillRect(x,y+15.5,T+.6,1);ctx.fillRect(x,y+23.5,T+.6,1);
+      const o=ty%2?6:0;ctx.fillRect(x+o+5,y,1,7.5);ctx.fillRect(x+o+17,y,1,7.5);ctx.fillRect(x+11-o,y+8.5,1,7);ctx.fillRect(x+o+5,y+16.5,1,7);ctx.fillRect(x+o+17,y+16.5,1,7);
       if(top){
-        ctx.fillStyle=Z.g1;ctx.fillRect(x,y,T+.6,8);
-        ctx.fillStyle=Z.g2;ctx.fillRect(x,y,T+.6,3);
-        ctx.fillStyle=Z.g3;
-        for(let k=0;k<4;k++){const bx=x+k*6+hash(tx+k)*3;ctx.beginPath();ctx.moveTo(bx,y+8);ctx.lineTo(bx+2,y+12+hash(tx*k)*3);ctx.lineTo(bx+4,y+8);ctx.fill()}
-        ctx.fillStyle=Z.g4;
-        for(let k=0;k<3;k++){const bx=x+k*8+hash(tx*7+k)*4;ctx.beginPath();ctx.moveTo(bx,y);ctx.lineTo(bx+2,y-4-hash(tx+k*3)*3);ctx.lineTo(bx+4,y);ctx.fill()}
-        if(tile(tx-1,ty)!=='#'){ctx.fillStyle=Z.g3;ctx.fillRect(x-2,y,3,9)}
-        if(tile(tx+1,ty)!=='#'){ctx.fillStyle=Z.g3;ctx.fillRect(x+T-1,y,3,9)}
+        ctx.fillStyle=Z.g3;ctx.fillRect(x,y,T+.6,9);
+        ctx.fillStyle=Z.g1;ctx.fillRect(x,y,T+.6,7);
+        ctx.fillStyle=Z.g2;ctx.fillRect(x,y,T+.6,2);
+        ctx.fillStyle=Z.g3;ctx.fillRect(x+(tx%2?11:0),y+2,1,5);
+        if(tile(tx-1,ty)!=='#'){ctx.fillStyle=Z.g4;ctx.fillRect(x-1,y,3,9)}
+        if(tile(tx+1,ty)!=='#'){ctx.fillStyle=Z.g4;ctx.fillRect(x+T-2,y,3,9)}
       }
     }else if(c==='C'){
       const cr=crumbs.find(q=>q.tx===tx&&q.ty===ty),sh=cr?Math.sin(clock*60)*1.5:0;
       ctx.fillStyle=cr?'#a86a3a':'#9a6434';rr(x+.5+sh,y+1,T-1,10,3);ctx.fill();
       ctx.fillStyle='#5c3a18';ctx.fillRect(x+6+sh,y+3,1.5,7);ctx.fillRect(x+15+sh,y+3,1.5,7);
-      ctx.strokeStyle='#c9b27a';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+T,y+2);ctx.moveTo(x,y+10);ctx.lineTo(x+T,y+10);ctx.stroke();
+      ctx.strokeStyle='#8d9097';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+T,y+2);ctx.moveTo(x,y+10);ctx.lineTo(x+T,y+10);ctx.stroke();
       if(tile(tx-1,ty)!=='C'||tile(tx+1,ty)!=='C'){ctx.beginPath();const ex=tile(tx-1,ty)!=='C'?x:x+T;ctx.moveTo(ex,y+2);ctx.lineTo(ex,y-26);ctx.stroke()}
     }else if(c==='v'){
       ctx.fillStyle='#5a536a';
       for(let k=0;k<3;k++){const sx=x+2+k*7;ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(sx+3.5,y+13+(k%2)*3);ctx.lineTo(sx+7,y);ctx.fill()}
       ctx.fillStyle='#8a82a0';ctx.fillRect(x+4,y,2,5);
     }else if(c==='='){
-      ctx.fillStyle='#8a5a2b';rr(x,y+2,T+.5,9,4);ctx.fill();
-      ctx.fillStyle='#a8743d';ctx.fillRect(x+2,y+4,T-4,2);
-      ctx.fillStyle='#5c3a18';ctx.fillRect(x+T/2-1,y+2,2,9);
-      if(tile(tx-1,ty)!=='='){ctx.strokeStyle='#6b8f3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+3,y+3);ctx.lineTo(x-4,y-40);ctx.stroke()}
-      if(tile(tx+1,ty)!=='='){ctx.strokeStyle='#6b8f3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+T-3,y+3);ctx.lineTo(x+T+4,y-40);ctx.stroke()}
+      ctx.fillStyle='#6f7785';rr(x,y+2,T+.5,9,2);ctx.fill();
+      ctx.fillStyle='#f2c230';ctx.fillRect(x+1,y+3,T-1,2);
+      ctx.fillStyle='#4a515e';ctx.fillRect(x+T/2-1,y+2,2,9);ctx.fillRect(x+3,y+7,T-6,1);
+      if(tile(tx-1,ty)!=='='){ctx.fillStyle='#5a616e';ctx.fillRect(x+2,y+11,2,T*2)}
+      if(tile(tx+1,ty)!=='='){ctx.fillStyle='#5a616e';ctx.fillRect(x+T-4,y+11,2,T*2)}
     }else if(c==='^'){
-      ctx.fillStyle='#2b5a2a';ctx.beginPath();ctx.ellipse(x+T/2,y+T,T/2+2,9,0,Math.PI,0);ctx.fill();
-      ctx.fillStyle='#c9d6a3';
-      for(let k=0;k<4;k++){const sx=x+2+k*6;ctx.beginPath();ctx.moveTo(sx,y+T-4);ctx.lineTo(sx+2.5,y+8+(k%2)*4);ctx.lineTo(sx+5,y+T-4);ctx.fill()}
-      ctx.fillStyle='#e8503a';ctx.beginPath();ctx.arc(x+T/2,y+T-8,2,0,7);ctx.fill();
+      ctx.fillStyle='#3a3f48';ctx.fillRect(x+1,y+T-6,T-2,6);
+      ctx.fillStyle='#f2c230';for(let k=0;k<3;k++)ctx.fillRect(x+3+k*8,y+T-5,4,2);
+      ctx.fillStyle='#cdd3db';
+      for(let k=0;k<4;k++){const sx=x+2+k*5.5;ctx.beginPath();ctx.moveTo(sx,y+T-6);ctx.lineTo(sx+2.5,y+7+(k%2)*4);ctx.lineTo(sx+5,y+T-6);ctx.fill()}
+      ctx.fillStyle='#8d949e';for(let k=0;k<4;k++)ctx.fillRect(x+4+k*5.5,y+12+(k%2)*3,1,8);
     }else if(c==='~'){
       if(ty===14){
-        ctx.fillStyle='rgba(40,140,170,.92)';ctx.fillRect(x,y+6,T+.6,T);
-        ctx.fillStyle='#7fd3e6';
+        ctx.fillStyle='rgba(46,104,132,.93)';ctx.fillRect(x,y+6,T+.6,T);
+        ctx.fillStyle='#8cc6d8';
         const w1=Math.sin(clock*3+tx)*2;
         ctx.beginPath();ctx.moveTo(x,y+6+w1);
         for(let k=0;k<=T;k+=4)ctx.lineTo(x+k,y+6+Math.sin(clock*3+(x+k)*.15)*2);
         ctx.lineTo(x+T+.6,y+10);ctx.lineTo(x,y+10);ctx.fill();
         if(hash(tx)>.6){ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(x+hash(tx*3)*16,y+13+Math.sin(clock*2+tx)*2,6,1.5)}
-      }else{ctx.fillStyle='#1f6f8e';ctx.fillRect(x,y,T+.6,T+.6)}
+      }else{ctx.fillStyle='#22506a';ctx.fillRect(x,y,T+.6,T+.6)}
     }
   }
 }
 function drawVine(v){
   const held=p.swing&&p.swing.v===v;
-  // branch
-  ctx.fillStyle='#5a3a1c';rr(v.ax-26,v.ay-6,52,8,4);ctx.fill();
-  ctx.fillStyle=L.pal.near;
-  for(let k=-2;k<=2;k++){ctx.beginPath();ctx.arc(v.ax+k*13,v.ay-10-Math.abs(k)*-2,11,0,7);ctx.fill()}
-  ctx.strokeStyle='#5f7d2a';ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.fillStyle='#3a3f48';ctx.fillRect(v.ax-1,v.ay-260,2,254);
+  ctx.fillStyle='#d9a21f';rr(v.ax-22,v.ay-8,44,8,2);ctx.fill();
+  ctx.fillStyle='#3a3f48';for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(v.ax+k*9-3,v.ay);ctx.lineTo(v.ax+k*9+1,v.ay-8);ctx.lineTo(v.ax+k*9+4,v.ay-8);ctx.lineTo(v.ax+k*9,v.ay);ctx.fill()}
+  ctx.beginPath();ctx.arc(v.ax,v.ay,3.4,0,7);ctx.fill();
+  ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(v.ax,v.ay);
   let ex,ey;
   if(held){
@@ -866,16 +889,12 @@ function drawVine(v){
     const rest=v.L-s.L;if(rest>4){const a=s.th*.4;ctx.lineTo(ex+Math.sin(a)*rest,ey+Math.cos(a)*rest)}
   }else{
     ex=v.ax+Math.sin(v.th)*v.L;ey=v.ay+Math.cos(v.th)*v.L;
-    const mx=(v.ax+ex)/2+Math.sin(v.th*.5)*6,my=(v.ay+ey)/2;
+    const mx=(v.ax+ex)/2+Math.sin(v.th*.5)*4,my=(v.ay+ey)/2;
     ctx.quadraticCurveTo(mx,my,ex,ey);
   }
-  ctx.stroke();
-  ctx.strokeStyle='#7da23a';ctx.lineWidth=1.2;ctx.stroke();
-  const n=Math.floor(v.L/22);
-  for(let k=1;k<=n;k++){
-    const t=k/n,lx=v.ax+(ex-v.ax)*t,ly=v.ay+(ey-v.ay)*t;
-    leaf(lx,ly,4.5,(k%2?1:-1)*.9+v.th,k%2?'#4f9a3a':'#3b7f2e');
-  }
+  ctx.strokeStyle='#2e333c';ctx.lineWidth=2.4;ctx.stroke();
+  ctx.strokeStyle='#9aa3ad';ctx.lineWidth=.8;ctx.stroke();
+  if(!held){ctx.strokeStyle='#e8503a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ex,ey+3,3.2,0,7);ctx.stroke()}
 }
 function drawMiniBike(x,y,s,col,spin){
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);
@@ -1000,19 +1019,19 @@ function drawWheel(){
 function drawRaft(r){
   if(r.kind==='plank'){
     const x=r.x,y=r.y;
-    ctx.strokeStyle='#6b8f3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+6,y+2);ctx.lineTo(x+6,y-60);ctx.moveTo(x+r.w-6,y+2);ctx.lineTo(x+r.w-6,y-60);ctx.stroke();
-    ctx.fillStyle='#9a6434';rr(x,y,r.w,10,4);ctx.fill();
-    ctx.fillStyle='#c08850';ctx.fillRect(x+3,y+2,r.w-6,2);
-    ctx.fillStyle='#5c3a18';for(let k=1;k<3;k++)ctx.fillRect(x+k*T-1,y+1,2,9);
+    ctx.strokeStyle='#4a515e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+6,y+2);ctx.lineTo(x+6,y-60);ctx.moveTo(x+r.w-6,y+2);ctx.lineTo(x+r.w-6,y-60);ctx.stroke();
+    ctx.fillStyle='#6f7785';rr(x,y,r.w,10,2);ctx.fill();
+    ctx.fillStyle='#f2c230';ctx.fillRect(x+3,y+2,r.w-6,2);
+    ctx.fillStyle='#4a515e';for(let k=1;k<3;k++)ctx.fillRect(x+k*T-1,y+1,2,9);
     return;
   }
   const x=r.x,y=r.y+Math.sin(clock*2+r.x0)*1;
   for(let k=0;k<3;k++){ctx.fillStyle=k%2?'#8a5a2b':'#7a4c22';rr(x+k*T,y,T+.5,10,5);ctx.fill();ctx.fillStyle='#a8743d';ctx.fillRect(x+k*T+3,y+2,T-6,2)}
-  ctx.fillStyle='#c9b27a';ctx.fillRect(x+10,y,3,10);ctx.fillRect(x+r.w-13,y,3,10);
+  ctx.fillStyle='#ff8a1e';ctx.fillRect(x+10,y,4,10);ctx.fillRect(x+r.w-14,y,4,10);ctx.fillStyle='#fff';ctx.fillRect(x+10,y+4,4,2);ctx.fillRect(x+r.w-14,y+4,4,2);
 }
 function drawCheck(c){
   const x=c.x+8,b=c.y+c.h;
-  ctx.fillStyle='#6b4423';ctx.fillRect(x-1.5,b-40,3,40);
+  ctx.fillStyle='#5a616e';ctx.fillRect(x-1.5,b-40,3,40);
   ctx.fillStyle='#ffd25a';ctx.beginPath();ctx.arc(x,b-41,2.5,0,7);ctx.fill();
   const fy=c.on?b-38:b-14,wv=Math.sin(clock*5)*2;
   ctx.fillStyle=c.on?'#ffd25a':'#c0563a';
@@ -1054,27 +1073,30 @@ function drawFire(fr){
 }
 function drawFinish(){
   if(!fin)return;
-  const x=fin.x,y=fin.y;
-  const gl=ctx.createRadialGradient(x+12,y-6,2,x+12,y-6,40);gl.addColorStop(0,'rgba(255,230,120,.8)');gl.addColorStop(1,'rgba(255,230,120,0)');
-  ctx.fillStyle=gl;ctx.fillRect(x-30,y-48,84,84);
-  ctx.fillStyle='#8a5a2b';rr(x+2,y+4,20,44,3);ctx.fill();
-  ctx.fillStyle='#6b3f1c';ctx.fillRect(x+2,y+18,20,3);ctx.fillRect(x+2,y+33,20,3);
-  ctx.fillStyle='#e8503a';ctx.fillRect(x+6,y+9,4,4);ctx.fillRect(x+14,y+9,4,4);
-  ctx.fillStyle='#2f8f4e';ctx.fillRect(x+7,y+24,10,4);
-  ctx.fillStyle='#ffd25a';ctx.fillRect(x+6,y+39,12,3);
-  ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.moveTo(x-4,y+6);ctx.lineTo(x+28,y+6);ctx.lineTo(x+12,y-2);ctx.fill();
+  const x=fin.x,y=fin.y,cx=x+12,b=y+48;
+  const gl=ctx.createRadialGradient(cx,y-6,2,cx,y-6,44);gl.addColorStop(0,'rgba(255,230,120,.8)');gl.addColorStop(1,'rgba(255,230,120,0)');
+  ctx.fillStyle=gl;ctx.fillRect(cx-46,y-52,92,92);
+  ctx.fillStyle='#2b3d5c';ctx.fillRect(cx-26,y+2,52,b-y-2);
+  ctx.fillStyle='#172238';ctx.fillRect(cx-26,y+2,52,3);
+  ctx.fillStyle='#f2c230';rr(cx-24,y+6,48,11,2);ctx.fill();
+  ctx.fillStyle='#1c2a44';ctx.font="10px 'Lilita One',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MaxBike',cx,y+12);ctx.textBaseline='alphabetic';
+  for(let k=0;k<6;k++){ctx.fillStyle=k%2?'#fff8e6':'#e8503a';ctx.beginPath();ctx.moveTo(cx-26+k*52/6,y+18);ctx.lineTo(cx-26+(k+1)*52/6,y+18);ctx.lineTo(cx-26+(k+1)*52/6,y+24);ctx.lineTo(cx-26+k*52/6+4.3,y+26);ctx.lineTo(cx-26+k*52/6,y+24);ctx.fill()}
+  ctx.fillStyle='#bfe6ff';ctx.fillRect(cx-22,y+28,22,16);
+  ctx.fillStyle='#8a5a2b';ctx.fillRect(cx+4,y+28,16,b-y-28);
+  ctx.fillStyle='#ffd25a';ctx.fillRect(cx+16,y+37,2,2);
+  drawMiniBike(cx-11,y+39,.85,'#e8503a');
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(cx-21,y+29,3,8);
   const by=y-12+Math.sin(clock*2.5)*2;
-  drawMiniBike(x+12,by,1.7,'#ffc21a',clock*3);
+  drawMiniBike(cx,by,1.7,'#ffc21a',clock*3);
   ctx.fillStyle='#fff';
-  for(let k=0;k<3;k++){const a=clock*1.5+k*2.1,r=16;ctx.globalAlpha=.6+.4*Math.sin(clock*4+k);ctx.fillRect(x+12+Math.cos(a)*r,by+Math.sin(a)*r,2,2)}
+  for(let k=0;k<3;k++){const a=clock*1.5+k*2.1,r=16;ctx.globalAlpha=.6+.4*Math.sin(clock*4+k);ctx.fillRect(cx+Math.cos(a)*r,by+Math.sin(a)*r,2,2)}
   ctx.globalAlpha=1;
 }
 function drawPlayer(){
   if(p.dead){if(Math.floor(deadT*12)%2)return}
   const cx=p.x+p.w/2,by=p.y+p.h;
   ctx.save();ctx.translate(cx,by);ctx.scale(p.face,1);
-  if(p.swing)ctx.rotate(p.swing.th*p.face*-.0);
-  const skin='#c98a55',dark='#8f5a33';
+  const skin='#c98a55',skinD='#a8703f',pants='#2b3550',pantsB='#1d2540',shirt='#8fc8f0',shirtD='#5f9fd1',shoe='#2a1a10';
   ctx.lineCap='round';ctx.lineJoin='round';
   const run=p.ground&&Math.abs(p.vx)>12,ph=p.anim;
   let l1=0,l2=0,legs;
@@ -1082,42 +1104,45 @@ function drawPlayer(){
   else if(!p.ground){legs=[[-2,-8,-5,-2],[2,-8,5,-4]]}
   else if(run){l1=Math.sin(ph)*5;l2=-l1;legs=[[-2,-8,-2+l1,0],[2,-8,2+l2,0]]}
   else legs=[[-2,-8,-3,0],[2,-8,3,0]];
-  ctx.strokeStyle=dark;ctx.lineWidth=3.4;
-  ctx.beginPath();ctx.moveTo(legs[0][0],legs[0][1]);ctx.lineTo(legs[0][2],legs[0][3]);ctx.stroke();
-  ctx.strokeStyle=skin;
-  ctx.beginPath();ctx.moveTo(legs[1][0],legs[1][1]);ctx.lineTo(legs[1][2],legs[1][3]);ctx.stroke();
+  ctx.lineWidth=3.6;
+  [[legs[0],pantsB],[legs[1],pants]].forEach(([g,c])=>{
+    ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(g[0],g[1]);ctx.lineTo(g[2],g[3]);ctx.stroke();
+    ctx.fillStyle=shoe;rr(g[2]-1.6,g[3]-1.8,4.8,2.6,1.2);ctx.fill();
+  });
+  const arm=(sx,sy,hx,hy,sk,sl)=>{
+    ctx.strokeStyle=sk;ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(hx,hy);ctx.stroke();
+    ctx.strokeStyle=sl;ctx.lineWidth=4.4;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(hx-sx)*.38,sy+(hy-sy)*.38);ctx.stroke();
+  };
   // back arm
-  ctx.strokeStyle=dark;ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(-1,-16);
-  if(p.swing)ctx.lineTo(-1,-27);else if(!p.ground)ctx.lineTo(-6,-22);else ctx.lineTo(-1-Math.sin(ph)*4*(run?1:0),-9);
-  ctx.stroke();
-  // torso
-  ctx.fillStyle=skin;rr(-5,-18,10,11,4);ctx.fill();
-  // leaf skirt
-  ctx.fillStyle='#3a8a2c';ctx.beginPath();ctx.moveTo(-6,-11);ctx.lineTo(6,-11);ctx.lineTo(7,-5);ctx.lineTo(3,-7);ctx.lineTo(0,-4);ctx.lineTo(-3,-7);ctx.lineTo(-7,-5);ctx.fill();
-  ctx.fillStyle='#ffd25a';ctx.fillRect(-6,-12,12,1.6);
+  let hx,hy;
+  if(p.swing){hx=-1;hy=-27}else if(!p.ground){hx=-6;hy=-22}else{hx=-1-Math.sin(ph)*4*(run?1:0);hy=-9}
+  arm(-1,-16,hx,hy,skinD,shirtD);
+  // trousers top + shirt
+  ctx.fillStyle=pants;ctx.fillRect(-4.5,-9,9,2.5);
+  ctx.fillStyle=shirt;rr(-5.5,-18.5,11,10.5,3);ctx.fill();
+  ctx.fillStyle=shirtD;ctx.fillRect(-.2,-17,.9,8.5);
+  ctx.fillStyle='#f5f9ff';for(const yy of[-16,-13.4,-10.8])ctx.fillRect(.6,yy,1.3,1.3);
+  ctx.strokeStyle=shirtD;ctx.lineWidth=.7;ctx.strokeRect(1.9,-16.2,2.6,2.2);
+  ctx.fillStyle='#eaf4fc';ctx.beginPath();ctx.moveTo(-3.6,-18.6);ctx.lineTo(.2,-15.8);ctx.lineTo(-.6,-18.6);ctx.fill();ctx.beginPath();ctx.moveTo(4,-18.6);ctx.lineTo(.6,-15.8);ctx.lineTo(1.2,-18.6);ctx.fill();
+  ctx.fillStyle='#3b2a1c';ctx.fillRect(-5.2,-8.6,10.4,1.7);
+  ctx.fillStyle='#ffd25a';ctx.fillRect(.4,-8.6,1.7,1.7);
   // head
-  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(1,-22,5.4,0,7);ctx.fill();
-  ctx.fillStyle='#1d140e';ctx.beginPath();ctx.arc(0,-23.5,5.6,Math.PI*.95,Math.PI*2.1);ctx.fill();
-  ctx.beginPath();ctx.moveTo(-5,-24);ctx.lineTo(-8,-19);ctx.lineTo(-4,-21);ctx.fill();
-  // headband
-  ctx.strokeStyle='#e8503a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-4.5,-24.5);ctx.lineTo(6,-24.5);ctx.stroke();
-  const tw=Math.sin(clock*10)*1.5,sp=Math.min(1,(Math.abs(p.vx)+(p.swing?Math.abs(p.swing.w*p.swing.L):0))/200);
-  ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-4.5,-24.5);ctx.lineTo(-9-sp*4,-24+tw+(1-sp)*4);ctx.moveTo(-4.5,-24);ctx.lineTo(-8-sp*3,-21+tw+(1-sp)*4);ctx.stroke();
-  // face
-  ctx.fillStyle='#1d140e';ctx.beginPath();ctx.arc(3.4,-22,1,0,7);ctx.fill();
-  ctx.strokeStyle='#7a3b12';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(3,-19.6,1.4,.2,2.4);ctx.stroke();
+  ctx.fillStyle=skin;ctx.fillRect(-.6,-20.2,2.6,2);
+  ctx.beginPath();ctx.arc(1,-23,5.2,0,7);ctx.fill();
+  ctx.fillStyle='#1d140e';ctx.beginPath();ctx.arc(.4,-24.6,5.4,Math.PI*.98,Math.PI*2.05);ctx.fill();
+  ctx.fillRect(-4.8,-25,2.2,4.2);
+  ctx.beginPath();ctx.moveTo(-1,-29.6);ctx.quadraticCurveTo(4,-31,6,-26.4);ctx.lineTo(2,-27.4);ctx.fill();
+  ctx.fillStyle='#1d140e';ctx.beginPath();ctx.arc(3.6,-22.8,.95,0,7);ctx.fill();
+  ctx.strokeStyle='#7a3b12';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(3.1,-20.5,1.3,.2,2.4);ctx.stroke();
   // front arm
-  ctx.strokeStyle=skin;ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(1,-16);
-  if(p.swing)ctx.lineTo(1,-28);else if(!p.ground)ctx.lineTo(6,-23);else ctx.lineTo(1+Math.sin(ph)*4*(run?1:0),-9);
-  ctx.stroke();
+  if(p.swing){hx=1;hy=-28}else if(!p.ground){hx=6;hy=-23}else{hx=1+Math.sin(ph)*4*(run?1:0);hy=-9}
+  arm(1,-16,hx,hy,skin,shirt);
   ctx.restore();
 }
 
 function render(){
   ctx.setTransform(DPR*S,0,0,DPR*S,0,0);
-  if(!L){ctx.fillStyle='#173d2a';ctx.fillRect(0,0,VW,VH);return}
+  if(!L){ctx.fillStyle='#121a2a';ctx.fillRect(0,0,VW,VH);return}
   drawBg();
   const ox=Math.round(camX*S*DPR)/(S*DPR),oy=Math.round(camY*S*DPR)/(S*DPR);
   ctx.setTransform(DPR*S,0,0,DPR*S,-ox*DPR*S,-oy*DPR*S);
@@ -1143,12 +1168,11 @@ function render(){
   ctx.font="15px 'Lilita One',sans-serif";ctx.textAlign='center';
   for(const m of msgs){if(m.tip)continue;const yy=m.y-(1-m.life)*20;ctx.globalAlpha=Math.min(1,m.life*2);ctx.fillStyle='#1e1309';ctx.fillText(m.text,m.x+1,yy+1);ctx.fillStyle='#ffd25a';ctx.fillText(m.text,m.x,yy)}
   ctx.globalAlpha=1;
-  // foreground fronds
+  // foreground lamp posts
   ctx.setTransform(DPR*S,0,0,DPR*S,0,0);
   const off=camX*1.25,gy=13*T-camY*1.1+40;
-  if(gy<VH+40&&!L.isDark){ctx.fillStyle='rgba(10,40,22,.85)';for(let i=Math.floor(off/160)-1;i<(off+VW)/160+1;i++){if(hash(i*13)<.55)continue;const x=i*160-off;for(let k=0;k<5;k++){ctx.save();ctx.translate(x,gy);ctx.rotate(-1.1+k*.55);ctx.beginPath();ctx.ellipse(0,-26,7,28,0,0,7);ctx.fill();ctx.restore()}}}
-  if(L.pal.night){for(let i=0;i<26;i++){const x=((hash(i)*VW*1.6-camX*.6)%(VW*1.6)+VW*1.6)%(VW*1.6)-VW*.3+Math.sin(clock*.7+i)*14,y=hash(i+40)*VH*.85+Math.sin(clock*.9+i*2)*10,a=.4+.6*Math.max(0,Math.sin(clock*2+i*1.7));ctx.globalAlpha=a;ctx.fillStyle='rgba(220,255,120,.35)';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();ctx.fillStyle='#eaff8a';ctx.fillRect(x-1,y-1,2,2)}ctx.globalAlpha=1}
-  for(const m of msgs)if(m.tip&&state==='play'){ctx.font="800 14px Nunito,sans-serif";ctx.textAlign='center';const w=Math.min(VW-40,ctx.measureText(m.text).width+28);ctx.globalAlpha=Math.min(1,m.life*2)*.9;ctx.fillStyle='#0d2218';rr((VW-w)/2,12,w,28,10);ctx.fill();ctx.globalAlpha=Math.min(1,m.life*2);ctx.fillStyle='#ffd25a';ctx.fillText(m.text,VW/2,31)}
+  if(gy<VH+140&&!L.isDark){ctx.fillStyle='rgba(14,18,28,.8)';for(let i=Math.floor(off/200)-1;i<(off+VW)/200+1;i++){if(hash(i*13)<.6)continue;const x=i*200-off;ctx.fillRect(x-2,gy-150,4,170);ctx.fillRect(x-2,gy-150,18,3);ctx.fillRect(x+12,gy-150,6,5);if(L.pal.night){ctx.save();ctx.fillStyle='rgba(255,224,138,.9)';ctx.fillRect(x+12,gy-146,6,2);ctx.restore()}}}
+  for(const m of msgs)if(m.tip&&state==='play'){ctx.font="800 14px Nunito,sans-serif";ctx.textAlign='center';const w=Math.min(VW-40,ctx.measureText(m.text).width+28);ctx.globalAlpha=Math.min(1,m.life*2)*.9;ctx.fillStyle='#151c2b';rr((VW-w)/2,12,w,28,10);ctx.fill();ctx.globalAlpha=Math.min(1,m.life*2);ctx.fillStyle='#ffd25a';ctx.fillText(m.text,VW/2,31)}
   ctx.globalAlpha=1;
   if(state==='intro')introScreen();
   if(winT>0){ctx.fillStyle=`rgba(255,240,180,${Math.min(.5,(1.4-winT)*.6)})`;ctx.fillRect(0,0,VW,VH)}
@@ -1166,7 +1190,7 @@ function updateCam(dt){
 
 /* ---------- intro ---------- */
 let introT=0,flyers=[],crashed=false,said=0;
-const CAPS=[[0,5.2,'Era uma vez o Renato Bicicleta, o ciclista mais famoso da selva.'],[5.2,9.6,'Num tombo feio, a bicicleta voou em pedaços. As peças ganharam vida e a selva pegou fogo!'],[9.6,13.6,'Agora é no cipó! Junte as bicicletinhas, apague o fogo e chegue à bicicleta dourada.']];
+const CAPS=[[0,5.2,'Era uma vez o Renato Bicicleta, o ciclista mais famoso da cidade.'],[5.2,9.6,'Num tombo feio, a bicicleta voou em pedaços. As peças ganharam vida e os tocos da praça pegaram fogo!'],[9.6,13.6,'Agora é pendurado nos cabos! Junte as bicicletinhas, apague o fogo e chegue à loja MaxBike.']];
 function startIntro(){
   loadFrom(mk(80,'',PAL[0]).ground(0,37,13).fire(35,12).water(38,51).vine(41,4,7).ground(52,79,13).finish(64,11));
   fires[0].on=false;fires[0].out=9;
@@ -1204,7 +1228,7 @@ function introStep(dt){
     const v=vines[0],th=.9*Math.sin((t-9.6)*2.3-.2),w=.9*2.3*Math.cos((t-9.6)*2.3-.2);
     p.swing={v,L:v.L,th,w};p.ground=false;p.face=w>=0?1:-1;
     p.x=v.ax+Math.sin(th)*v.L-p.w/2;p.y=v.ay+Math.cos(th)*v.L+4;p.anim+=dt*4;
-    if(said<4){said=4;bubble={text:'Uhuuu, cipó!',life:2}}
+    if(said<4){said=4;bubble={text:'Uhuuu, que cabo!',life:2}}
     if(t>12&&said<5){said=5;bubble={text:'Eu amo o Sérgio!',life:2}}
   }
   const tx=t<13.6?p.x-VW*.4:fin.x-VW*.5;
@@ -1231,7 +1255,7 @@ function introScreen(){
     for(const wd of words){const tt=cur?cur+' '+wd:wd;if(cur&&ctx.measureText(tt).width>mw){lines.push(cur);cur=wd}else cur=tt}
     lines.push(cur);
     const h=lines.length*20+16,w=Math.max(...lines.map(l=>ctx.measureText(l).width))+28,x=(VW-w)/2,y=VH-h-12;
-    ctx.globalAlpha=a*.85;ctx.fillStyle='#0d2218';rr(x,y,w,h,12);ctx.fill();
+    ctx.globalAlpha=a*.85;ctx.fillStyle='#151c2b';rr(x,y,w,h,12);ctx.fill();
     ctx.globalAlpha=a;ctx.fillStyle='#fff8e6';ctx.textAlign='center';ctx.textBaseline='middle';
     lines.forEach((l,i)=>ctx.fillText(l,VW/2,y+18+i*20));
     ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
@@ -1239,10 +1263,9 @@ function introScreen(){
   if(t>13.6){
     const a=Math.min(1,(t-13.6)*1.5);
     ctx.globalAlpha=a;ctx.textAlign='center';
-    ctx.font="44px 'Lilita One',sans-serif";
-    ctx.fillStyle='#7a3b12';ctx.fillText('Renato Bicicleta',VW/2+2,VH*.36+3);ctx.fillStyle='#ffd25a';ctx.fillText('Renato Bicicleta',VW/2,VH*.36);
-    ctx.font="30px 'Lilita One',sans-serif";
-    ctx.fillStyle='#7a3b12';ctx.fillText('na Selva',VW/2+2,VH*.36+38);ctx.fillStyle='#fff8e6';ctx.fillText('na Selva',VW/2,VH*.36+35);
+    const tt='Renato Bicicleta - MaxBike',fs=Math.min(44,(VW-40)/13.5);
+    ctx.font=fs+"px 'Lilita One',sans-serif";
+    ctx.fillStyle='#7a3b12';ctx.fillText(tt,VW/2+2,VH*.4+3);ctx.fillStyle='#ffd25a';ctx.fillText(tt,VW/2,VH*.4);
     ctx.globalAlpha=1;
   }
 }
@@ -1258,7 +1281,7 @@ function buildMenu(){
   }).join('');
 }
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
-function start(i){rotSeen=true;$('rotHint').classList.add('hide');fireTouch.clear();loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
+function start(i){goFull();rotSeen=true;$('rotHint').classList.add('hide');fireTouch.clear();loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
 function resume(){state='play';show(null);last=performance.now()}
 function menu(){state='title';buildMenu();show('sTitle')}
@@ -1276,7 +1299,7 @@ function showWin(){
   $('wF').textContent=`${got}/${fruits.length}`;
   $('wT').textContent=`${Math.round(lvTime)}s`;
   $('wD').textContent=deaths;
-  $('wMsg').textContent=last?'Renato atravessou a selva inteira de cipó em cipó e montou a bicicleta dourada. Tente de novo para pegar todas as bicicletinhas.':(got===fruits.length?'Todas as bicicletinhas! Selva limpa.':'Dá para voltar depois e pegar as bicicletinhas que faltaram.');
+  $('wMsg').textContent=last?'Renato atravessou a cidade inteira, chegou à loja MaxBike e montou a bicicleta dourada. Tente de novo para pegar todas as bicicletinhas.':(got===fruits.length?'Todas as bicicletinhas! Rua limpa.':'Dá para voltar depois e pegar as bicicletinhas que faltaram.');
   $('bNext').classList.toggle('hide',last);
   show('sWin');
 }
