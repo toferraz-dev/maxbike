@@ -74,6 +74,10 @@ h2{font-size:clamp(28px,6vw,38px)}
 .shop b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:16px;color:var(--ink)}
 .shop small{font-size:12px;font-weight:700;opacity:.8}
 .shop .btn{min-height:38px;font-size:15px;padding:6px 10px}
+.upd{margin-top:10px;background:#2f6b4c;border:2px solid #7cc95a;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ver{margin-top:10px;font-size:12px;font-weight:700;opacity:.6}
+.scenes{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scenes .btn{min-height:32px;font-size:13px;padding:4px 10px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .card.wide{width:min(860px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 20px;align-items:center}
 .card.wide .how{grid-template-columns:1fr;margin-top:0}
@@ -116,9 +120,11 @@ body.app #fsB{display:none!important}
     <div>
     <h1>Renato Bicicleta - MaxBike</h1>
     <p>A bicicleta do Renato voou em pedaços no meio da cidade e as peças ganharam vida. Junte as bicicletinhas, apague os tocos em chamas e chegue à loja MaxBike. São 9 fases e uma corrida final, com 5 vidas em cada fase.</p>
-    <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 9 peças</span><small id="gNext"></small><small id="gStars"></small></div></div>
+    <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 9 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
+    <div class="upd hide" id="upd"><span>Tem uma versão nova do jogo.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
+    <div class="ver">Versão 13/12 21h10</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -417,6 +423,15 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<9;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
+const VERSION='13/12 21h10';
+function checkUpdate(){
+  if(!/github\.io$/.test(location.hostname)||!window.fetch)return;
+  const base=location.origin+location.pathname;
+  fetch(base+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=t.match(/const VERSION='([^']+)'/);
+    if(m&&m[1]!==VERSION){$('upd').classList.remove('hide');$('bUpd').onclick=()=>location.replace(base+'?v='+Date.now())}
+  }).catch(()=>{});
+}
 function store(){try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}catch(e){}}
 
 /* ---------- audio ---------- */
@@ -841,9 +856,9 @@ const BOTECO={
   8:[['R','Sérgio, olha a bicicleta dourada!'],['S','Que linda! Tem porta-copo?'],['R','Bicicleta não tem porta-copo, Sérgio!'],['S','Então eu vou na garupa segurando a cerveja.'],['R','Vem, cachaceiro. Eu te amo, mas hoje você vai de capacete.'],['S','Partiu Corrida MaxBike! Saideira na chegada!']]
 };
 let bot=null;
-function startBoteco(i){bot={i,k:0,t:0};state='boteco';document.body.classList.add('intro');$('skip').textContent='Pular cena';$('skip').classList.remove('hide');show(null)}
+function startBoteco(i,replay){bot={i,k:0,t:0,replay:!!replay};state='boteco';document.body.classList.add('intro');$('skip').textContent='Pular cena';$('skip').classList.remove('hide');show(null)}
 function nextBoteco(){if(!bot)return;bot.k++;bot.t=0;sfx.grab();if(bot.k>=BOTECO[bot.i].length)endBoteco()}
-function endBoteco(){if(!bot)return;save.seen[bot.i]=1;store();bot=null;document.body.classList.remove('intro');$('skip').classList.add('hide');$('skip').textContent='Pular intro';showWin()}
+function endBoteco(){if(!bot)return;const rp=bot.replay;save.seen[bot.i]=1;store();bot=null;document.body.classList.remove('intro');$('skip').classList.add('hide');$('skip').textContent='Pular intro';if(rp)menu();else showWin()}
 function drawSergio(x,y,t){
   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.7)*.06);
   ctx.lineCap='round';ctx.lineJoin='round';
@@ -1497,6 +1512,8 @@ function buildMenu(){
   $('gNext').textContent=n<9?`Próxima peça: ${PARTS[n]} (termine a Fase ${n+1})`:'Bicicleta pronta! A Corrida MaxBike está aberta.';
   let tot=0;for(let i=0;i<LEVELS.length;i++)tot+=save.stars[i]||0;$('gStars').textContent=`Estrelas: ${tot} de ${LEVELS.length*3}`;
   $('tCoins').textContent=save.coins;
+  const sc=[2,5,8].filter(i=>save.best[i]!=null);
+  $('gScenes').innerHTML=sc.length?sc.map((i,k)=>`<button class="btn alt" data-b="${i}">Boteco ${[2,5,8].indexOf(i)+1}</button>`).join(''):'';
   drawGarage();
 }
 function buildShop(){
@@ -1518,13 +1535,14 @@ $('shopList').addEventListener('click',e=>{
     else if(it.k==='shirt')save.wear.shirt=id;else if(it.k==='acc')save.wear[id]=!save.wear[id];}
   store();buildShop();
 });
+$('gScenes').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;audio();startBoteco(+b.dataset.b,true)});
 $('bShop').onclick=()=>{audio();buildShop();show('sShop')};
 $('bShopBack').onclick=()=>{buildMenu();show('sTitle')};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
 function start(i){goFull();fireTouch.clear();loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
 function resume(){state='play';show(null);last=performance.now()}
-function menu(){state='title';buildMenu();show('sTitle')}
+function menu(){state='title';buildMenu();show('sTitle');checkUpdate()}
 function winLevel(){
   if(winT>0)return;lastRes=null;
   winT=1.4;sfx.win();burst(fin.x+12,fin.y-8,30,['#ffd25a','#fff6c2','#e8503a','#7cc95a'],180);
@@ -1588,7 +1606,7 @@ function frame(now){
   render();
   requestAnimationFrame(frame);
 }
-buildMenu();
+buildMenu();checkUpdate();
 loadLevel(0);
 startIntro();
 requestAnimationFrame(frame);
