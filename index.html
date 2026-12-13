@@ -721,24 +721,28 @@ function say(kind,chance){
   const a=LINES[kind],fresh=a.filter(x=>!recent.includes(x)),pool=fresh.length?fresh:a;
   const t=pool[Math.floor(Math.random()*pool.length)];
   recent.push(t);if(recent.length>30)recent.shift();
-  bubble={text:t,life:2.6};talkT=8+Math.random()*7;
+  const lf=Math.max(4.5,Math.min(7.5,3.2+t.split(' ').length*.35));bubble={text:t,life:lf,max:lf};talkT=lf+6+Math.random()*6;
 }
 function drawBubble(){
   if(!bubble||!p||p.dead)return;
-  ctx.font="800 10px Nunito,sans-serif";
+  if(bubble.max==null)bubble.max=bubble.life;
+  ctx.font="900 13px Nunito,sans-serif";
   const lines=[];let cur='';
-  for(const wd of bubble.text.split(' ')){const t=cur?cur+' '+wd:wd;if(cur&&ctx.measureText(t).width>150){lines.push(cur);cur=wd}else cur=t}
+  for(const wd of bubble.text.split(' ')){const t=cur?cur+' '+wd:wd;if(cur&&ctx.measureText(t).width>175){lines.push(cur);cur=wd}else cur=t}
   lines.push(cur);
-  const tw=Math.max(...lines.map(l=>ctx.measureText(l).width)),w=tw+12,h=6+lines.length*12;
+  const tw=Math.max(...lines.map(l=>ctx.measureText(l).width)),w=tw+20,h=12+lines.length*15;
   let bx=p.x+p.w/2-w/2;bx=Math.max(camX+4,Math.min(camX+VW-w-4,bx));
-  const by=p.y-(p.swing?38:30)-h;
-  ctx.globalAlpha=Math.min(1,bubble.life*4,(2.6-bubble.life)*8+.2);
-  ctx.fillStyle='#fff8e6';rr(bx,by,w,h,8);ctx.fill();
+  const by=Math.max(camY!=null?camY+4:4,p.y-(p.swing?40:32)-h);
+  const ap=Math.min(1,(bubble.max-bubble.life)*6+.15),sc=.85+.15*ap;ctx.globalAlpha=Math.min(1,bubble.life*3,ap);
+  ctx.save();const cx0=bx+w/2,cy0=by+h;ctx.translate(cx0,cy0);ctx.scale(sc,sc);ctx.translate(-cx0,-cy0);
+  ctx.fillStyle='rgba(0,0,0,.35)';rr(bx+2,by+3,w,h,10);ctx.fill();
+  ctx.fillStyle='#ffffff';rr(bx,by,w,h,10);ctx.fill();
   const tx=Math.max(bx+8,Math.min(bx+w-8,p.x+p.w/2));
-  ctx.beginPath();ctx.moveTo(tx-4,by+h-1);ctx.lineTo(tx,by+h+5);ctx.lineTo(tx+3,by+h-1);ctx.fill();
-  ctx.strokeStyle='rgba(30,19,9,.35)';ctx.lineWidth=1;rr(bx,by,w,h,8);ctx.stroke();
-  ctx.fillStyle='#2a1a0a';ctx.textAlign='left';ctx.textBaseline='middle';lines.forEach((l,i)=>ctx.fillText(l,bx+6,by+9.5+i*12));
-  ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
+  ctx.beginPath();ctx.moveTo(tx-6,by+h-1);ctx.lineTo(tx,by+h+8);ctx.lineTo(tx+5,by+h-1);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#f5b400';ctx.lineWidth=2.5;rr(bx,by,w,h,10);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(tx-6,by+h);ctx.lineTo(tx,by+h+8);ctx.lineTo(tx+5,by+h);ctx.stroke();ctx.fillStyle='#ffffff';ctx.fillRect(tx-5,by+h-3,10,3);
+  ctx.fillStyle='#2a1a0a';ctx.textAlign='left';ctx.textBaseline='middle';lines.forEach((l,i)=>ctx.fillText(l,bx+10,by+13.5+i*15));
+  ctx.restore();ctx.textBaseline='alphabetic';ctx.globalAlpha=1;
 }
 
 /* ---------- drawing helpers ---------- */
@@ -1245,7 +1249,7 @@ function introStep(dt){
   if(bubble){bubble.life-=dt;if(bubble.life<=0)bubble=null}
   const fr=fires[0];
   if(fr.on&&Math.random()<dt*14)parts.push({x:fr.x+6+Math.random()*12,y:fr.y-30-Math.random()*20,vx:(Math.random()-.5)*20,vy:-60-Math.random()*40,life:.5,col:Math.random()<.5?'#ffd25a':'#ff7a1a',r:1.5+Math.random()*1.5});
-  if(t>1&&said<1){said=1;bubble={text:'Eu sou o Renato Bicicleta!',life:2.6}}
+  if(t>1&&said<1){said=1;bubble={text:'Eu sou o Renato Bicicleta!',life:4.2}}
   if(t<5.6){p.x=2*T+t/5.6*(31.2*T);p.y=13*T-36;p.anim+=dt*12;p.swing=null}
   else if(!crashed){
     crashed=true;fr.on=true;sfx.stomp();
@@ -1256,15 +1260,15 @@ function introStep(dt){
   if(crashed&&t<9.6){
     p.vy+=1200*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.y>=13*T-p.h){p.y=13*T-p.h;p.vy=0;p.vx=0;p.ground=true}
-    if(t>6.4&&said<2){said=2;bubble={text:'Minha bicicleta!',life:2.2}}
-    if(t>8.4&&said<3){said=3;bubble={text:'Eita! E agora?',life:1.4}}
+    if(t>6.4&&said<2){said=2;bubble={text:'Minha bicicleta!',life:3.5}}
+    if(t>8.4&&said<3){said=3;bubble={text:'Eita! E agora?',life:2.2}}
   }
   if(t>=9.6){
     const v=vines[0],th=.9*Math.sin((t-9.6)*2.3-.2),w=.9*2.3*Math.cos((t-9.6)*2.3-.2);
     p.swing={v,L:v.L,th,w};p.ground=false;p.face=w>=0?1:-1;
     p.x=v.ax+Math.sin(th)*v.L-p.w/2;p.y=v.ay+Math.cos(th)*v.L+4;p.anim+=dt*4;
-    if(said<4){said=4;bubble={text:'Uhuuu, que cabo!',life:2}}
-    if(t>12&&said<5){said=5;bubble={text:'Eu amo o Sérgio!',life:2}}
+    if(said<4){said=4;bubble={text:'Uhuuu, que cabo!',life:3.2}}
+    if(t>12&&said<5){said=5;bubble={text:'Eu amo o Sérgio!',life:3.2}}
   }
   const tx=t<13.6?p.x-VW*.4:fin.x-VW*.5;
   camX+=(Math.max(0,Math.min(L.w*T-VW,tx))-camX)*(1-Math.pow(.02,dt));
