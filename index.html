@@ -61,11 +61,13 @@ h2{font-size:clamp(28px,6vw,38px)}
 .card.wide{width:min(860px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 20px;align-items:center}
 .card.wide .how{grid-template-columns:1fr;margin-top:0}
 body.intro #pad{visibility:hidden}
-body.port #pad{flex-wrap:wrap;align-content:space-evenly;row-gap:10px;padding-top:10px}
+body.port #pad{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
 body.port #hud{order:-1;flex:1 0 100%}
 body.port #bl,body.port #br{margin-right:6px}
 body.port #bj{margin-left:auto;width:calc(var(--bs)*1.45)}
-body.port #lv{font-size:15px}
+body.port #lv{font-size:14px}
+body.port #hud .pill{padding:3px 10px;font-size:14px}
+body.port #hud button{width:32px;height:32px}
 #fsB{display:inline-flex;align-items:center;gap:8px}
 #iosHint{margin-top:10px;background:rgba(242,194,48,.14);border:2px solid rgba(242,194,48,.55);border-radius:14px;padding:8px 12px;font-size:14px;text-align:left;display:flex;gap:10px;align-items:center}
 #iosHint p{margin:0;max-width:none;font-size:14px}
@@ -169,10 +171,9 @@ function resize(){
   const port=ih>iw;document.body.classList.toggle('port',port);
   stage.style.width=SW+'px';stage.style.height=SH+'px';stage.style.transform='';
   if(port){
-    const bs=Math.round(Math.max(66,Math.min(96,iw*.2)));
+    const bs=Math.round(Math.max(56,Math.min(72,iw*.155)));
     document.documentElement.style.setProperty('--bs',bs+'px');
-    const game=Math.round(Math.min(ih*.64,iw*1.3));
-    pad.style.minHeight=Math.max(ih-game,bs+96)+'px';
+    pad.style.minHeight='0px';
   }else{
     const ph=Math.round(Math.max(66,Math.min(100,SH*.22)));
     document.documentElement.style.setProperty('--bs',(ph-12)+'px');
