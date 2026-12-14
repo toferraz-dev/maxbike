@@ -91,6 +91,16 @@ h2{font-size:clamp(28px,6vw,38px)}
 .hero{display:flex;gap:8px;justify-content:center;margin:10px 0 2px;align-items:center;flex-wrap:wrap;font-weight:800}
 .hero .btn{min-height:40px;font-size:15px;padding:6px 14px}
 .hero .btn.on{background:var(--sun);color:#3b1d06;box-shadow:0 4px 0 #b9791d;outline:3px solid #fff8e6;outline-offset:-3px}
+.nm{width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:3px solid #1c2a44;font:800 20px Nunito,sans-serif;color:#1c2a44;background:#fff8e6;text-align:center}
+.nmErr{min-height:18px;font-size:13px;font-weight:800;color:#ffb3a8}
+.rklv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.rklv .btn{min-height:34px;min-width:44px;padding:4px 8px;font-size:14px}
+.rkl{width:100%;text-align:left;margin-top:6px;max-height:46vh;overflow:auto}
+.rkl div{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;font-weight:800;font-size:15px}
+.rkl div:nth-child(odd){background:rgba(255,255,255,.07)}
+.rkl div.me{background:rgba(242,194,48,.28);outline:2px solid var(--sun)}
+.rkl b{width:30px;text-align:right;color:var(--sun)}.rkl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkl i{font-style:normal;opacity:.9}
+.rkNote{font-size:13px;opacity:.85;margin-top:8px;min-height:18px}
 .meds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px;text-align:left}
 .meds>div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 10px;display:flex;gap:9px;align-items:center}
 .meds .m{flex:none;width:36px;height:36px;border-radius:50%;background:#4a4f5a;color:#8a909c;display:flex;align-items:center;justify-content:center;font-family:'Lilita One',sans-serif;font-size:18px}
@@ -102,6 +112,39 @@ h2{font-size:clamp(28px,6vw,38px)}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .card.wide{width:min(860px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 20px;align-items:center}
 .card.wide .how{grid-template-columns:1fr;margin-top:0}
+.menu .mtop{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.3);border:2px solid rgba(242,194,48,.55);border-radius:999px;padding:4px 12px;font-weight:900;font-size:14px;color:var(--ink);min-height:36px;font-family:Nunito,sans-serif}
+button.chip{border-color:#f2c230}
+.chip .st{color:#ffd25a}
+.menu p.tag{font-size:14px;opacity:.9;margin-top:8px}
+.btn.big{display:block;width:100%;margin-top:14px;min-height:68px;font-size:26px;background:linear-gradient(180deg,#ffe07a,#f2a92e);box-shadow:0 5px 0 #b9791d,0 0 18px rgba(255,210,90,.45)}
+.btn.big small{font-size:13px;opacity:.85;margin-top:2px}
+.menu .lvls{display:block;margin-top:0}
+.world{margin-top:12px;background:rgba(0,0,0,.2);border-radius:16px;padding:8px 8px 10px;text-align:left}
+.world.off{opacity:.75}
+.whd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 8px;font-weight:900;font-size:12.5px;opacity:.95}
+.whd b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:18px;color:var(--sun)}
+.whd{flex-wrap:wrap}.whd span{text-align:right;margin-left:auto}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.menu .lvls .btn{min-height:84px;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
+.menu .lvls .btn .ln{font-size:19px;line-height:1}
+.menu .lvls .btn small{font-size:10.5px;max-width:100%;opacity:.85}
+.menu .lvls .btn .st{font-size:13px;letter-spacing:1px;color:#b9791d;line-height:1.1}
+.menu .lvls .btn.boss .st,.menu .lvls .btn.final .st{color:#ffe07a}
+.menu .lvls .btn.lk{background:#33405a;color:#b9c5db;box-shadow:0 4px 0 #1d2638;opacity:1}
+.menu .lvls .btn.lk.boss{background:linear-gradient(180deg,#6b4a46,#4a3330);outline-color:rgba(255,210,90,.45)}
+.menu .lvls .btn.lk .ln{opacity:.8}
+.menu .lvls .btn.nx{outline:3px solid #fff;outline-offset:-4px;animation:nxp 1.3s ease-in-out infinite}
+@keyframes nxp{50%{box-shadow:0 4px 0 #b9791d,0 0 16px rgba(255,255,255,.8)}}
+.mhd{margin-top:14px;text-align:left;font-family:'Lilita One',sans-serif;color:var(--sun);font-size:18px;padding-left:4px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.mgrid .btn{min-height:52px;font-size:16px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mgrid #fsB{flex-direction:row;gap:8px}
+.howd{text-align:left;background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px;margin-top:6px}
+.howd summary{font-family:'Lilita One',sans-serif;color:var(--sun);font-size:18px;cursor:pointer;list-style-position:inside}
+.howd .how{margin-top:10px}
+
 body.intro #pad{visibility:hidden}
 body.port #pad{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
 body.port #hud{order:-1;flex:1 0 100%}
@@ -140,19 +183,23 @@ body.app #fsB{display:none!important}
 </div>
 
 <div id="sTitle" class="ov">
-  <div class="card wide">
+  <div class="card wide menu">
     <div>
+    <div class="mtop"><button class="chip" id="bName"></button><span class="chip" id="mStars"></span><span class="chip" id="mCoins"><svg width="22" height="14" viewBox="0 0 22 14"><circle cx="5" cy="9" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><circle cx="17" cy="9" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><path d="M5 9l4-6h6l2 6M9 3l3 6h5M8 2h3" fill="none" stroke="#ffd25a" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="tCoins2">0</span></span></div>
     <h1>Renato Bicicleta - MaxBike</h1>
-    <p>A bicicleta do Renato voou em pedaços no meio da cidade e as peças ganharam vida. Junte as bicicletinhas, apague os tocos em chamas e chegue à loja MaxBike. São 12 fases, 4 chefões e uma corrida final, com 5 vidas em cada fase.</p>
-    <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
-    <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
+    <p class="tag">As peças da bicicleta do Renato fugiram pela cidade. Junte as bicicletinhas, apague os tocos em chamas e enfrente os chefões até a loja MaxBike.</p>
     <div class="upd hide" id="upd"><span id="updMsg">Nova versão disponível.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
+    <button class="btn big" id="bCont"></button>
+    <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
     <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-9</div>
+    <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
+    <div class="mhd">Mais</div>
+    <div class="mgrid"><button class="btn" id="bShop">Loja<small><span id="tCoins">0</span> bicicletinhas</small></button><button class="btn" id="bRank">Ranking<small>Tempos entre amigos</small></button><button class="btn alt" id="bMed">Medalhas<small><span id="tMed">0</span></small></button><button class="btn alt" id="bMus">Música: ligada</button><button class="btn alt" id="bIntro">Ver a intro</button><button class="btn alt hide" id="fsB"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
+    <div class="ver">Versão 2026.12.14-10</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
+    <details class="howd"><summary>Como jogar</summary>
     <div class="how">
       <div><b>Correr:</b> setas na esquerda.</div>
       <div><b>Pular:</b> botão grande na direita. Segure para pular mais alto.</div>
@@ -165,6 +212,7 @@ body.app #fsB{display:none!important}
       <div><b>Sérgio:</b> correndo, ele derruba tocos e muros em chamas no peito e, quando pisa numa peça, esmaga as outras em volta. Mas arranca mais devagar.</div>
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
+    </details>
   </div>
 </div>
 
@@ -221,6 +269,25 @@ body.app #fsB{display:none!important}
   </div>
 </div>
 
+<div id="sName" class="ov hide">
+  <div class="card" style="display:block">
+    <h2>Qual é o seu nome?</h2>
+    <p>Ele aparece no ranking entre amigos, junto com os seus tempos.</p>
+    <input class="nm" id="nmIn" maxlength="16" autocomplete="nickname" autocapitalize="words" enterkeyhint="done">
+    <div class="nmErr" id="nmErr"></div>
+    <div class="row"><button class="btn" id="bNmOk">Salvar e jogar</button><button class="btn alt hide" id="bNmBack">Voltar</button></div>
+  </div>
+</div>
+<div id="sRank" class="ov hide">
+  <div class="card wide" style="display:block">
+    <h2>Ranking entre amigos</h2>
+    <p>Os 20 melhores tempos de cada fase. O seu nome fica destacado.</p>
+    <div class="rklv" id="rkLv"></div>
+    <div class="rkl" id="rkList"></div>
+    <div class="rkNote" id="rkNote"></div>
+    <div class="row"><button class="btn" id="bRkBack">Voltar</button></div>
+  </div>
+</div>
 <div id="sMed" class="ov hide">
   <div class="card wide" style="display:block">
     <h2>Medalhas</h2>
@@ -528,6 +595,7 @@ function genDaily(key){
 let save={un:1,best:{}};
 try{const s=JSON.parse(localStorage.getItem('cipo-dourado')||'null');if(s&&s.un)save=s}catch(e){}
 save=Object.assign({un:1,best:{},stars:{},time:{},coins:0,own:{},wear:{shirt:'azul',oculos:false,capacete:false},seen:{},med:{},cnt:{},hero:'r',music:true,daily:{last:null,streak:0,day:null,t:null}},save);
+save.name=typeof save.name==='string'?save.name:'';save.rq=Array.isArray(save.rq)?save.rq.slice(-20):[];
 save.wear=Object.assign({sshirt:'branca',cordao:false,bike:'padrao'},save.wear);
 const isS=()=>save.hero==='s';
 const PARTS=['Roda de trás','Roda da frente','Quadro','Garfo','Guidão','Selim','Pedais','Pinhão','Catraca','Corrente','Freios','Pintura dourada'];
@@ -563,7 +631,62 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-9';
+const VERSION='2026.12.14-10';
+const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
+let sbBearer=true,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
+function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
+const cpCount=i=>12+(BOSSES[i]?1+BOSSES[i].hp:0);
+let runId=null,runTok=0;
+function startRun(i){runId=null;const tok=++runTok;if(i>RACE)return;rpc('start_run',{p_level:i+1}).then(j=>{if(tok===runTok&&j&&j.ok&&j.run_id)runId=j.run_id},()=>{})}
+function rpc(name,body){
+  if(!window.fetch)return Promise.reject(new Error('offline'));
+  const go=b=>fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:Object.assign({'apikey':SB_KEY,'Content-Type':'application/json'},b?{'Authorization':'Bearer '+SB_KEY}:{}),body:JSON.stringify(body)});
+  return go(sbBearer).then(r=>{if(r.status===401&&sbBearer){sbBearer=false;return go(false)}return r}).then(r=>r.json().then(j=>{if(!r.ok)throw Object.assign(new Error('http '+r.status),{j});return j}));
+}
+const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim();
+const nameOk=v=>/^[\p{L}\p{N} _.\-]{2,16}$/u.test(v);
+function askName(after){nameAfter=after||null;$('nmIn').value=save.name||'';$('nmErr').textContent='';$('bNmOk').textContent=save.name?'Salvar':'Salvar e jogar';$('bNmBack').classList.toggle('hide',!save.name);show('sName');setTimeout(()=>{try{$('nmIn').focus()}catch(e){}},50)}
+$('bNmOk').onclick=()=>{const v=cleanName($('nmIn').value);if(!nameOk(v)){$('nmErr').textContent='Use de 2 a 16 letras ou números (pode ter espaço, ponto, traço e _).';return}
+  save.name=v;store();try{$('nmIn').blur()}catch(e){}const a=nameAfter;nameAfter=null;if(a)a();else menu()};
+$('bNmBack').onclick=()=>{nameAfter=null;menu()};
+$('bName').onclick=()=>{audio();askName(menu)};
+function queueScore(i){
+  const tms=Math.round(lvTime*1000);if(!runId)return false;
+  const cp=runCp.filter(v=>v<tms);cp.push(tms);if(cp.length!==cpCount(i))return false;
+  const rid=runId;runId=null;
+  save.rq.push({p_run_id:rid,p_name:save.name,p_level:i+1,p_time_ms:tms,p_summary:{checkpoints:cp,deaths,bikes:got,hero:save.hero},p_version:VERSION});
+  if(save.rq.length>20)save.rq=save.rq.slice(-20);store();rqNext=0;setTimeout(flushRq,300);return true;
+}
+function flushRq(){
+  if(rqBusy||!save.rq.length||Date.now()<rqNext)return;
+  rqBusy=true;const e=save.rq[0];
+  rpc('submit_score',e).then(j=>{rqBusy=false;
+    if(j&&j.ok){save.rq.shift();store();rqNext=Date.now()+13000}
+    else if(j&&j.error==='muitos_envios'){rqNext=Date.now()+60000}
+    else if(j&&j.error){console.warn('ranking recusou:',j.error);save.rq.shift();store();rqNext=Date.now()+13000}
+    else{save.rq.shift();store();rqNext=Date.now()+13000}
+  },()=>{rqBusy=false;rqNext=Date.now()+60000});
+}
+setInterval(()=>{if(save.rq&&save.rq.length)flushRq()},15000);
+addEventListener('online',()=>{rqNext=0;flushRq()});
+let rkLevel=1;
+const rkLab=l=>l===RACE+1?'Corrida':String(l);
+function buildRank(l){
+  rkLevel=l;
+  $('rkLv').innerHTML=Array.from({length:RACE+1},(_,k)=>`<button class="btn ${k+1===l?'':'alt'}" data-l="${k+1}">${rkLab(k+1)}</button>`).join('');
+  $('rkList').innerHTML='<div><span>Carregando o ranking...</span></div>';
+  const pend=save.rq.length;$('rkNote').textContent=pend?`${pend} ${pend===1?'tempo seu está esperando':'tempos seus estão esperando'} a internet para entrar no ranking.`:`Você joga como ${save.name}.`;
+  rpc('get_ranking',{p_level:l,p_limit:20}).then(rows=>{
+    if(rkLevel!==l)return;
+    if(!Array.isArray(rows)||!rows.length){$('rkList').innerHTML=`<div><span>Ninguém terminou ${l===RACE+1?'a Corrida':'a Fase '+l} ainda. Seja o primeiro!</span></div>`;return}
+    const me=(save.name||'').toLowerCase();
+    $('rkList').innerHTML=rows.map(r=>`<div class="${String(r.player_name).toLowerCase()===me?'me':''}"><b>${r.pos}º</b><span>${escH(r.player_name)}</span><i>${(r.time_ms/1000).toFixed(1)}s</i></div>`).join('');
+  },()=>{if(rkLevel===l)$('rkList').innerHTML='<div><span>Não consegui abrir o ranking agora. Confira a internet e tente de novo.</span></div>'});
+}
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('rkLv').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)buildRank(+b.dataset.l)});
+$('bRank').onclick=()=>{audio();buildRank(lvlIdx<=RACE?lvlIdx+1:1);show('sRank')};
+$('bRkBack').onclick=()=>menu();
 const verN=v=>String(v).split(/\D+/).filter(Boolean).map(Number);
 function verCmp(a,b){const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 const updDir=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -632,6 +755,7 @@ const sfx={
 const inp={l:false,r:false,j:false};let jumpBuf=0,jumpWas=false;
 const keys={};
 addEventListener('keydown',e=>{
+  if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')$('bNmOk').click();return}
   if(['ArrowLeft','ArrowRight','ArrowUp',' ','Space'].includes(e.key))e.preventDefault();
   keys[e.code]=true;audio();
   if((e.code==='Escape'||e.code==='KeyP')&&state==='play')pause();
@@ -836,6 +960,7 @@ function step(dt){
   if(winT>0)return;
   if(p.dead){deadT-=dt;if(deadT<=0){if(lives<=0){gameOver();return}spawn();bubble=null;say('back',.6)}return}
   lvTime+=dt;
+  if(p&&fin&&!inBoss&&lvlIdx<=RACE){const step=fin.x/12.5,ms=Math.round(lvTime*1000),l=runCp.length?runCp[runCp.length-1]:0;if(cpMark<11&&p.x>=(cpMark+1)*step&&ms-l>=600){cpMark++;runCp.push(ms)}}
   if(p.turbo>0)p.turbo-=dt;if(p.ext>0)p.ext-=dt;if(p.inv>0)p.inv-=dt;
   if(p.turbo>0&&Math.abs(p.vx)>60&&Math.random()<dt*40)parts.push({x:p.x+(p.vx>0?0:p.w),y:p.y+6+Math.random()*12,vx:-p.vx*.3,vy:-10,life:.3,col:Math.random()<.5?'#ff7a1a':'#ffd25a',r:2});
   if(bubble){bubble.life-=dt;if(bubble.life<=0)bubble=null}
@@ -1768,7 +1893,7 @@ function startIntro(){
 }
 function endIntro(){
   document.body.classList.remove('intro');$('skip').classList.add('hide');bubble=null;
-  loadLevel(0);menu();
+  loadLevel(0);menu();if(!save.name)askName(menu);
 }
 function introStep(dt){
   introT+=dt;clock+=dt;const t=introT;
@@ -1858,8 +1983,8 @@ function arenaFor(i,cur){
   if(B.k==='rei'){A.fire(5,12);A.fire(9,12)}
   return A;
 }
-function enterBoss(){
-  const i=lvlIdx;bossKeep={got,fruits,lvTime,deaths,lives};
+function enterBoss(){cpPush();
+  const i=lvlIdx;bossKeep={got,fruits,lvTime,deaths,lives,cp:runCp.slice()};
   loadFrom(arenaFor(i,L));
   got=bossKeep.got;fruits=bossKeep.fruits.map(f=>Object.assign({},f,{x:-9999}));lvTime=bossKeep.lvTime;deaths=bossKeep.deaths;lives=bossKeep.lives;
   $('lc').textContent=lives;updFruit();inBoss=true;
@@ -1929,7 +2054,7 @@ function updateBoss(dt){
     case 'rise':b.y-=130*dt;if(b.y<=2.2*T){b.y=2.2*T;nextAttack()}break;
   }
 }
-function hitBoss(){
+function hitBoss(){cpPush();
   const b=boss;b.hp--;b.hurt=1;p.vy=-430;sfx.stomp();shakeT=.25;cnt('stomp');
   burst(b.x+b.w/2,b.y+8,18,['#ffd25a','#e8503a','#fff8e6'],170);
   if(b.hp<=0){bossTip=null;b.st='dead';b.t=1.6;sfx.bossDown();bubble=null;say('bossWin',1);medal(BOSSES[b.i].med);for(const q of bolts)q.alive=false;return}
@@ -2137,18 +2262,41 @@ function musicTick(){
 }
 
 /* ---------- flow ---------- */
-function show(id){for(const s of['sTitle','sPause','sWin','sOver','sShop','sMed'])$(s).classList.toggle('hide',s!==id);}
+function show(id){for(const s of['sTitle','sPause','sWin','sOver','sShop','sMed','sName','sRank'])$(s).classList.toggle('hide',s!==id);}
+function contTarget(){
+  for(let i=0;i<NREG;i++)if(save.best[i]==null&&i+1<=save.un)return{i,word:i===0?'Começar':'Continuar'};
+  if(save.best[RACE]==null&&RACE+1<=save.un)return{i:RACE,word:'Continuar'};
+  if(save.best[TRAF]==null&&save.best[5]!=null)return{i:TRAF,word:'Continuar'};
+  let lo=0;for(let i=1;i<NREG;i++)if((save.stars[i]||0)<(save.stars[lo]||0))lo=i;
+  return{i:lo,word:(save.stars[lo]||0)<3?'Buscar estrelas':'Jogar de novo',done:true};
+}
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function buildMenu(){
-  $('lvls').innerHTML=NAMES.slice(0,DAILY).map((n,i)=>{
-    const lock=i===TRAF?save.best[5]==null:i+1>save.un,b=save.best[i],st=save.stars[i]||0,tm=save.time[i];
-    const sub=lock?(i===RACE?'Monte a bike':i===TRAF?'Termine a Fase 6':'Bloqueada'):(b!=null?`${starTxt(st)} ${tm!=null?Math.round(tm)+'s':''}`:n);
+  const lockOf=i=>i===TRAF?save.best[5]==null:i+1>save.un;
+  const nx=contTarget();
+  const tile=i=>{
+    const lock=lockOf(i),b=save.best[i],st=save.stars[i]||0,tm=save.time[i],n=NAMES[i];
     const bs=BOSSES[i],bc=bs?' boss'+(bs.k==='rei'?' final':''):'';
     const bdg=bs?`<span class="bdg">${bs.k==='rei'?'<svg width="12" height="10" viewBox="0 0 13 11"><path d="M1 10V3l3 3 2.5-5 2.5 5 3-3v7z" fill="#3b1d8a"/></svg>CHEFÃO FINAL':'<svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#ffd25a" stroke-width="2.6" stroke-dasharray="1.7 1.2"/><circle cx="6" cy="6" r="1.5" fill="#ffd25a"/></svg>CHEFÃO'}</span>`:'';
-    return `<button class="btn${bc||(i+1===save.un?'':' alt')}" data-l="${i}" ${lock?'disabled':''}>${bdg}${lvLabel(i)}<small>${sub}</small></button>`;
-  }).join('');
+    const lab=i===RACE?'Corrida':i===TRAF?'Trânsito':String(i+1);
+    let body;
+    if(lock){const why=i===RACE?'Termine a Fase 12':i===TRAF?'Termine a Fase 6':'Termine a Fase '+i;
+      body=`<span class="ln"><svg width="14" height="16" viewBox="0 0 14 16" style="vertical-align:-1px;margin-right:4px"><rect x="1" y="7" width="12" height="9" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${lab}</span><small>${n}</small><small>${why}</small>`}
+    else body=`<span class="ln">${lab}</span><small>${n}</small>${b!=null?`<span class="st">${starTxt(st)}</span><small>${tm!=null?'Recorde '+tm+'s':''}</small>`:'<small>Nova!</small>'}`;
+    const cls=lock?' lk'+bc:(bc||(i===nx.i&&!nx.done?' nx':(b==null?'':' alt')));
+    return `<button class="btn${cls}" data-l="${i}" ${lock?'disabled':''}>${bdg}${body}</button>`;
+  };
+  const W=[['Bairro',0],['Centro',3],['Obras',6],['Alto da cidade',9]];
+  let html='';
+  for(const [wn,f] of W){let sst=0;for(let k=f;k<f+3;k++)sst+=save.stars[k]||0;const off=lockOf(f);
+    html+=`<div class="world${off?' off':''}"><div class="whd"><b>${wn}</b><span>Fases ${f+1} a ${f+3} · <span style="color:#ffd25a">★</span> ${sst}/9 · Chefão: ${BOSSES[f+2].n}</span></div><div class="wg">${[f,f+1,f+2].map(tile).join('')}</div></div>`}
+  html+=`<div class="world"><div class="whd"><b>Especiais</b><span>Corrida e avenida</span></div><div class="wg two">${tile(RACE)}${tile(TRAF)}</div></div>`;
+  $('lvls').innerHTML=html;
+  {const c=$('bCont');c.dataset.l=nx.i;const bs=BOSSES[nx.i];
+    c.innerHTML=`${nx.word}<small>${lvLabel(nx.i)} · ${NAMES[nx.i]}${bs?' · Chefão: '+bs.n:''}</small>`}
   const n=partsOwned();$('gTxt').textContent=`${n} de ${NREG} peças`;
   $('gNext').textContent=n<NREG?`Próxima peça: ${PARTS[n]} (termine a Fase ${n+1})`:'Bicicleta pronta! A Corrida MaxBike está aberta.';
+  $('bName').innerHTML=`<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="4.5" r="3" fill="#ffd25a"/><path d="M1.5 13.5a5.5 5.5 0 0 1 11 0z" fill="#ffd25a"/></svg>${escH(save.name||'Seu nome')}<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10l1-3 5-5 2 2-5 5z" fill="none" stroke="#ffd25a" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   let tot=0;for(let i=0;i<DAILY;i++)tot+=save.stars[i]||0;$('gStars').textContent=`Estrelas: ${tot} de ${DAILY*3}`;
   {const D=save.daily,k=dayKey(),done=D.last===k,lock=save.best[1]==null,stk=D.last===k||D.last===dayKey(-1)?D.streak:0,next=20+5*Math.min(stk,6);const b=$('bDaily');
     b.disabled=lock;b.classList.toggle('done',done);
@@ -2156,6 +2304,8 @@ function buildMenu(){
   $('tCoins').textContent=save.coins;
   $('tMed').textContent=`${Object.keys(save.med).length}/${MEDALS.length}`;
   musLabel();
+  $('tCoins2').textContent=save.coins;
+  {let t=0;for(let i=0;i<DAILY;i++)t+=save.stars[i]||0;$('mStars').innerHTML=`<span class="st">★</span> ${t} de ${DAILY*3}`}
   for(const b of $('hero').querySelectorAll('button'))b.classList.toggle('on',b.dataset.h===save.hero);
   const sc=Object.keys(BOTECO).map(Number).filter(i=>save.best[i]!=null);
   $('gScenes').innerHTML=sc.length?'<small style="width:100%">Rever cena do boteco:</small>'+sc.map(i=>`<button class="btn alt" data-b="${i}">${i+1}</button>`).join(''):'';
@@ -2191,11 +2341,12 @@ $('gScenes').addEventListener('click',e=>{const b=e.target.closest('button[data-
 $('bShop').onclick=()=>{audio();buildShop();show('sShop')};
 $('bShopBack').onclick=()=>{buildMenu();show('sTitle')};
 $('bDaily').onclick=()=>{if($('bDaily').disabled)return;audio();start(DAILY)};
+$('bCont').onclick=()=>{audio();start(+$('bCont').dataset.l)};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
-function start(i){goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
+function start(i,keepRun){if(!save.name){askName(()=>start(i));return}runCp=[];cpMark=0;if(!keepRun)startRun(i);goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
 function resume(){state='play';show(null);last=performance.now()}
-function menu(){state='title';buildMenu();show('sTitle');checkUpdate()}
+function menu(){state='title';buildMenu();show('sTitle');checkUpdate();flushRq()}
 $('bUpd').onclick=()=>{audio();doUpdate()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='title')checkUpdate()});
 function winLevel(){
@@ -2221,7 +2372,8 @@ function finishLevel(){
   cnt('bikes',got);if(deaths===0)medal('limpo');if(st===3)medal('tres');if(isS())medal('sergio');if(partsOwned()>=NREG)medal('bike');if(i===RACE)medal('corrida');if(i===TRAF)medal('transito');
   {let all=true;for(let k=0;k<NREG;k++)if((save.stars[k]||0)<3)all=false;if(all)medal('perfeito')}
   store();
-  lastRes={i,first,tm,c,st,rec,part:first&&i<NREG?PARTS[i]:null,meds:newMeds.slice(),boss:BOSSES[i]?BOSSES[i].n:null};
+  const sent=i<=RACE&&queueScore(i);
+  lastRes={i,first,tm,c,st,rec,sent,part:first&&i<NREG?PARTS[i]:null,meds:newMeds.slice(),boss:BOSSES[i]?BOSSES[i].n:null};
   if(BOTECO[i]&&!save.seen[i])startBoteco(i);else showWin();
 }
 function showWin(){
@@ -2233,7 +2385,7 @@ function showWin(){
   $('wR').textContent=`${i===DAILY?save.daily.t:save.time[i]}s`;
   const pz=[];if(R.daily){if(R.first)pz.push(`Prêmio do dia: +${R.bonus} bicicletinhas${R.streak>1?` (${R.streak} dias seguidos)`:''}`);else pz.push('O prêmio de hoje já foi ganho. Amanhã tem desafio novo.')}if(R.boss)pz.push(`Chefão derrotado: ${R.boss}!`);if(R.rec)pz.push('Novo recorde!');if(R.part)pz.push(`Peça nova: ${R.part} (${partsOwned()} de ${NREG})`);if(got)pz.push(`+${got} bicicletinhas para a loja`);
   if(R.part&&partsOwned()===NREG)pz.push('Bicicleta montada! A Corrida MaxBike abriu.');
-  for(const m of (R.meds||[]))pz.push(`Medalha nova: ${m}`);
+  for(const m of (R.meds||[]))pz.push(`Medalha nova: ${m}`);if(R.sent)pz.push('Seu tempo foi para o ranking entre amigos.');
   $('wPrize').innerHTML=pz.join('<br>');$('wPrize').classList.toggle('hide',!pz.length);
   $('wTitle').textContent=i===DAILY?'Desafio do dia concluído!':i===TRAF?'Avenida vencida!':last?'Campeão da Corrida MaxBike!':(i===NREG-1?'Você achou a bicicleta dourada!':'Fase concluída!');
   $('wF').textContent=`${got}/${fruits.length}`;
@@ -2255,7 +2407,7 @@ $('bShare').onclick=()=>{
 $('bMenu').onclick=menu;$('bMenu2').onclick=menu;
 $('bNext').onclick=()=>start(lvlIdx+1);
 $('bAgain').onclick=()=>start(lvlIdx);
-$('bRetry').onclick=()=>{if(inBoss&&bossKeep){const k=bossKeep;start(lvlIdx);fruits=k.fruits;got=k.got;lvTime=k.lvTime;deaths=k.deaths;enterBoss();lives=maxLives();$('lc').textContent=lives}else start(lvlIdx)};$('bMenu3').onclick=menu;
+$('bRetry').onclick=()=>{if(inBoss&&bossKeep){const k=bossKeep;start(lvlIdx,true);runCp=k.cp.slice();cpMark=11;fruits=k.fruits;got=k.got;lvTime=k.lvTime;deaths=k.deaths;enterBoss();lives=maxLives();$('lc').textContent=lives}else start(lvlIdx)};$('bMenu3').onclick=menu;
 $('pb').onclick=pause;
 $('mb').onclick=()=>{muted=!muted;if(musG)musG.gain.value=muted?0:.7;$('mw').style.opacity=muted?0:1;audio()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
