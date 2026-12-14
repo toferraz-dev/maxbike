@@ -69,6 +69,10 @@ h2{font-size:clamp(28px,6vw,38px)}
 .crit .ok{color:#9be07a}.crit .no{opacity:.6}
 .prize{margin-top:10px;background:rgba(242,194,48,.16);border:2px solid rgba(242,194,48,.5);border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px;text-align:left}
+.shop>.hd{grid-column:1/-1;background:none;padding:6px 2px 0;font-family:'Lilita One',sans-serif;color:var(--sun);font-size:19px}
+.daily{width:100%;margin-top:12px;background:linear-gradient(180deg,#3fc1b0,#1f7f8a);color:#fff8e6;box-shadow:0 4px 0 #0f4a52;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px}
+.daily small{font-family:Nunito,sans-serif;font-weight:800;font-size:13px;opacity:.95}
+.daily.done{background:linear-gradient(180deg,#4a6a70,#2e4448);box-shadow:0 4px 0 #1a2a2d}
 .shop>div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
 .shop .sw{width:100%;height:10px;border-radius:6px}
 .shop b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:16px;color:var(--ink)}
@@ -140,9 +144,10 @@ body.app #fsB{display:none!important}
     <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
     <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
     <div class="upd hide" id="upd"><span>Nova versão disponível (<span id="updV"></span>).</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
+    <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-4</div>
+    <div class="ver">Versão 2026.12.14-5</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -152,6 +157,8 @@ body.app #fsB{display:none!important}
       <div><b>Fogo:</b> chegue perto de um toco pegando fogo e toque nas chamas para apagar. Não dá para pular por cima.</div>
       <div><b>Chefões:</b> no fim das fases 3, 6, 9 e 12. Desvie dos ataques e pule na cabeça do chefe quando ele cansar e aparecerem as estrelinhas.</div>
       <div><b>Poderes:</b> perto das bandeiras tem caixas com turbo, extintor (apaga tocos de longe, é só tocar) e capacete (segura um golpe).</div>
+      <div><b>Desafio do dia:</b> uma fase diferente todo dia, que vale bicicletinhas extras. Jogando dias seguidos, o prêmio aumenta.</div>
+      <div><b>Trânsito:</b> de bicicleta emprestada, pule buracos e cones e pule no teto dos carros para ganhar altura.</div>
       <div><b>Sérgio:</b> correndo, ele derruba tocos e muros em chamas no peito e, quando pisa numa peça, esmaga as outras em volta. Mas arranca mais devagar.</div>
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
@@ -309,6 +316,7 @@ function mk(w,name,pal){
   L.dark=()=>{L.isDark=true;return L};
   L.chase=sp=>{L.chaseSp=sp;return L};
   L.bike=()=>{L.isBike=true;return L};
+  L.car=(x,k,v,x2)=>add('car',x,13,{k,v,x2});
   L.lift=(x,top,bot)=>add('raft',x,0,{b:x,yy:top,y1:bot,kind:'lift'});
   L.wind=(a,b,f)=>{(L.winds=L.winds||[]).push({a:a*T,b:(b+1)*T,f});return L};
   L.gap=(a,b)=>{for(let x=a;x<=b;x++)for(let y=0;y<ROWS;y++)set(x,y,y>=14?'~':' ');return L};
@@ -328,10 +336,11 @@ const PAL=[
   {sky:['#dfe9f2','#a9c2d6','#6f8fae'],far:'#93a7bb',mid:'#627a94',near:'#364a60',ray:.08},
   {sky:['#cfe8ff','#8fc0e8','#4f86c0'],far:'#8eaecb',mid:'#5d7f9f',near:'#2f4862',ray:.12},
   {sky:['#ffd9a0','#ff8a4a','#6a2420'],far:'#a0503e',mid:'#663030',near:'#3a1818',ray:.2},
-  {sky:['#fff6cf','#ffd27a','#f2925c'],far:'#c99d7e',mid:'#8d6b5c',near:'#4b3a37',ray:.22}
+  {sky:['#fff6cf','#ffd27a','#f2925c'],far:'#c99d7e',mid:'#8d6b5c',near:'#4b3a37',ray:.22},
+  {sky:['#f4f8ff','#bcd6ee','#88afd6'],far:'#a2b6c9',mid:'#6e86a0',near:'#3c4b5e',ray:.12}
 ];
-const NAMES=['Rua de manhã','Andaimes que andam','Telhados ao pôr do sol','Túnel do metrô','Canal da cidade','Muralhas de fogo','Andaimes que caem','Ladeira dos pneus','Fuga da roda gigante','Elevadores da obra','Viaduto da ventania','Mercadão em chamas','Corrida MaxBike'];
-const TIPS=['Corra, pule e aprenda a usar os cabos pendurados.','Os andaimes andam sobre o canal. Suba na hora certa.','Uma sequência longa de cabos lá no alto dos prédios.','Escuro total no túnel. Cuidado com as pontas de ferro no teto: não pule embaixo delas.','Atravesse o canal em cima das balsas.','Muralhas de fogo fecham o caminho. Apague para passar.','As tábuas do andaime caem logo depois que você pisa. Não pare!','Pneus descem a ladeira rolando. Pule por cima ou pise neles.','Uma roda gigante vem atrás de você. Corra sem parar!','Os elevadores da obra sobem e descem. Entre quando ele estiver embaixo e saia lá no alto.','O vento do viaduto empurra para trás. A bandeira verde mostra o vento a favor: aproveite para pular longe.','Tudo junto: fogo, elevadores, vento, cabos e balsa. A loja MaxBike fica no fim do mercadão.','A bicicleta está montada e anda sozinha! Pule buracos, pontas e pneus. Seta direita acelera, esquerda freia.'];
+const NAMES=['Rua de manhã','Andaimes que andam','Telhados ao pôr do sol','Túnel do metrô','Canal da cidade','Muralhas de fogo','Andaimes que caem','Ladeira dos pneus','Fuga da roda gigante','Elevadores da obra','Viaduto da ventania','Mercadão em chamas','Corrida MaxBike','Trânsito da avenida','Desafio do dia'];
+const TIPS=['Corra, pule e aprenda a usar os cabos pendurados.','Os andaimes andam sobre o canal. Suba na hora certa.','Uma sequência longa de cabos lá no alto dos prédios.','Escuro total no túnel. Cuidado com as pontas de ferro no teto: não pule embaixo delas.','Atravesse o canal em cima das balsas.','Muralhas de fogo fecham o caminho. Apague para passar.','As tábuas do andaime caem logo depois que você pisa. Não pare!','Pneus descem a ladeira rolando. Pule por cima ou pise neles.','Uma roda gigante vem atrás de você. Corra sem parar!','Os elevadores da obra sobem e descem. Entre quando ele estiver embaixo e saia lá no alto.','O vento do viaduto empurra para trás. A bandeira verde mostra o vento a favor: aproveite para pular longe.','Tudo junto: fogo, elevadores, vento, cabos e balsa. A loja MaxBike fica no fim do mercadão.','A bicicleta está montada e anda sozinha! Pule buracos, pontas e pneus. Seta direita acelera, esquerda freia.','Bicicleta emprestada da MaxBike! Pule buracos e cones. Pule no teto dos carros e do ônibus para ganhar altura. Seta direita acelera.','Desafio do dia! Termine para ganhar bicicletinhas extras. Amanhã tem uma fase nova.'];
 const LEVELS=[
   ()=>mk(106,NAMES[0],PAL[0]).at(2,12)
     .ground(0,14,13).fruits(5,9,11)
@@ -469,31 +478,88 @@ const LEVELS=[
     .gap(81,83).ground(84,110,13).fruits(90,94,11).roller(106,12,2.6).spikes(99,100,12)
     .ground(111,130,11).check(113,10).fruits(114,117,9).spikes(120,120,10)
     .gap(131,134).ground(135,160,13).spikes(146,147,12).fruits(150,154,11).roller(158,12,2.8)
-    .gap(161,163).ground(164,221,13).check(166,12).spikes(172,172,12).gap(182,184).ground(185,221,13).roller(196,12,2.6).spikes(203,203,12).fruits(207,211,11).finish(216,11)
+    .gap(161,163).ground(164,221,13).check(166,12).spikes(172,172,12).gap(182,184).ground(185,221,13).roller(196,12,2.6).spikes(203,203,12).fruits(207,211,11).finish(216,11),
+  ()=>mk(214,NAMES[13],PAL[13]).bike().style('road').at(2,12)
+    .ground(0,40,13).fruits(6,10,11).car(18,'car',60,38)
+    .gap(41,42).ground(43,80,13).check(45,12).car(52,'taxi',85,78).fruits(60,63,8).spikes(32,32,12)
+    .gap(81,83).ground(84,126,13).car(92,'bus',70,124).fruits(100,104,7).fruits(86,88,11)
+    .gap(127,128).ground(129,163,13).check(131,12).car(137,'car',95,150).car(156,'taxi',55,162).spikes(146,146,12).fruits(140,143,8)
+    .gap(164,166).ground(167,213,13).check(169,12).car(175,'bus',80,192).spikes(197,197,12).fruits(178,183,7).roller(203,12,2.8).fruits(198,200,11).finish(208,11),
+  ()=>genDaily(dayKey())
 ];
+function dayKey(off){const d=new Date(Date.now()+(off||0)*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function seeded(str){let a=2166136261;for(const c of str){a^=c.charCodeAt(0);a=Math.imul(a,16777619)}return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SEGS={
+  run:(L,x)=>{L.ground(x,x+9,13).snake(x+6,12).fruits(x+2,x+4,11);return 10},
+  spikes:(L,x)=>{L.ground(x,x+9,13).spikes(x+5,x+5,12).fruits(x+4,x+6,9);return 10},
+  gap:(L,x)=>{L.gap(x,x+1).ground(x+2,x+9,13).fruits(x,x+1,10);return 10},
+  fire:(L,x)=>{L.ground(x,x+9,13).fire(x+6,12).fruits(x+2,x+3,11);return 10},
+  wall:(L,x)=>{L.ground(x,x+11,13).wall(x+6,12).fruits(x+2,x+3,11);return 12},
+  vines:(L,x)=>{L.water(x,x+17).vine(x+2,4,7).vine(x+8,4,7).vine(x+14,4,7).fruit(x+5,6).fruit(x+11,6);return 18},
+  lift:(L,x)=>{L.gap(x,x+2).lift(x,9,13).ground(x+3,x+14,9).fruits(x+5,x+9,7).snake(x+12,8);return 15},
+  bee:(L,x)=>{L.ground(x,x+11,13).bee(x+7,9,2).fruits(x+3,x+5,11);return 12},
+  roller:(L,x)=>{L.ground(x,x+13,13).roller(x+13,12,2.6).fruits(x+4,x+6,10);return 14},
+  raft:(L,x)=>{L.water(x,x+11).raft(x,x+8);return 12},
+  plats:(L,x)=>{L.ground(x,x+11,13).plat(x+3,x+6,10).fruits(x+3,x+6,9).spikes(x+8,x+8,12);return 12},
+  wind:(L,x)=>{L.wind(x,x+14,-70).ground(x,x+14,13).spikes(x+7,x+7,12).fruits(x+6,x+8,9);return 15}
+};
+const DAILY_NAMES=['Volta no quarteirão','Rua do boteco','Avenida do Sérgio','Praça da saideira','Beco das catracas','Feira de domingo','Ponte da ressaca','Bairro MaxBike'];
+function genDaily(key){
+  const rnd=seeded('maxbike-'+key),pick=a=>a[Math.floor(rnd()*a.length)];
+  const kinds=Object.keys(SEGS),seq=[];let prev=null;
+  while(seq.length<9){const k=pick(kinds);if(k===prev)continue;if((k==='vines'||k==='raft'||k==='lift')&&(prev==='vines'||prev==='raft'||prev==='lift'||prev==='wind'))continue;if(seq.filter(q=>q===k).length>=2)continue;seq.push(k);prev=k}
+  const segs=[],L0={};let w=10;const parts=[];
+  for(let i=0;i<seq.length;i++){if(i&&i%3===0)parts.push('check');parts.push(seq[i])}
+  // measure width with a dry run
+  const dry=mk(400,'',PAL[0]);let x=10;for(const k of parts)x+=k==='check'?6:SEGS[k](dry,x);
+  const W=x+13,pi=Math.floor(rnd()*12);
+  const Lv=mk(W,'Desafio do dia: '+pick(DAILY_NAMES),PAL[pi]).at(2,12);Lv.ground(0,9,13).fruits(4,7,11);
+  x=10;Lv.segs=[];for(const k of parts){Lv.segs.push(k+'@'+x);if(k==='check'){Lv.ground(x,x+5,13).check(x+1,12);x+=6}else x+=SEGS[k](Lv,x)}
+  Lv.ground(x,x+12,13).finish(x+8,11);
+  PAR[DAILY]=Math.round(W*.3+seq.filter(k=>k==='wall'||k==='fire'||k==='lift'||k==='raft').length*4);
+  Lv.daily=key;return Lv;
+}
 
 /* ---------- save ---------- */
 let save={un:1,best:{}};
 try{const s=JSON.parse(localStorage.getItem('cipo-dourado')||'null');if(s&&s.un)save=s}catch(e){}
-save=Object.assign({un:1,best:{},stars:{},time:{},coins:0,own:{},wear:{shirt:'azul',oculos:false,capacete:false},seen:{},med:{},cnt:{},hero:'r',music:true},save);
+save=Object.assign({un:1,best:{},stars:{},time:{},coins:0,own:{},wear:{shirt:'azul',oculos:false,capacete:false},seen:{},med:{},cnt:{},hero:'r',music:true,daily:{last:null,streak:0,day:null,t:null}},save);
+save.wear=Object.assign({sshirt:'branca',cordao:false,bike:'padrao'},save.wear);
 const isS=()=>save.hero==='s';
 const PARTS=['Roda de trás','Roda da frente','Quadro','Garfo','Guidão','Selim','Pedais','Pinhão','Catraca','Corrente','Freios','Pintura dourada'];
-const PAR=[40,80,75,85,110,95,65,80,95,95,95,125,40];
-const NREG=12,RACE=12;
+const PAR=[40,80,75,85,110,95,65,80,95,95,95,125,40,30,60];
+const NREG=12,RACE=12,TRAF=13,DAILY=14;
+const lvLabel=i=>i===RACE?'Corrida':i===TRAF?'Trânsito':i===DAILY?'Desafio do dia':'Fase '+(i+1);
 const SHIRTS={azul:['#8fc8f0','#5f9fd1'],vermelha:['#e8645a','#b9433b'],verde:['#7cc95a','#4f9a3a'],havaiana:['#ffb347','#d9822b'],dourada:['#ffd25a','#cf9b1f']};
+const SSHIRTS={branca:['#f6f3ec','#d8d1c2'],s_azul:['#bfe0f7','#8fb9d8'],s_rosa:['#f7b8cf','#d98aa8'],s_preta:['#33343d','#1f2027'],s_regata:['#f6f3ec','#d8d1c2']};
+const BIKECOL={b_azul:['#3d8bd9','#245f9e'],b_verde:['#4fae4a','#2f7a2d'],b_preta:['#2b2d35','#121318'],b_rosa:['#f27aa8','#c24d7a'],b_laranja:['#ff8a2a','#c95f0f']};
+const DEF_ITEMS={sshirt:['branca','Camisa branca','A camisa social de sempre do Sérgio.',SSHIRTS.branca[0]],bike:['padrao','Bicicleta original','Vermelha, ou dourada com a pintura.','#e8503a']};
 const SHOP=[
+  {hd:'Renato'},
   {id:'capacete',n:'Capacete',d:'Mais 1 vida em cada fase.',c:25,col:'#e8503a',k:'acc'},
   {id:'coracao',n:'Coração extra',d:'Mais 1 vida em cada fase.',c:60,col:'#ff7aa8',k:'perk'},
   {id:'oculos',n:'Óculos escuros',d:'Visual de quem saiu do boteco.',c:20,col:'#1d1d24',k:'acc'},
   {id:'vermelha',n:'Camisa vermelha',d:'Social de manga curta.',c:15,col:SHIRTS.vermelha[0],k:'shirt'},
   {id:'verde',n:'Camisa verde',d:'Social de manga curta.',c:15,col:SHIRTS.verde[0],k:'shirt'},
   {id:'havaiana',n:'Camisa florida',d:'Pronta pro churrasco do Sérgio.',c:35,col:SHIRTS.havaiana[0],k:'shirt'},
-  {id:'dourada',n:'Camisa dourada',d:'Para quem pegou tudo.',c:80,col:SHIRTS.dourada[0],k:'shirt'}
+  {id:'dourada',n:'Camisa dourada',d:'Para quem pegou tudo.',c:80,col:SHIRTS.dourada[0],k:'shirt'},
+  {hd:'Sérgio'},
+  {id:'s_azul',n:'Camisa azul-clara',d:'Social, apertada no braço.',c:20,col:SSHIRTS.s_azul[0],k:'sshirt'},
+  {id:'s_rosa',n:'Camisa rosa',d:'Para declarar o amor pelo Renato.',c:30,col:SSHIRTS.s_rosa[0],k:'sshirt'},
+  {id:'s_preta',n:'Camisa preta',d:'Chique para a saideira.',c:40,col:SSHIRTS.s_preta[0],k:'sshirt'},
+  {id:'s_regata',n:'Regata do boteco',d:'Para mostrar o braço.',c:35,col:'#c48a5c',k:'sshirt'},
+  {id:'cordao',n:'Cordão de ouro',d:'Brilha mais que a cerveja gelada.',c:50,col:'#f2c230',k:'sacc'},
+  {hd:'Bicicleta'},
+  {id:'b_azul',n:'Bicicleta azul',d:'Pintura nova para a bicicleta.',c:30,col:BIKECOL.b_azul[0],k:'bike'},
+  {id:'b_verde',n:'Bicicleta verde',d:'Pintura nova para a bicicleta.',c:30,col:BIKECOL.b_verde[0],k:'bike'},
+  {id:'b_rosa',n:'Bicicleta rosa',d:'Combina com a camisa do Sérgio.',c:35,col:BIKECOL.b_rosa[0],k:'bike'},
+  {id:'b_laranja',n:'Bicicleta laranja',d:'Para ser vista no trânsito.',c:35,col:BIKECOL.b_laranja[0],k:'bike'},
+  {id:'b_preta',n:'Bicicleta preta',d:'Fosca, de quem manda na rua.',c:45,col:BIKECOL.b_preta[0],k:'bike'}
 ];
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-4';
+const VERSION='2026.12.14-5';
 function checkUpdate(){
   if(typeof location==='undefined'||!/github\.io$/.test(location.hostname)||!window.fetch)return;
   const dir=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -595,7 +661,7 @@ document.addEventListener('pointerdown',audio);
 /* ---------- game state ---------- */
 let rafts=[],fishes=[],rollers=[],spawners=[],crumbs=[],wheel=null,recent=[],fires=[],msgs=[],lives=5,state='title',lvlIdx=0,L,grid,p,fruits,snakes,bees,vines,checks,fin,parts,camX=0,camY=0,clock=0,lvTime=0,deaths=0,got=0,respawn,deadT=0,winT=0;
 
-function loadLevel(i){lvlIdx=i;inBoss=false;bossTip=null;boss=null;bolts=[];shakeT=0;loadFrom(LEVELS[i]());$('lv').textContent=`Fase ${i+1}: ${L.name}`;if(state!=='intro')msgs.push({x:p.x+40,y:p.y-30,text:TIPS[i],life:3.2,tip:true})}
+function loadLevel(i){lvlIdx=i;inBoss=false;bossTip=null;boss=null;bolts=[];shakeT=0;loadFrom(LEVELS[i]());$('lv').textContent=i===DAILY?L.name:`${lvLabel(i)}: ${L.name}`;if(state!=='intro')msgs.push({x:p.x+40,y:p.y-30,text:TIPS[i],life:3.2,tip:true})}
 function loadFrom(lv){
   L=lv;grid=L.g;
   fruits=[];snakes=[];bees=[];vines=[];checks=[];parts=[];fires=[];msgs=[];rafts=[];fishes=[];rollers=[];spawners=[];crumbs=[];wheel=null;fin=null;
@@ -612,6 +678,7 @@ function loadFrom(lv){
     if(e.t==='fish')fishes.push({x:(e.x2!=null?(e.x+e.x2+1)/2*T:e.x*T+12)-8,y:999,w:16,h:16,ph:(e.x*.37)%3.2,on:false,was:false,k:0});
     if(e.t==='finish')fin={x:e.x*T,y:e.y*T,w:T,h:2*T};
   }
+  cars=[];for(const e of L.ents)if(e.t==='car'){const big=e.k==='bus',w=big?94:46,h=big?36:24;cars.push({x:e.x*T,y:13*T-h,w,h,k:e.k,v:e.v,x2:e.x2*T-w,go:false,col:e.k==='car'?['#4a7fd4','#d94a4a','#5fb35a','#8a5ad4'][Math.floor(e.x)%4]:null})}
   pows=[];{const kinds=L.isBike?['turbo']:['turbo','ext','cap'];let k=0;
     for(const e of L.ents)if(e.t==='check'){let tx=null;for(const dx of[2,-2,3,-3]){const c1=tile(e.x+dx,e.y),c2=tile(e.x+dx,e.y+1);if(c1===' '&&(c2==='#'||c2==='='||c2==='C')){tx=e.x+dx;break}}
       if(tx!=null){pows.push({x:tx*T+T/2,y:e.y*T+T/2-2,k:kinds[(lvlIdx+k)%kinds.length],got:false,ph:k*1.7});k++}}}
@@ -832,6 +899,12 @@ function step(dt){
   if(p.dead)return;
   for(const f of fishes)if(f.on&&aabb(p,{x:f.x+3,y:f.y+3,w:f.w-6,h:f.h-6})){die();if(p.dead)return}
   if(wheel&&p.x<wheel.x+wheel.R*.72){die(true);return}
+  for(const c of cars){if(!c.go&&c.x<p.x+VW*.8)c.go=true;if(c.go&&c.x<c.x2)c.x=Math.min(c.x2,c.x+c.v*dt);c.mov=c.go&&c.x<c.x2}
+  for(const c of cars){const box={x:c.x+3,y:c.y+2,w:c.w-6,h:c.h-2};
+    if(aabb(p,box)){
+      if(!p.swing&&p.vy>-20&&p.y+p.h-box.y<16){p.y=box.y-p.h;p.vy=-440;p.ground=false;sfx.jump();cnt('car');c.bump=.25;say('car',.35);burst(p.x+7,p.y+p.h,6,['#fff8e6','#d6dde3'],70)}
+      else{die();if(p.dead)return}
+    }}
   for(const o of rollers){
     if(!o.alive)continue;
     const box={x:o.x+2,y:o.y+2,w:o.w-4,h:o.h-3};
@@ -900,6 +973,7 @@ const LINES={
   bossWin:['Derrotei o chefão! Sérgio, me espera com a cerveja... sem álcool!','Venci! Vou contar pro Sérgio no boteco!','Chefão desmontado! Eu sou o Renato Bicicleta!'],
   power:['Poder novo!','Agora ninguém me segura!','Com isso eu chego no Sérgio rapidinho!','Turbinado igual o Sérgio depois do café!'],
   smash:['Derrubei!'],
+  car:['Bi-bi! Sai da frente!','Pulei no teto do ônibus!','Esse táxi tá mais lento que o Sérgio saindo do boteco!','Motorista, você bebeu com o Sérgio?','Sérgio, olha eu pulando de carro em carro!','Trânsito pior que fila de boteco na sexta!'],
   start:['Eu sou o Renato Bicicleta!','Bora, Sérgio! Essa é pra você!','Sérgio, me espera que eu volto!','Hoje eu termino essa fase e o Sérgio termina a garrafa.','Eu amo o Sérgio! Agora bora!','Renato Bicicleta na área!','MaxBike, lá vou eu!','Camisa passada e bora pra rua!']
 };
 const LINES_S={
@@ -915,7 +989,8 @@ const LINES_S={
   bossHit:['Toma! Essa foi pelo Renato!','Pancada de academia!','Mais uma e eu peço a saideira!'],
   bossTired:['Cansou? Eu nem esquentei!','Tá zonzo igual eu na sexta!'],
   bossWin:['Venci! Renato, isso merece uma rodada!','Chefão desmontado! Agora um brinde... de suco!'],
-  power:['Poder novo! Melhor que energético!','Agora sim, Sérgio turbinado!']
+  power:['Poder novo! Melhor que energético!','Agora sim, Sérgio turbinado!'],
+  car:['Ônibus? Eu pulo por cima!','Esse teto aguenta? Eu sou pesado!','Taxista, me leva pro boteco depois!','Bi-bi! Sérgio passando!']
 };
 let bubble=null,talkT=6;
 function say(kind,chance){
@@ -932,6 +1007,7 @@ function bubbleBlocked(x,y,w,h){
   for(const o of snakes.concat(bees,rollers,fishes))if((o.alive||o.on)&&hit(o.x,o.y,o.w||18,o.h||18))return true;
   for(const fr of fires)if(fr.on&&!fr.gone&&hit(fr.x,fr.y-T*2.8,T,T*2.8))return true;
   for(const q of pows)if(!q.got&&hit(q.x-13,q.y-13,26,26))return true;
+  for(const c of cars)if(hit(c.x,c.y,c.w,c.h))return true;
   if(boss&&boss.st!=='dead'&&hit(boss.x,boss.y,boss.w,boss.h))return true;
   for(const q of bolts)if(hit(q.x-4,q.y-20,q.w+8,13*T-q.y+20))return true;
   if(fin&&hit(fin.x-14,fin.y-60,fin.w+28,fin.h+60))return true;
@@ -974,7 +1050,8 @@ function drawBubble(){
 function drawBikeShape(c,n,full,spin){
   // parts in PARTS order: 0 rear wheel, 1 front wheel, 2 frame, 3 fork, 4 handlebar, 5 saddle, 6 pedals, 7 chainring, 8 cog, 9 chain, 10 brakes, 11 gold paint
   const has=k=>full||k<n,ghost=k=>!has(k);
-  const gold=has(11),fc=gold?'#f2c230':'#e8503a',fcD=gold?'#b88a12':'#a8372a';
+  const bk=typeof BIKECOL!=='undefined'&&save.wear&&BIKECOL[save.wear.bike];
+  const gold=has(11),fc=bk?bk[0]:gold?'#f2c230':'#e8503a',fcD=bk?bk[1]:gold?'#b88a12':'#a8372a';
   c.lineCap='round';c.lineJoin='round';
   const R=[-10,0],F=[10,0],B=[-1,1],ST=[-4,-9],H=[7,-8];
   const st=(k,w,col)=>{c.globalAlpha=ghost(k)?.22:1;c.setLineDash(ghost(k)?[1.5,1.5]:[]);c.lineWidth=w;c.strokeStyle=ghost(k)?'#fff8e6':col};
@@ -1022,7 +1099,8 @@ function endBoteco(){if(!bot)return;const rp=bot.replay;save.seen[bot.i]=1;store
 function drawSergio(x,y,t){
   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.7)*.05);
   ctx.lineCap='round';ctx.lineJoin='round';
-  const skin='#c48a5c',skinD='#a26f45',shirt='#f6f3ec',shirtD='#d8d1c2',pants='#33343f',pantsD='#262731';
+  const sw=SSHIRTS[save.wear.sshirt]||SSHIRTS.branca,reg=save.wear.sshirt==='s_regata';
+  const skin='#c48a5c',skinD='#a26f45',shirt=sw[0],shirtD=sw[1],pants='#33343f',pantsD='#262731';
   // legs (sitting, thick trousers) and shoes
   ctx.lineWidth=5.6;
   [[-3,-9,-7,0,pantsD],[3,-9,6,0,pants]].forEach(([a,b,c,d,col])=>{ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ctx.fillStyle='#16110d';rr(c-2.4,d-2.2,6.4,3,1.4);ctx.fill()});
@@ -1030,7 +1108,7 @@ function drawSergio(x,y,t){
   const limb=(pts,w,col)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(let k=2;k<pts.length;k+=2)ctx.lineTo(pts[k],pts[k+1]);ctx.stroke()};
   limb([-10,-25,-14,-17,-11,-12],5.8,skinD);
   ctx.fillStyle=skinD;ctx.beginPath();ctx.ellipse(-12.6,-20.5,3.6,4.4,.35,0,7);ctx.fill();
-  limb([-10,-25,-12.4,-21],7.6,shirtD);
+  if(!reg)limb([-10,-25,-12.4,-21],7.6,shirtD);
   ctx.fillStyle=skinD;ctx.beginPath();ctx.arc(-11,-12,2.4,0,7);ctx.fill();
   // belt
   ctx.fillStyle='#2a1d14';ctx.fillRect(-7.2,-11,14.4,2.2);ctx.fillStyle='#d9b23a';ctx.fillRect(-1,-11,2.4,2.2);
@@ -1060,7 +1138,8 @@ function drawSergio(x,y,t){
   limb([10,-25,ex,ey],6.4,skin);limb([ex,ey,mx,my],5.6,skin);
   ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(12.4,-22.4,4.2,3.4,.9,0,7);ctx.fill();
   ctx.fillStyle=skinD;ctx.beginPath();ctx.arc(ex,ey,2.4,0,7);ctx.fill();
-  limb([10,-25,12,-22.2],8,shirt);ctx.strokeStyle=shirtD;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(9.2,-21.4);ctx.lineTo(14.2,-23.6);ctx.stroke();
+  if(save.wear.cordao){ctx.strokeStyle='#f2c230';ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(0,-27.6,3.8,.35,Math.PI-.35);ctx.stroke();ctx.fillStyle='#f2c230';ctx.beginPath();ctx.arc(0,-23.6,1.3,0,7);ctx.fill()}
+  if(!reg)limb([10,-25,12,-22.2],8,shirt);ctx.strokeStyle=reg?'rgba(0,0,0,0)':shirtD;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(9.2,-21.4);ctx.lineTo(14.2,-23.6);ctx.stroke();
   ctx.fillStyle=skin;ctx.beginPath();ctx.arc(mx,my,2.6,0,7);ctx.fill();
   ctx.fillStyle='rgba(255,210,90,.95)';ctx.fillRect(mx-1,my-7,6,8);ctx.fillStyle='#fff8e6';ctx.fillRect(mx-1,my-8.8,6,2.2);
   ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=.8;ctx.strokeRect(mx-1,my-8.8,6,9.8);ctx.beginPath();ctx.arc(mx+5.6,my-3.4,2,-1.4,1.4);ctx.stroke();
@@ -1188,7 +1267,8 @@ const STY={
   ash:{a:'#4a3328',b:'#45302a',sp:'#2a1c16',g1:'#6e6a66',g2:'#8f8a84',g3:'#4f4b47',g4:'#e8503a'},
   bark:{a:'#7a6f6a',b:'#736864',sp:'#554c48',g1:'#a39a92',g2:'#cfc6bc',g3:'#7f766e',g4:'#e8503a'},
   rock:{a:'#8b8f96',b:'#848890',sp:'#62666d',g1:'#b9bcc2',g2:'#e1e4e8',g3:'#8d9097',g4:'#f2c230'},
-  sand:{a:'#9c6a3a',b:'#946436',sp:'#6d4522',g1:'#d9a441',g2:'#f2c96a',g3:'#9c7d34',g4:'#26282c'}
+  sand:{a:'#9c6a3a',b:'#946436',sp:'#6d4522',g1:'#d9a441',g2:'#f2c96a',g3:'#9c7d34',g4:'#26282c'},
+  road:{a:'#4a4d55',b:'#464951',sp:'#2f3138',g1:'#55595f',g2:'#6c7178',g3:'#3a3d44',g4:'#f2c230'}
 };
 function drawTiles(){
   const Z=STY[L.st||'jungle'];
@@ -1226,6 +1306,10 @@ function drawTiles(){
       ctx.fillStyle='#4a515e';ctx.fillRect(x+T/2-1,y+2,2,9);ctx.fillRect(x+3,y+7,T-6,1);
       if(tile(tx-1,ty)!=='='){ctx.fillStyle='#5a616e';ctx.fillRect(x+2,y+11,2,T*2)}
       if(tile(tx+1,ty)!=='='){ctx.fillStyle='#5a616e';ctx.fillRect(x+T-4,y+11,2,T*2)}
+    }else if(c==='^'&&L.st==='road'){
+      ctx.fillStyle='#3a3f48';ctx.fillRect(x+3,y+T-4,T-6,4);
+      ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.moveTo(x+5,y+T-4);ctx.lineTo(x+T/2,y+5);ctx.lineTo(x+T-5,y+T-4);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff8e6';ctx.beginPath();ctx.moveTo(x+8.6,y+T-11);ctx.lineTo(x+T-8.6,y+T-11);ctx.lineTo(x+T-10,y+T-15);ctx.lineTo(x+10,y+T-15);ctx.closePath();ctx.fill();
     }else if(c==='^'){
       ctx.fillStyle='#3a3f48';ctx.fillRect(x+1,y+T-6,T-2,6);
       ctx.fillStyle='#f2c230';for(let k=0;k<3;k++)ctx.fillRect(x+3+k*8,y+T-5,4,2);
@@ -1417,6 +1501,24 @@ function drawCheck(c){
   ctx.fillStyle=c.on?'#ffd25a':'#c0563a';
   ctx.beginPath();ctx.moveTo(x+1,fy);ctx.quadraticCurveTo(x+9,fy+2+wv,x+16,fy+4);ctx.lineTo(x+1,fy+10);ctx.fill();
 }
+function drawCar(c){
+  const x=c.x,b=c.bump>0?Math.sin(c.bump*40)*1.5:0,y=c.y+b,w=c.w,h=c.h;if(c.bump>0)c.bump-=1/60;
+  const body=c.k==='taxi'?'#f2c230':c.k==='bus'?'#e8503a':c.col,dark=c.k==='taxi'?'#b88a12':c.k==='bus'?'#a8372a':'rgba(0,0,0,.25)';
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x+w/2,13*T-1,w*.48,3,0,0,7);ctx.fill();
+  if(c.k==='bus'){
+    ctx.fillStyle=body;rr(x,y,w,h-6,6);ctx.fill();ctx.fillStyle=dark;ctx.fillRect(x,y+h-14,w,4);
+    ctx.fillStyle='#bfe6f7';for(let k=0;k<5;k++)rr(x+5+k*17,y+5,13,11,2),ctx.fill();
+    ctx.fillStyle='#fff8e6';ctx.font="800 7px Nunito,sans-serif";ctx.textAlign='center';ctx.fillText('MAXBIKE',x+w/2,y+h-15.5);
+  }else{
+    ctx.fillStyle=body;rr(x,y+9,w,h-14,5);ctx.fill();rr(x+8,y,w-20,12,5);ctx.fill();
+    ctx.fillStyle='#bfe6f7';rr(x+11,y+3,(w-26)/2,7,2);ctx.fill();rr(x+13+(w-26)/2,y+3,(w-26)/2-2,7,2);ctx.fill();
+    ctx.fillStyle=dark;ctx.fillRect(x,y+h-9,w,2);
+    if(c.k==='taxi'){ctx.fillStyle='#1d1d24';ctx.fillRect(x+w/2-6,y-3,12,3);ctx.fillStyle='#fff8e6';ctx.font="800 5px Nunito,sans-serif";ctx.textAlign='center';ctx.fillText('TÁXI',x+w/2-1,y-.6)}
+  }
+  ctx.fillStyle='#ffe9a8';ctx.fillRect(x+w-3,y+h-13,3,3);ctx.fillStyle='#e8503a';ctx.fillRect(x,y+h-13,2,3);
+  const wr=c.k==='bus'?6:5.5,rot=c.mov?c.x/wr:0;
+  for(const wx of c.k==='bus'?[x+16,x+w-16]:[x+10,x+w-10]){ctx.save();ctx.translate(wx,y+h-wr);ctx.rotate(rot);ctx.fillStyle='#1d1d24';ctx.beginPath();ctx.arc(0,0,wr,0,7);ctx.fill();ctx.fillStyle='#9aa3ad';ctx.beginPath();ctx.arc(0,0,wr*.45,0,7);ctx.fill();ctx.fillStyle='#1d1d24';ctx.fillRect(-.6,-wr*.45,1.2,wr*.9);ctx.restore()}
+}
 function drawFire(fr){
   if(fr.gone)return;
   const x=fr.x,y=fr.y,cx=x+T/2,top=y+7,bot=y+fr.tall*T,on=fr.on,fl=Math.sin(clock*11+x)*.5+.5,R=10.5;
@@ -1592,6 +1694,8 @@ function render(){
   for(const s of snakes)drawSnake(s);
   for(const b of bees)drawBee(b);
   for(const f of fishes)drawTire(f);
+  if(L.st==='road'){ctx.fillStyle='rgba(255,248,230,.75)';const x0=Math.floor(camX/T),x1=Math.ceil((camX+VW)/T);for(let tx=x0;tx<=x1;tx++)if(tile(tx,13)==='#'&&tile(tx,12)!=='#'&&tx%2===0)ctx.fillRect(tx*T+4,13*T+9,T-8,2.5)}
+  for(const c of cars)if(c.x<camX+VW+20&&c.x+c.w>camX-20)drawCar(c);
   for(const q of pows)if(!q.got&&q.x>camX-20&&q.x<camX+VW+20)drawPow(q);
   if(boss)drawBoss();
   for(const q of bolts)if(q.alive)drawBolt(q);
@@ -1723,6 +1827,7 @@ const BOSSES={
 let bossTip=null;
 function showTip(text,life,hot){bossTip={text,life,max:life,hot:!!hot}}
 const AW=15;
+let cars=[];
 let boss=null,inBoss=false,bossKeep=null,bolts=[],shakeT=0,pows=[];
 function arenaFor(i,cur){
   const B=BOSSES[i],A=mk(AW,'Chefão: '+B.n,cur.pal);A.st=cur.st;
@@ -1739,7 +1844,7 @@ function enterBoss(){
   const B=BOSSES[i];
   pows=[];const pk=B.k==='pneu'?['turbo']:B.k==='rei'?['cap','ext']:['cap'];
   pk.forEach((k,n)=>pows.push({x:(n?AW-2.5:6.5)*T,y:12*T+T/2-2,k,got:false,ph:n}));
-  makeBoss(i);$('lv').textContent=`Fase ${i+1}: ${L.name}`;
+  makeBoss(i);$('lv').textContent=`${lvLabel(i)}: ${L.name}`;
   showTip(B.tip,7);
   sfx.boss();bubble=null;LINES.next='boss';talkT=.9;camX=0;
 }
@@ -1899,13 +2004,14 @@ function smash(fr){
   msgs.push({x:fr.x+12,y:fr.y-T,text:'Derrubou!',life:1});bubble=null;say('smash',1);
 }
 function drawSergioBody(legs,onBike,run,ph){
-  const skin='#c48a5c',skinD='#a26f45',shirt='#f6f3ec',shirtD='#d8d1c2',pants='#33343f',pantsD='#262731';
+  const sw=SSHIRTS[save.wear.sshirt]||SSHIRTS.branca,reg=save.wear.sshirt==='s_regata';
+  const skin='#c48a5c',skinD='#a26f45',shirt=sw[0],shirtD=sw[1],pants='#33343f',pantsD='#262731';
   ctx.lineWidth=4.6;
   [[legs[0],pantsD],[legs[1],pants]].forEach(([g,c])=>{ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(g[0]*1.15,g[1]);ctx.lineTo(g[2]*1.1,g[3]);ctx.stroke();ctx.fillStyle='#16110d';rr(g[2]*1.1-2,g[3]-2,5.8,2.8,1.2);ctx.fill()});
   const arm=(sx,sy,hx,hy,sk,sl)=>{ctx.strokeStyle=sk;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(hx,hy);ctx.stroke();ctx.fillStyle=sk;ctx.beginPath();ctx.arc(sx+(hx-sx)*.42,sy+(hy-sy)*.42,2.7,0,7);ctx.fill();ctx.strokeStyle=sl;ctx.lineWidth=5.8;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(hx-sx)*.28,sy+(hy-sy)*.28);ctx.stroke()};
   let hx,hy;
   if(onBike){hx=6;hy=-9}else if(p.swing){hx=-1;hy=-28}else if(!p.ground){hx=-9;hy=-22}else{hx=-4-Math.sin(ph)*4*(run?1:0);hy=-9}
-  arm(-4.5,-18,hx,hy,skinD,shirtD);
+  arm(-4.5,-18,hx,hy,skinD,reg?skinD:shirtD);
   ctx.fillStyle='#2a1d14';ctx.fillRect(-5.2,-9.6,10.4,1.9);ctx.fillStyle='#d9b23a';ctx.fillRect(-.6,-9.6,1.6,1.9);
   ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(-8.4,-19.6);ctx.quadraticCurveTo(-9,-14,-5.2,-9.6);ctx.lineTo(5.2,-9.6);ctx.quadraticCurveTo(9,-14,8.4,-19.6);ctx.quadraticCurveTo(0,-21.6,-8.4,-19.6);ctx.fill();
   ctx.strokeStyle=shirtD;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-5.4,-15.6);ctx.quadraticCurveTo(-2.6,-14.1,-.2,-15.4);ctx.moveTo(.2,-15.4);ctx.quadraticCurveTo(2.6,-14.1,5.4,-15.6);ctx.stroke();
@@ -1919,7 +2025,8 @@ function drawSergioBody(legs,onBike,run,ph){
   ctx.fillStyle='#1d140e';ctx.fillRect(1.6,-28.3,2.6,.85);ctx.beginPath();ctx.arc(3.1,-26.8,.95,0,7);ctx.fill();
   ctx.strokeStyle='#5a3424';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(1.7,-23.8);ctx.quadraticCurveTo(3.1,-23,4.5,-23.8);ctx.stroke();
   if(onBike){hx=7;hy=-8.5}else if(p.swing){hx=1;hy=-29}else if(!p.ground){hx=9;hy=-23}else{hx=4+Math.sin(ph)*4*(run?1:0);hy=-9}
-  arm(4.5,-18,hx,hy,skin,shirt);
+  if(save.wear.cordao){ctx.strokeStyle='#f2c230';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(.4,-21.2,2.8,.3,Math.PI-.3);ctx.stroke();ctx.fillStyle='#f2c230';ctx.beginPath();ctx.arc(.4,-18.2,1,0,7);ctx.fill()}
+  arm(4.5,-18,hx,hy,skin,reg?skin:shirt);
 }
 
 /* ---------- medals ---------- */
@@ -1939,13 +2046,17 @@ const MEDALS=[
   ['chefe4','Rei deposto','Vença o Rei das Catracas.'],
   ['bike','Bicicleta montada','Junte as 12 peças da bicicleta.'],
   ['corrida','Campeão MaxBike','Termine a Corrida MaxBike.'],
-  ['perfeito','Perfeição','Ganhe 3 estrelas nas 12 fases.']
+  ['perfeito','Perfeição','Ganhe 3 estrelas nas 12 fases.'],
+  ['diario','Todo dia','Termine um Desafio do dia.'],
+  ['sequencia','Freguês da casa','Termine o Desafio do dia 3 dias seguidos.'],
+  ['transito','Rei da avenida','Termine o Trânsito da avenida.'],
+  ['buzina','Pula-carro','Pule no teto de 20 carros.']
 ];
 let medToast=null,newMeds=[];
 function medal(id){if(save.med[id])return;save.med[id]=1;store();const m=MEDALS.find(x=>x[0]===id);if(!m)return;newMeds.push(m[1]);medToast={t:m[1],life:3.2};sfx.medal()}
 function cnt(k,n){save.cnt[k]=(save.cnt[k]||0)+(n==null?1:n);const v=save.cnt[k];
   if(k==='fire'){medal('toco1');if(v>=50)medal('bombeiro')}
-  if(k==='stomp'&&v>=30)medal('pecas');if(k==='pow'&&v>=10)medal('poder');if(k==='smash'&&v>=10)medal('muro');if(k==='bikes'&&v>=100)medal('colecao');}
+  if(k==='stomp'&&v>=30)medal('pecas');if(k==='pow'&&v>=10)medal('poder');if(k==='smash'&&v>=10)medal('muro');if(k==='bikes'&&v>=100)medal('colecao');if(k==='car'&&v>=20)medal('buzina');}
 function drawMedToast(){
   const m=medToast,a=Math.min(1,m.life*2,(3.2-m.life)*5);ctx.globalAlpha=a;
   ctx.font="900 13px Nunito,sans-serif";const t='Medalha: '+m.t,w=ctx.measureText(t).width+44,x=(VW-w)/2,y=inBoss?72:40;
@@ -2006,16 +2117,19 @@ function musicTick(){
 function show(id){for(const s of['sTitle','sPause','sWin','sOver','sShop','sMed'])$(s).classList.toggle('hide',s!==id);}
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function buildMenu(){
-  $('lvls').innerHTML=NAMES.map((n,i)=>{
-    const lock=i+1>save.un,b=save.best[i],st=save.stars[i]||0,tm=save.time[i];
-    const sub=lock?(i===RACE?'Monte a bike':'Bloqueada'):(b!=null?`${starTxt(st)} ${tm!=null?Math.round(tm)+'s':''}`:n);
+  $('lvls').innerHTML=NAMES.slice(0,DAILY).map((n,i)=>{
+    const lock=i===TRAF?save.best[5]==null:i+1>save.un,b=save.best[i],st=save.stars[i]||0,tm=save.time[i];
+    const sub=lock?(i===RACE?'Monte a bike':i===TRAF?'Termine a Fase 6':'Bloqueada'):(b!=null?`${starTxt(st)} ${tm!=null?Math.round(tm)+'s':''}`:n);
     const bs=BOSSES[i],bc=bs?' boss'+(bs.k==='rei'?' final':''):'';
     const bdg=bs?`<span class="bdg">${bs.k==='rei'?'<svg width="12" height="10" viewBox="0 0 13 11"><path d="M1 10V3l3 3 2.5-5 2.5 5 3-3v7z" fill="#3b1d8a"/></svg>CHEFÃO FINAL':'<svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#ffd25a" stroke-width="2.6" stroke-dasharray="1.7 1.2"/><circle cx="6" cy="6" r="1.5" fill="#ffd25a"/></svg>CHEFÃO'}</span>`:'';
-    return `<button class="btn${bc||(i+1===save.un?'':' alt')}" data-l="${i}" ${lock?'disabled':''}>${bdg}${i===RACE?'Corrida':'Fase '+(i+1)}<small>${sub}</small></button>`;
+    return `<button class="btn${bc||(i+1===save.un?'':' alt')}" data-l="${i}" ${lock?'disabled':''}>${bdg}${lvLabel(i)}<small>${sub}</small></button>`;
   }).join('');
   const n=partsOwned();$('gTxt').textContent=`${n} de ${NREG} peças`;
   $('gNext').textContent=n<NREG?`Próxima peça: ${PARTS[n]} (termine a Fase ${n+1})`:'Bicicleta pronta! A Corrida MaxBike está aberta.';
-  let tot=0;for(let i=0;i<LEVELS.length;i++)tot+=save.stars[i]||0;$('gStars').textContent=`Estrelas: ${tot} de ${LEVELS.length*3}`;
+  let tot=0;for(let i=0;i<DAILY;i++)tot+=save.stars[i]||0;$('gStars').textContent=`Estrelas: ${tot} de ${DAILY*3}`;
+  {const D=save.daily,k=dayKey(),done=D.last===k,lock=save.best[1]==null,stk=D.last===k||D.last===dayKey(-1)?D.streak:0,next=20+5*Math.min(stk,6);const b=$('bDaily');
+    b.disabled=lock;b.classList.toggle('done',done);
+    b.innerHTML=`Desafio do dia<small>${lock?'Termine a Fase 2 para abrir':done?`Feito hoje${D.t!=null&&D.day===k?' em '+D.t+'s':''}. Amanhã tem outro!`:`Prêmio de hoje: +${next} bicicletinhas`}${!lock&&stk>1?` · ${stk} dias seguidos`:''}</small>`}
   $('tCoins').textContent=save.coins;
   $('tMed').textContent=`${Object.keys(save.med).length}/${MEDALS.length}`;
   $('bMus').textContent=save.music?'Música: ligada':'Música: desligada';
@@ -2027,25 +2141,33 @@ function buildMenu(){
 function buildShop(){
   $('sCoins').textContent=save.coins;
   $('shopList').innerHTML=SHOP.map(it=>{
+    if(it.hd){let ex='';const def=it.hd==='Sérgio'?'sshirt':it.hd==='Bicicleta'?'bike':null;
+      if(def&&save.wear[def]!==DEF_ITEMS[def][0]){const d=DEF_ITEMS[def];ex=`<div><span class="sw" style="background:${d[3]}"></span><b>${d[1]}</b><small>${d[2]}</small><button class="btn" data-s="${d[0]}">${def==='bike'?'Usar':'Vestir'}</button></div>`}
+      return `<div class="hd">${it.hd}</div>`+(it.hd==='Renato'?'':'')+(ex?'':'')+'__EX'+(def||'')+'__';}
     const own=!!save.own[it.id];let lab,dis='',cls='btn';
     if(!own){lab=`Comprar por ${it.c}`;if(save.coins<it.c)dis='disabled'}
     else if(it.k==='perk'){lab='Comprado';dis='disabled';cls='btn alt'}
     else if(it.k==='shirt'){const on=save.wear.shirt===it.id;lab=on?'Vestindo':'Vestir';cls=on?'btn alt':'btn';if(on)dis='disabled'}
+    else if(it.k==='sshirt'){const on=save.wear.sshirt===it.id;lab=on?'Vestindo':'Vestir';cls=on?'btn alt':'btn';if(on)dis='disabled'}
+    else if(it.k==='bike'){const on=save.wear.bike===it.id;lab=on?'Usando':'Usar';cls=on?'btn alt':'btn';if(on)dis='disabled'}
     else{const on=!!save.wear[it.id];lab=on?'Tirar':'Usar';cls='btn alt'}
     return `<div><span class="sw" style="background:${it.col}"></span><b>${it.n}</b><small>${it.d}</small><button class="${cls}" data-s="${it.id}" ${dis}>${lab}</button></div>`;
-  }).join('')+(save.wear.shirt!=='azul'?`<div><span class="sw" style="background:${SHIRTS.azul[0]}"></span><b>Camisa azul</b><small>A camisa social de sempre.</small><button class="btn" data-s="azul">Vestir</button></div>`:'');
+  }).join('').replace(/__EX(sshirt|bike)?__/g,(m,d)=>{if(!d||save.wear[d]===DEF_ITEMS[d][0])return '';const D=DEF_ITEMS[d];return `<div><span class="sw" style="background:${D[3]}"></span><b>${D[1]}</b><small>${D[2]}</small><button class="btn" data-s="${D[0]}">${d==='bike'?'Usar':'Vestir'}</button></div>`})+(save.wear.shirt!=='azul'?`<div><span class="sw" style="background:${SHIRTS.azul[0]}"></span><b>Camisa azul</b><small>A camisa social de sempre.</small><button class="btn" data-s="azul">Vestir</button></div>`:'');
 }
 $('shopList').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;const id=b.dataset.s;
   if(id==='azul'){save.wear.shirt='azul'}
+  else if(id==='branca'){save.wear.sshirt='branca'}
+  else if(id==='padrao'){save.wear.bike='padrao'}
   else{const it=SHOP.find(x=>x.id===id);
-    if(!save.own[id]){if(save.coins<it.c)return;save.coins-=it.c;save.own[id]=1;sfx.fruit();if(it.k==='shirt')save.wear.shirt=id;else if(it.k==='acc')save.wear[id]=true}
-    else if(it.k==='shirt')save.wear.shirt=id;else if(it.k==='acc')save.wear[id]=!save.wear[id];}
+    if(!save.own[id]){if(save.coins<it.c)return;save.coins-=it.c;save.own[id]=1;sfx.fruit();if(it.k==='shirt')save.wear.shirt=id;else if(it.k==='sshirt')save.wear.sshirt=id;else if(it.k==='bike')save.wear.bike=id;else if(it.k==='acc'||it.k==='sacc')save.wear[id]=true}
+    else if(it.k==='shirt')save.wear.shirt=id;else if(it.k==='sshirt')save.wear.sshirt=id;else if(it.k==='bike')save.wear.bike=id;else if(it.k==='acc'||it.k==='sacc')save.wear[id]=!save.wear[id];}
   store();buildShop();
 });
 $('gScenes').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;audio();startBoteco(+b.dataset.b,true)});
 $('bShop').onclick=()=>{audio();buildShop();show('sShop')};
 $('bShopBack').onclick=()=>{buildMenu();show('sTitle')};
+$('bDaily').onclick=()=>{if($('bDaily').disabled)return;audio();start(DAILY)};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
 function start(i){goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
@@ -2060,12 +2182,20 @@ function winLevel(){
 function gameOver(){state='over';deadT=1;touchInp={l:false,r:false,j:false};setInp();show('sOver')}
 let lastRes=null;
 function finishLevel(){
+  if(lvlIdx===DAILY){
+    const k=dayKey(),D=save.daily,first=D.last!==k,tm=Math.round(lvTime*10)/10;let bonus=0;
+    if(first){D.streak=D.last===dayKey(-1)?D.streak+1:1;D.last=k;bonus=20+5*Math.min(D.streak-1,6);save.coins+=bonus;medal('diario');if(D.streak>=3)medal('sequencia')}
+    const rec=D.day!==k||D.t==null||tm<D.t;if(rec){D.t=tm;D.day=k}
+    const c=[lvTime<=PAR[DAILY],got===fruits.length,deaths===0],st=c.filter(Boolean).length;
+    save.coins+=got;cnt('bikes',got);if(deaths===0)medal('limpo');if(st===3)medal('tres');if(isS())medal('sergio');store();
+    lastRes={i:DAILY,daily:true,bonus,first,streak:D.streak,tm,c,st,rec,part:null,meds:newMeds.slice(),boss:null};showWin();return;
+  }
   const i=lvlIdx,first=save.best[i]==null,tm=Math.round(lvTime*10)/10;
   const c=[lvTime<=PAR[i],got===fruits.length,deaths===0],st=c.filter(Boolean).length;
   const rec=save.time[i]==null||tm<save.time[i];
-  save.best[i]=Math.max(save.best[i]||0,got);save.un=Math.max(save.un,Math.min(LEVELS.length,i+2));
+  save.best[i]=Math.max(save.best[i]||0,got);if(i<=RACE)save.un=Math.max(save.un,Math.min(RACE+1,i+2));
   save.stars[i]=Math.max(save.stars[i]||0,st);if(rec)save.time[i]=tm;save.coins+=got;store();
-  cnt('bikes',got);if(deaths===0)medal('limpo');if(st===3)medal('tres');if(isS())medal('sergio');if(partsOwned()>=NREG)medal('bike');if(i===RACE)medal('corrida');
+  cnt('bikes',got);if(deaths===0)medal('limpo');if(st===3)medal('tres');if(isS())medal('sergio');if(partsOwned()>=NREG)medal('bike');if(i===RACE)medal('corrida');if(i===TRAF)medal('transito');
   {let all=true;for(let k=0;k<NREG;k++)if((save.stars[k]||0)<3)all=false;if(all)medal('perfeito')}
   store();
   lastRes={i,first,tm,c,st,rec,part:first&&i<NREG?PARTS[i]:null,meds:newMeds.slice(),boss:BOSSES[i]?BOSSES[i].n:null};
@@ -2074,27 +2204,27 @@ function finishLevel(){
 function showWin(){
   state='win';
   const i=lvlIdx,R=lastRes||{c:[0,0,0],st:0,tm:Math.round(lvTime),rec:false,part:null};
-  const last=i===LEVELS.length-1;
+  const last=i===RACE,noNext=i>=TRAF;
   $('wStars').innerHTML='★'.repeat(R.st)+'<i>'+'★'.repeat(3-R.st)+'</i>';
   $('wCrit').innerHTML=[`Terminar em até ${PAR[i]}s`,'Pegar todas as bicicletinhas','Não perder nenhuma vida'].map((t,k)=>`<div class="${R.c[k]?'ok':'no'}">${R.c[k]?'✓':'✗'} ${t}</div>`).join('');
-  $('wR').textContent=`${save.time[i]}s`;
-  const pz=[];if(R.boss)pz.push(`Chefão derrotado: ${R.boss}!`);if(R.rec)pz.push('Novo recorde!');if(R.part)pz.push(`Peça nova: ${R.part} (${partsOwned()} de ${NREG})`);if(got)pz.push(`+${got} bicicletinhas para a loja`);
+  $('wR').textContent=`${i===DAILY?save.daily.t:save.time[i]}s`;
+  const pz=[];if(R.daily){if(R.first)pz.push(`Prêmio do dia: +${R.bonus} bicicletinhas${R.streak>1?` (${R.streak} dias seguidos)`:''}`);else pz.push('O prêmio de hoje já foi ganho. Amanhã tem desafio novo.')}if(R.boss)pz.push(`Chefão derrotado: ${R.boss}!`);if(R.rec)pz.push('Novo recorde!');if(R.part)pz.push(`Peça nova: ${R.part} (${partsOwned()} de ${NREG})`);if(got)pz.push(`+${got} bicicletinhas para a loja`);
   if(R.part&&partsOwned()===NREG)pz.push('Bicicleta montada! A Corrida MaxBike abriu.');
   for(const m of (R.meds||[]))pz.push(`Medalha nova: ${m}`);
   $('wPrize').innerHTML=pz.join('<br>');$('wPrize').classList.toggle('hide',!pz.length);
-  $('wTitle').textContent=last?'Campeão da Corrida MaxBike!':(i===NREG-1?'Você achou a bicicleta dourada!':'Fase concluída!');
+  $('wTitle').textContent=i===DAILY?'Desafio do dia concluído!':i===TRAF?'Avenida vencida!':last?'Campeão da Corrida MaxBike!':(i===NREG-1?'Você achou a bicicleta dourada!':'Fase concluída!');
   $('wF').textContent=`${got}/${fruits.length}`;
   $('wT').textContent=`${R.tm}s`;
   $('wD').textContent=deaths;
-  $('wMsg').textContent=last?'Renato e o Sérgio cruzaram a chegada de bicicleta dourada. O Sérgio foi na garupa, de capacete e com a saideira na mão.':i===NREG-1?'Renato chegou à loja MaxBike com todas as peças. A bicicleta está montada e a Corrida MaxBike abriu.':(got===fruits.length?'Todas as bicicletinhas! Rua limpa.':'Dá para voltar depois e pegar as bicicletinhas que faltaram.');
-  $('bNext').classList.toggle('hide',last);
+  $('wMsg').textContent=i===DAILY?'Volte amanhã para uma fase nova. Jogando dias seguidos, o prêmio aumenta.':i===TRAF?'Renato atravessou a avenida inteira e devolveu a bicicleta emprestada na MaxBike.':last?'Renato e o Sérgio cruzaram a chegada de bicicleta dourada. O Sérgio foi na garupa, de capacete e com a saideira na mão.':i===NREG-1?'Renato chegou à loja MaxBike com todas as peças. A bicicleta está montada e a Corrida MaxBike abriu.':(got===fruits.length?'Todas as bicicletinhas! Rua limpa.':'Dá para voltar depois e pegar as bicicletinhas que faltaram.');
+  $('bNext').classList.toggle('hide',noNext);
   show('sWin');
 }
 $('bRes').onclick=resume;
 $('bRst').onclick=()=>start(lvlIdx);
 $('bShare').onclick=()=>{
   const i=lvlIdx,R=lastRes,st=R?R.st:(save.stars[i]||0),tm=R?R.tm:save.time[i];
-  const nm=i===RACE?'a Corrida MaxBike':`a Fase ${i+1} (${NAMES[i]})`;
+  const nm=i===RACE?'a Corrida MaxBike':i===TRAF?'o Trânsito da avenida':i===DAILY?`o Desafio do dia (${dayKey().split('-').reverse().join('/')})`:`a Fase ${i+1} (${NAMES[i]})`;
   const txt=`Fiz ${nm} do Renato Bicicleta - MaxBike em ${tm}s com ${st} ${st===1?'estrela':'estrelas'} ${starTxt(st)}. Duvido você bater! Joga aqui: ${GAME_URL}`;
   if(navigator.share)navigator.share({title:'Renato Bicicleta - MaxBike',text:txt}).catch(()=>{});
   else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
