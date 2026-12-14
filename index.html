@@ -144,6 +144,33 @@ button.chip{border-color:#f2c230}
 .howd{text-align:left;background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px;margin-top:6px}
 .howd summary{font-family:'Lilita One',sans-serif;color:var(--sun);font-size:18px;cursor:pointer;list-style-position:inside}
 .howd .how{margin-top:10px}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#24324d,#141d30);border-top:3px solid #f2c230;padding:4px calc(var(--sr) + 4px) calc(var(--sb) + 4px) calc(var(--sl) + 4px)}
+#tabs button{position:relative;border:0;background:none;color:#a9b6cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;font-weight:900;font-size:12px;border-radius:12px}
+#tabs button.on{color:#ffd25a;background:rgba(242,194,48,.14)}
+#tabs button i{position:absolute;top:3px;right:calc(50% - 26px);font-style:normal;background:#e8503a;color:#fff;border-radius:999px;font-size:10px;padding:1px 5px;min-width:16px}
+body.tabs .ov{padding-bottom:calc(var(--sb) + 80px);place-items:start center}
+body.tabs #bShopBack,body.tabs #bRkBack{display:none}
+.card.tabbed{width:min(520px,100%);padding:14px 14px 16px}
+.card.tabbed h1{font-size:clamp(28px,8vw,40px);margin-top:2px}
+.pane .world{margin-top:10px}
+.wnav{display:flex;align-items:center;gap:8px;margin-top:4px}
+.wnav .btn{flex:none;width:48px;min-height:48px;padding:0;font-size:28px;line-height:1}
+#wHd{flex:1;text-align:center}
+#wHd b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;color:var(--sun)}
+#wHd span{font-weight:800;font-size:13px;opacity:.9}
+#pFases .lvls{margin-top:12px}
+#pFases .wg{grid-template-columns:1fr;gap:10px}
+#pFases .lvls .btn{min-height:88px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 16px;text-align:left}
+#pFases .lvls .btn .ln{font-size:30px;min-width:52px;text-align:center}
+#pFases .lvls .btn .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#pFases .lvls .btn .tx small{font-size:12.5px}
+#pFases .lvls .btn .st{font-size:16px}
+.wdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.wdots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3)}
+.wdots button.on{background:#ffd25a;transform:scale(1.25)}
+.whint{font-size:12px!important;opacity:.7;margin-top:8px!important}
+#pMais .mgrid{margin-top:4px}
+#pMais .scenes{margin-top:12px}
 
 body.intro #pad{visibility:hidden}
 body.port #pad{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
@@ -183,24 +210,28 @@ body.app #fsB{display:none!important}
 </div>
 
 <div id="sTitle" class="ov">
-  <div class="card wide menu">
-    <div>
+  <div class="card menu tabbed">
     <div class="mtop"><button class="chip" id="bName"></button><span class="chip" id="mStars"></span><span class="chip" id="mCoins"><svg width="22" height="14" viewBox="0 0 22 14"><circle cx="5" cy="9" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><circle cx="17" cy="9" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><path d="M5 9l4-6h6l2 6M9 3l3 6h5M8 2h3" fill="none" stroke="#ffd25a" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="tCoins2">0</span></span></div>
-    <h1>Renato Bicicleta - MaxBike</h1>
-    <p class="tag">As peças da bicicleta do Renato fugiram pela cidade. Junte as bicicletinhas, apague os tocos em chamas e enfrente os chefões até a loja MaxBike.</p>
-    <div class="upd hide" id="upd"><span id="updMsg">Nova versão disponível.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
-    <button class="btn big" id="bCont"></button>
-    <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
-    <button class="btn daily" id="bDaily"></button>
-    <div class="lvls" id="lvls"></div>
-    <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
-    <div class="mhd">Mais</div>
-    <div class="mgrid"><button class="btn" id="bShop">Loja<small><span id="tCoins">0</span> bicicletinhas</small></button><button class="btn" id="bRank">Ranking<small>Tempos entre amigos</small></button><button class="btn alt" id="bMed">Medalhas<small><span id="tMed">0</span></small></button><button class="btn alt" id="bMus">Música: ligada</button><button class="btn alt" id="bIntro">Ver a intro</button><button class="btn alt hide" id="fsB"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-11</div>
-    <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
+    <div class="pane" id="pJogar">
+      <h1>Renato Bicicleta - MaxBike</h1>
+      <div class="upd hide" id="upd"><span id="updMsg">Nova versão disponível.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
+      <button class="btn big" id="bCont"></button>
+      <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
+      <button class="btn daily" id="bDaily"></button>
+      <div class="world"><div class="whd"><b>Especiais</b><span>Corrida e avenida</span></div><div class="wg two lvls" id="spec"></div></div>
+      <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small></div></div>
     </div>
-    <details class="howd"><summary>Como jogar</summary>
-    <div class="how">
+    <div class="pane hide" id="pFases">
+      <div class="wnav"><button class="btn alt" id="wPrev" aria-label="Mundo anterior">‹</button><div id="wHd"></div><button class="btn alt" id="wNext" aria-label="Próximo mundo">›</button></div>
+      <div class="lvls" id="lvls"></div>
+      <div class="wdots" id="wDots"></div>
+      <p class="whint">Passe para o lado ou use as setas para trocar de mundo.</p>
+    </div>
+    <div class="pane hide" id="pMais">
+      <div class="mgrid"><button class="btn" id="bMed">Medalhas<small><span id="tMed">0</span></small></button><button class="btn alt" id="bMus">Música: ligada</button><button class="btn alt" id="bName2">Trocar nome</button><button class="btn alt" id="bIntro">Ver a intro</button><button class="btn alt hide" id="fsB"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
+      <div class="scenes" id="gScenes"></div>
+      <details class="howd"><summary>Como jogar</summary>
+      <div class="how">
       <div><b>Correr:</b> setas na esquerda.</div>
       <div><b>Pular:</b> botão grande na direita. Segure para pular mais alto.</div>
       <div><b>Cabo:</b> pule num cabo pendurado para se agarrar. Use as setas para balançar e aperte Pular para se soltar.</div>
@@ -212,10 +243,14 @@ body.app #fsB{display:none!important}
       <div><b>Sérgio:</b> correndo, ele derruba tocos e muros em chamas no peito e, quando pisa numa peça, esmaga as outras em volta. Mas arranca mais devagar.</div>
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
-    </details>
+      </details>
+      <div class="ver">Versão 2026.12.14-12</div>
+      <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
+    </div>
   </div>
 </div>
 
+<nav id="tabs" class="hide"><button data-t="jogar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Jogar</span></button><button data-t="fases"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l5-4 5 4v11M14 20v-7h6v7M2 20h20"/></svg><span>Fases</span></button><button data-t="loja"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13zM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Loja</span><i id="tCoins">0</i></button><button data-t="rank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span>Ranking</span></button><button data-t="mais"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span>Mais</span></button></nav>
 <div id="sPause" class="ov hide">
   <div class="card">
     <h2>Pausa</h2>
@@ -631,7 +666,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-11';
+const VERSION='2026.12.14-12';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
@@ -685,8 +720,7 @@ function buildRank(l){
 }
 const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('rkLv').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)buildRank(+b.dataset.l)});
-$('bRank').onclick=()=>{audio();buildRank(lvlIdx<=RACE?lvlIdx+1:1);show('sRank')};
-$('bRkBack').onclick=()=>menu();
+$('bRkBack').onclick=()=>setTab(menuTab);
 const verN=v=>String(v).split(/\D+/).filter(Boolean).map(Number);
 function verCmp(a,b){const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 const updDir=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -2217,7 +2251,7 @@ function buildMeds(){
   $('medList').innerHTML=MEDALS.map(([id,nm,d])=>`<div class="${save.med[id]?'on':'off'}"><span class="m">${save.med[id]?'★':'?'}</span><div><b>${nm}</b><small>${d}</small></div></div>`).join('');
 }
 $('bMed').onclick=()=>{audio();buildMeds();show('sMed')};
-$('bMedBack').onclick=()=>{buildMenu();show('sTitle')};
+$('bMedBack').onclick=()=>setTab('mais');
 $('hero').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;audio();save.hero=b.dataset.h;store();buildMenu()});
 $('bMus').onclick=()=>{audio();save.music=!save.music;store();buildMenu()};
 
@@ -2262,7 +2296,15 @@ function musicTick(){
 }
 
 /* ---------- flow ---------- */
-function show(id){for(const s of['sTitle','sPause','sWin','sOver','sShop','sMed','sName','sRank'])$(s).classList.toggle('hide',s!==id);}
+function show(id){for(const s of['sTitle','sPause','sWin','sOver','sShop','sMed','sName','sRank'])$(s).classList.toggle('hide',s!==id);
+  const on=state==='title'&&['sTitle','sShop','sRank','sMed'].includes(id);document.body.classList.toggle('tabs',on);$('tabs').classList.toggle('hide',!on);
+  const cur=id==='sShop'?'loja':id==='sRank'?'rank':id==='sMed'?'mais':menuTab;for(const b of $('tabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.t===cur)}
+function setTab(t){audio();
+  if(t==='loja'){buildShop();show('sShop');return}
+  if(t==='rank'){buildRank(lvlIdx<=RACE?lvlIdx+1:1);show('sRank');return}
+  menuTab=t;for(const [k,id] of[['jogar','pJogar'],['fases','pFases'],['mais','pMais']])$(id).classList.toggle('hide',k!==t);
+  buildMenu();show('sTitle');try{$('sTitle').scrollTop=0}catch(e){}}
+let wIdx=null,menuTab='jogar';
 function contTarget(){
   for(let i=0;i<NREG;i++)if(save.best[i]==null&&i+1<=save.un)return{i,word:i===0?'Começar':'Continuar'};
   if(save.best[RACE]==null&&RACE+1<=save.un)return{i:RACE,word:'Continuar'};
@@ -2274,7 +2316,7 @@ const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function buildMenu(){
   const lockOf=i=>i===TRAF?save.best[5]==null:i+1>save.un;
   const nx=contTarget();
-  const tile=i=>{
+  const tile=(i,wide)=>{
     const lock=lockOf(i),b=save.best[i],st=save.stars[i]||0,tm=save.time[i],n=NAMES[i];
     const bs=BOSSES[i],bc=bs?' boss'+(bs.k==='rei'?' final':''):'';
     const bdg=bs?`<span class="bdg">${bs.k==='rei'?'<svg width="12" height="10" viewBox="0 0 13 11"><path d="M1 10V3l3 3 2.5-5 2.5 5 3-3v7z" fill="#3b1d8a"/></svg>CHEFÃO FINAL':'<svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#ffd25a" stroke-width="2.6" stroke-dasharray="1.7 1.2"/><circle cx="6" cy="6" r="1.5" fill="#ffd25a"/></svg>CHEFÃO'}</span>`:'';
@@ -2283,15 +2325,18 @@ function buildMenu(){
     if(lock){const why=i===RACE?'Termine a Fase 12':i===TRAF?'Termine a Fase 6':'Termine a Fase '+i;
       body=`<span class="ln"><svg width="14" height="16" viewBox="0 0 14 16" style="vertical-align:-1px;margin-right:4px"><rect x="1" y="7" width="12" height="9" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${lab}</span><small>${n}</small><small>${why}</small>`}
     else body=`<span class="ln">${lab}</span><small>${n}</small>${b!=null?`<span class="st">${starTxt(st)}</span><small>${tm!=null?'Recorde '+tm+'s':''}</small>`:'<small>Nova!</small>'}`;
+    if(wide)body=body.replace(/^(<span class="ln">[\s\S]*?<\/span>)([\s\S]*)$/,'$1<span class="tx">$2</span>');
     const cls=lock?' lk'+bc:(bc||(i===nx.i&&!nx.done?' nx':(b==null?'':' alt')));
     return `<button class="btn${cls}" data-l="${i}" ${lock?'disabled':''}>${bdg}${body}</button>`;
   };
   const W=[['Bairro',0],['Centro',3],['Obras',6],['Alto da cidade',9]];
-  let html='';
-  for(const [wn,f] of W){let sst=0;for(let k=f;k<f+3;k++)sst+=save.stars[k]||0;const off=lockOf(f);
-    html+=`<div class="world${off?' off':''}"><div class="whd"><b>${wn}</b><span>Fases ${f+1} a ${f+3} · <span style="color:#ffd25a">★</span> ${sst}/9 · Chefão: ${BOSSES[f+2].n}</span></div><div class="wg">${[f,f+1,f+2].map(tile).join('')}</div></div>`}
-  html+=`<div class="world"><div class="whd"><b>Especiais</b><span>Corrida e avenida</span></div><div class="wg two">${tile(RACE)}${tile(TRAF)}</div></div>`;
-  $('lvls').innerHTML=html;
+  if(wIdx==null)wIdx=Math.min(3,Math.floor((nx.i<NREG?nx.i:0)/3));
+  {const [wn,f]=W[wIdx];let sst=0;for(let k=f;k<f+3;k++)sst+=save.stars[k]||0;
+    $('wHd').innerHTML=`<b>${wn}</b><span>Mundo ${wIdx+1} de 4 · Fases ${f+1} a ${f+3} · <span style="color:#ffd25a">★</span> ${sst}/9<br>Chefão: ${BOSSES[f+2].n}</span>`;
+    $('lvls').innerHTML=`<div class="wg">${[f,f+1,f+2].map(i=>tile(i,true)).join('')}</div>`;
+    $('wDots').innerHTML=W.map((w,k)=>`<button class="${k===wIdx?'on':''}" data-w="${k}" aria-label="${w[0]}"></button>`).join('');
+    $('wPrev').disabled=wIdx===0;$('wNext').disabled=wIdx===3}
+  $('spec').innerHTML=tile(RACE)+tile(TRAF);
   {const c=$('bCont');c.dataset.l=nx.i;const bs=BOSSES[nx.i];
     c.innerHTML=`${nx.word}<small>${lvLabel(nx.i)} · ${NAMES[nx.i]}${bs?' · Chefão: '+bs.n:''}</small>`}
   const n=partsOwned();$('gTxt').textContent=`${n} de ${NREG} peças`;
@@ -2338,15 +2383,23 @@ $('shopList').addEventListener('click',e=>{
   store();buildShop();
 });
 $('gScenes').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;audio();startBoteco(+b.dataset.b,true)});
-$('bShop').onclick=()=>{audio();buildShop();show('sShop')};
-$('bShopBack').onclick=()=>{buildMenu();show('sTitle')};
+$('bShopBack').onclick=()=>setTab(menuTab);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setTab(b.dataset.t)});
+$('bName2').onclick=()=>{audio();askName(menu)};
+const wGo=d=>{const n=Math.max(0,Math.min(3,wIdx+d));if(n!==wIdx){wIdx=n;buildMenu()}};
+$('wPrev').onclick=()=>wGo(-1);$('wNext').onclick=()=>wGo(1);
+$('wDots').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){wIdx=+b.dataset.w;buildMenu()}});
+{let sx=null,sy=0;const P=$('pFases');P.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+  P.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)wGo(dx<0?1:-1)});
+  P.addEventListener('pointercancel',()=>{sx=null})}
+$('spec').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
 $('bDaily').onclick=()=>{if($('bDaily').disabled)return;audio();start(DAILY)};
 $('bCont').onclick=()=>{audio();start(+$('bCont').dataset.l)};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
 function start(i,keepRun){if(!save.name){askName(()=>start(i));return}runCp=[];cpMark=0;if(!keepRun)startRun(i);goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
 function resume(){state='play';show(null);last=performance.now()}
-function menu(){state='title';buildMenu();show('sTitle');checkUpdate();flushRq()}
+function menu(){state='title';buildMenu();setTab(menuTab);checkUpdate();flushRq()}
 $('bUpd').onclick=()=>{audio();doUpdate()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state==='title')checkUpdate()});
 function winLevel(){
