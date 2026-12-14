@@ -322,7 +322,7 @@ body.app #fsB{display:none!important}
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
       </details>
-      <div class="ver">Versão 2026.12.14-15</div>
+      <div class="ver">Versão 2026.12.14-16</div>
       <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
   </div>
@@ -760,7 +760,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-15';
+const VERSION='2026.12.14-16';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
@@ -2394,12 +2394,37 @@ function mdrum(k,at,v){try{const o=ac.createOscillator(),g=ac.createGain();
   else if(k==='s'){o.type='triangle';o.frequency.setValueAtTime(330,at);o.frequency.exponentialRampToValueAtTime(140,at+.09);g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.0004,at+.11)}
   else{o.type='square';o.frequency.setValueAtTime(7200,at);g.gain.setValueAtTime(v||.008,at);g.gain.exponentialRampToValueAtTime(.0002,at+.035)}
   o.connect(g);g.connect(musG);o.start(at);o.stop(at+.2)}catch(e){}}
+let noiseB=null;
+function noiseHit(at,dur,v,type,freq,q){try{if(!noiseB){noiseB=ac.createBuffer(1,ac.sampleRate*.5|0,ac.sampleRate);const d=noiseB.getChannelData(0);let x=1;for(let i=0;i<d.length;i++){x=(x*16807)%2147483647;d[i]=x/1073741823.5-1}}
+  const n=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseB;fl.type=type;fl.frequency.value=freq;fl.Q.value=q||.8;
+  g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0003,at+dur);n.connect(fl);fl.connect(g);g.connect(musG);n.start(at);n.stop(at+dur+.02)}catch(e){}}
+function bbDrum(k,at,v){try{
+  if(k==='K'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(128,at);o.frequency.exponentialRampToValueAtTime(40,at+.16);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v||.34,at+.004);g.gain.exponentialRampToValueAtTime(.0004,at+.34);o.connect(g);g.connect(musG);o.start(at);o.stop(at+.4);noiseHit(at,.02,.05,'lowpass',1200)}
+  else if(k==='S'){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(210,at);o.frequency.exponentialRampToValueAtTime(150,at+.08);g.gain.setValueAtTime(.09,at);g.gain.exponentialRampToValueAtTime(.0004,at+.12);o.connect(g);g.connect(musG);o.start(at);o.stop(at+.15);noiseHit(at,.2,v||.11,'bandpass',1900,.7)}
+  else if(k==='H'){noiseHit(at,.045,v||.025,'highpass',7500)}
+  else if(k==='O'){noiseHit(at,.22,v||.02,'highpass',6500)}
+}catch(e){}}
 const MT={
-  city:{bpm:120,f:s=>{const b=s%32,c=[[48,0],[45,1],[41,0],[43,0]][b>>3],r=c[0],i=b%8,o=[];
-    if(i===0||i===3)o.push([r-12,.9,'triangle',.11]);if(i===4)o.push([r,.7,'triangle',.08]);if(i===6)o.push([r-5,.7,'triangle',.08]);
-    if(i===2||i===6)for(const t of c[1]?[0,3,7]:[0,4,7])o.push([r+12+t,.5,'square',.011]);
-    const ld=[72,0,76,0,79,0,76,0,72,0,74,76,0,0,0,0,77,0,76,0,74,0,72,0,74,0,0,71,0,0,67,0][b];if(ld)o.push([ld,.9,'square',.02]);
-    if(i%4===0)o.push(['k']);if(i===4)o.push(['s']);if(i%2)o.push(['h']);return o}},
+  city:{bpm:90,f:s=>{
+    // original boom-bap loop in F minor: F, Db, Eb, C (128 steps = 8 bars)
+    const st=s%128,bar=(st>>4)&3,i=st%16,half=st>>6,o=[];
+    const R=[41,37,39,36][bar],minor=bar!==3;
+    // bass: syncopated, round
+    const bp={0:[0,1.4],3:[0,.5],7:[12,.45],10:[0,.9],14:[bar===3?-2:10,.35]};
+    if(bp[i])o.push([R+bp[i][0],bp[i][1],'triangle',.16],[R+bp[i][0]+12,bp[i][1]*.6,'sine',.05]);
+    // drums: kick 0, 7, 10 (+ 15 on the 4th bar), snare 4 and 12, swung hats, open hat at the turnaround
+    if(i===0||i===7||i===10||(bar===3&&i===15))o.push(['K',0,i===0?.36:.28]);
+    if(i===4||i===12)o.push(['S',0,.12]);
+    if(i%2===0)o.push(['H',0,i%4===0?.028:.018]);else if(i%4===3)o.push(['H',.32,.012]);
+    if(bar===3&&i===14)o.push(['O',0,.022]);
+    // dark pad: soft chord at the top of each bar
+    if(i===0)for(const t of minor?[12,15,19]:[12,16,19])o.push([R+t,5.5,'sine',.022]);
+    // piano motif (original), sparser second half
+    const M=[[72,0,68,0,0,0,65,0,0,0,67,0,68,0,0,0],[73,0,72,0,0,0,68,0,0,0,65,0,0,0,0,0],[70,0,67,0,0,0,63,0,0,0,67,0,70,0,0,0],[72,0,67,0,0,0,64,0,0,0,0,0,65,0,67,0]];
+    const M2=[[0,0,0,0,0,0,77,0,0,0,75,0,72,0,0,0],[0,0,0,0,0,0,73,0,0,0,72,0,68,0,0,0],[0,0,0,0,0,0,75,0,0,0,74,0,70,0,0,0],[76,0,0,0,72,0,0,0,67,0,0,0,0,0,0,0]];
+    const n=(half?M2:M)[bar][i];
+    if(n){o.push([n,1.6,'triangle',.05],[n+12,.5,'sine',.012])}
+    return o}},
   bar:{bpm:96,f:s=>{const b=s%32,c=[[48,0],[45,0],[50,1],[43,0]][b>>3],r=c[0],i=b%8,o=[];
     if(i===0)o.push([r-12,.9,'sine',.18]);if(i===4)o.push([r-5,.7,'sine',.14]);if(i===7)o.push([r-12,.4,'sine',.1]);
     const st=b%16;if(i===0||i===3||i===6||st===10||st===13)for(const t of c[1]?[0,3,7]:[0,4,7])o.push([r+12+t,.35,'triangle',.022]);
@@ -2422,7 +2447,7 @@ function musicTick(){
   if(!want)return;
   const tr=MT[want],sd=60/tr.bpm/4;
   if(mus.next<ac.currentTime)mus.next=ac.currentTime+.05;
-  while(mus.next<ac.currentTime+.22){for(const n of tr.f(mus.s)){if(typeof n[0]==='string')mdrum(n[0],mus.next,n[2]);else mnote(mf(n[0]),n[1]*sd*2,n[2],n[3],mus.next)}mus.next+=sd;mus.s++}
+  while(mus.next<ac.currentTime+.22){for(const n of tr.f(mus.s)){if(typeof n[0]==='string'){if(n[0]<='Z')bbDrum(n[0],mus.next+(n[1]||0)*sd,n[2]);else mdrum(n[0],mus.next,n[2])}else mnote(mf(n[0]),n[1]*sd*2,n[2],n[3],mus.next)}mus.next+=sd;mus.s++}
 }
 
 /* ---------- flow ---------- */
