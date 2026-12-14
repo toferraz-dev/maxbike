@@ -150,7 +150,7 @@ body.app #fsB{display:none!important}
     <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-7</div>
+    <div class="ver">Versão 2026.12.14-8</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -563,7 +563,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-7';
+const VERSION='2026.12.14-8';
 function checkUpdate(){
   if(typeof location==='undefined'||!/github\.io$/.test(location.hostname)||!window.fetch)return;
   const dir=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -582,7 +582,12 @@ function store(){try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}c
 
 /* ---------- audio ---------- */
 let ac=null,muted=false;
-function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=musLabel}if(ac.state!=='running'){const pr=ac.resume();if(pr&&pr.then)pr.then(musLabel,()=>{})}}catch(e){}musLabel()}
+function unlockAudio(){audio();try{if(ac&&!ac._u){const b=ac.createBuffer(1,1,22050),sb=ac.createBufferSource();sb.buffer=b;sb.connect(ac.destination);sb.start(0);ac._u=1}}catch(e){}}
+for(const ev of['pointerdown','touchend','click','keydown'])document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
+function wakeAudio(){if(ac&&ac.state!=='running'&&!document.hidden){try{const pr=ac.resume();if(pr&&pr.then)pr.then(musLabel,()=>{})}catch(e){}}musLabel()}
+document.addEventListener('visibilitychange',wakeAudio);addEventListener('pageshow',wakeAudio);addEventListener('focus',wakeAudio);
+function musLabel(){const b=document.getElementById('bMus');if(!b)return;b.textContent=!save.music?'Música: desligada':(ac&&ac.state==='running')?'Música: ligada':'Música: toque na tela'}
 function tone(f1,f2,d,type,v,delay){
   if(!ac||muted)return;
   try{const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();
@@ -2136,7 +2141,7 @@ function buildMenu(){
     b.innerHTML=`Desafio do dia<small>${lock?'Termine a Fase 2 para abrir':done?`Feito hoje${D.t!=null&&D.day===k?' em '+D.t+'s':''}. Amanhã tem outro!`:`Prêmio de hoje: +${next} bicicletinhas`}${!lock&&stk>1?` · ${stk} dias seguidos`:''}</small>`}
   $('tCoins').textContent=save.coins;
   $('tMed').textContent=`${Object.keys(save.med).length}/${MEDALS.length}`;
-  $('bMus').textContent=save.music?'Música: ligada':'Música: desligada';
+  musLabel();
   for(const b of $('hero').querySelectorAll('button'))b.classList.toggle('on',b.dataset.h===save.hero);
   const sc=Object.keys(BOTECO).map(Number).filter(i=>save.best[i]!=null);
   $('gScenes').innerHTML=sc.length?'<small style="width:100%">Rever cena do boteco:</small>'+sc.map(i=>`<button class="btn alt" data-b="${i}">${i+1}</button>`).join(''):'';
