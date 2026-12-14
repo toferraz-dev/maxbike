@@ -93,6 +93,10 @@ h2{font-size:clamp(28px,6vw,38px)}
 .hero .btn.on{background:var(--sun);color:#3b1d06;box-shadow:0 4px 0 #b9791d;outline:3px solid #fff8e6;outline-offset:-3px}
 .nm{width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:3px solid #1c2a44;font:800 20px Nunito,sans-serif;color:#1c2a44;background:#fff8e6;text-align:center}
 .nmErr{min-height:18px;font-size:13px;font-weight:800;color:#ffb3a8}
+.nmChk{min-height:18px;font-size:13px;font-weight:800;opacity:.9}.nmChk.ok{color:#9be27a}.nmChk.no{color:#ffb3a8}
+.nm.pin{letter-spacing:8px;margin-top:6px}.nm.pin::placeholder{letter-spacing:0;font-size:15px;font-weight:700;opacity:.6}
+.pinNote{font-size:13px;opacity:.85;margin:4px 0 2px}
+.lnk{display:block;width:100%;margin-top:10px;padding:8px;background:none;border:0;color:#ffd25a;font:800 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
 .rklv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .rklv .btn{min-height:34px;min-width:44px;padding:4px 8px;font-size:14px}
 .rkl{width:100%;text-align:left;margin-top:6px;max-height:46vh;overflow:auto}
@@ -322,7 +326,7 @@ body.app #fsB{display:none!important}
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
       </details>
-      <div class="ver">Versão 2026.12.14-16</div>
+      <div class="ver">Versão 2026.12.14-17</div>
       <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
   </div>
@@ -384,11 +388,16 @@ body.app #fsB{display:none!important}
 
 <div id="sName" class="ov hide">
   <div class="card" style="display:block">
-    <h2>Qual é o seu nome?</h2>
-    <p>Ele aparece no ranking entre amigos, junto com os seus tempos.</p>
-    <input class="nm" id="nmIn" maxlength="16" autocomplete="nickname" autocapitalize="words" enterkeyhint="done">
+    <h2 id="nmH">Escolha seu nome</h2>
+    <p id="nmP">Ele aparece no ranking e guarda seu progresso na nuvem.</p>
+    <input class="nm" id="nmIn" maxlength="16" autocomplete="nickname" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome">
+    <div class="nmChk" id="nmChk"></div>
+    <input class="nm pin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="done" placeholder="PIN de 4 a 6 números">
+    <p class="pinNote" id="pinNote">Guarde esse PIN para recuperar seu progresso em outro celular.</p>
     <div class="nmErr" id="nmErr"></div>
-    <div class="row"><button class="btn" id="bNmOk">Salvar e jogar</button><button class="btn alt hide" id="bNmBack">Voltar</button></div>
+    <div class="row"><button class="btn" id="bNmOk">Criar e jogar</button><button class="btn alt hide" id="bNmBack">Voltar</button></div>
+    <button class="lnk" id="bNmSw">Já tenho nome</button>
+    <button class="lnk hide" id="bNmOff">Jogar sem internet por enquanto</button>
   </div>
 </div>
 <div id="sRank" class="ov hide">
@@ -724,7 +733,7 @@ function genDaily(key){
 let save={un:1,best:{}};
 try{const s=JSON.parse(localStorage.getItem('cipo-dourado')||'null');if(s&&s.un)save=s}catch(e){}
 save=Object.assign({un:1,best:{},stars:{},time:{},coins:0,own:{},wear:{shirt:'azul',oculos:false,capacete:false},seen:{},med:{},cnt:{},hero:'r',music:true,daily:{last:null,streak:0,day:null,t:null}},save);
-save.name=typeof save.name==='string'?save.name:'';save.rq=Array.isArray(save.rq)?save.rq.slice(-20):[];
+save.name=typeof save.name==='string'?save.name:'';save.tok=typeof save.tok==='string'&&save.tok?save.tok:null;save.rq=Array.isArray(save.rq)?save.rq.slice(-20):[];
 save.wear=Object.assign({sshirt:'branca',cordao:false,bike:'padrao'},save.wear);
 const isS=()=>save.hero==='s';
 const PARTS=['Roda de trás','Roda da frente','Quadro','Garfo','Guidão','Selim','Pedais','Pinhão','Catraca','Corrente','Freios','Pintura dourada'];
@@ -760,7 +769,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-16';
+const VERSION='2026.12.14-17';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
@@ -774,22 +783,90 @@ function rpc(name,body){
 }
 const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim();
 const nameOk=v=>/^[\p{L}\p{N} _.\-]{2,16}$/u.test(v);
-function askName(after){nameAfter=after||null;$('nmIn').value=save.name||'';$('nmErr').textContent='';$('bNmOk').textContent=save.name?'Salvar':'Salvar e jogar';$('bNmBack').classList.toggle('hide',!save.name);show('sName');setTimeout(()=>{try{$('nmIn').focus()}catch(e){}},50)}
-$('bNmOk').onclick=()=>{const v=cleanName($('nmIn').value);if(!nameOk(v)){$('nmErr').textContent='Use de 2 a 16 letras ou números (pode ter espaço, ponto, traço e _).';return}
-  save.name=v;store();try{$('nmIn').blur()}catch(e){}const a=nameAfter;nameAfter=null;if(a)a();else menu()};
+let nmMode='novo',nmChkT=0,nmChkSeq=0,guestOK=false,outArm=0;
+const NMERR={nome_em_uso:'Esse nome já está registrado.',nome_invalido:'Use de 2 a 16 letras ou números (pode ter espaço, ponto, traço e _).',pin_invalido:'O PIN precisa ter de 4 a 6 números.',progresso_grande:'Seu progresso ficou grande demais para guardar.',nome_nao_encontrado:'Não achei esse nome. Confira como você escreveu.',pin_errado:'PIN errado. Tente de novo.',bloqueado:'Muitas tentativas erradas. Espere 15 minutos e tente de novo.'};
+function nmSetMode(m,msg){nmMode=m;const n=m==='novo';$('nmH').textContent=n?'Escolha seu nome':'Entrar com seu nome';
+  $('nmP').textContent=msg||(n?'Ele aparece no ranking e guarda seu progresso na nuvem.':'Digite o nome e o PIN que você criou para trazer seu progresso.');
+  $('pinNote').classList.toggle('hide',!n);$('bNmOk').textContent=n?'Criar e jogar':'Entrar';$('bNmSw').textContent=n?'Já tenho nome':'Criar um nome novo';
+  $('nmErr').textContent='';$('nmChk').textContent='';$('nmChk').className='nmChk';if(n)nmCheck()}
+function askName(after,mode,msg){nameAfter=after||null;$('nmIn').value=save.name||'';$('pinIn').value='';$('bNmOff').classList.add('hide');$('bNmOk').disabled=false;
+  $('bNmBack').classList.toggle('hide',!(save.tok||guestOK));nmSetMode(mode||'novo',msg);show('sName');setTimeout(()=>{try{$(save.name?'pinIn':'nmIn').focus()}catch(e){}},50)}
+function nmCheck(){const v=cleanName($('nmIn').value),el=$('nmChk');if(nmMode!=='novo')return;if(!v){el.textContent='';return}
+  if(!nameOk(v)){el.className='nmChk no';el.textContent='Use de 2 a 16 letras ou números.';return}
+  const q=++nmChkSeq;el.className='nmChk';el.textContent='Conferindo o nome...';
+  rpc('check_name',{p_name:v}).then(j=>{if(q!==nmChkSeq||nmMode!=='novo')return;
+    if(j&&j.ok){el.className='nmChk '+(j.available?'ok':'no');el.textContent=j.available?'Esse nome está livre.':'Esse nome já está registrado.'}else el.textContent=''},
+    ()=>{if(q===nmChkSeq)el.textContent=''})}
+$('nmIn').oninput=()=>{if(nmMode!=='novo')return;clearTimeout(nmChkT);nmChkT=setTimeout(nmCheck,400)};
+$('nmIn').onkeydown=e=>{if(e.key==='Enter')try{$('pinIn').focus()}catch(x){}};
+$('pinIn').oninput=()=>{const v=$('pinIn').value.replace(/\D/g,'').slice(0,6);if(v!==$('pinIn').value)$('pinIn').value=v};
+$('pinIn').onkeydown=e=>{if(e.key==='Enter')$('bNmOk').click()};
+$('bNmSw').onclick=()=>{audio();nmSetMode(nmMode==='novo'?'entrar':'novo')};
+$('bNmOff').onclick=()=>{guestOK=true;const v=cleanName($('nmIn').value);if(!save.name&&nameOk(v)){save.name=v;store()}const a=nameAfter;nameAfter=null;if(a)a();else menu()};
+$('bNmOk').onclick=()=>{const v=cleanName($('nmIn').value),pin=$('pinIn').value.trim(),err=$('nmErr'),bt=$('bNmOk'),mode=nmMode;
+  if(!nameOk(v)){err.textContent=NMERR.nome_invalido;return}
+  if(!/^\d{4,6}$/.test(pin)){err.textContent=NMERR.pin_invalido;return}
+  bt.disabled=true;err.textContent=mode==='novo'?'Criando seu nome...':'Entrando...';
+  const call=mode==='novo'?rpc('register_player',{p_name:v,p_pin:pin,p_progress:progOut()}):rpc('login_player',{p_name:v,p_pin:pin});
+  call.then(j=>{bt.disabled=false;
+    if(j&&j.ok&&j.token){if(mode==='entrar'&&j.progress)mergeProg(j.progress);save.tok=j.token;save.name=j.name||v;cloudSynced=mode==='novo'?JSON.stringify(progOut()):null;guestOK=false;
+      store();cloudSave(true);$('pinIn').value='';err.textContent='';try{$('pinIn').blur()}catch(e){}const a=nameAfter;nameAfter=null;if(a)a();else menu()}
+    else{err.textContent=NMERR[j&&j.error]||'Não deu certo agora. Tente de novo.';if(j&&j.error==='nome_em_uso'){$('nmChk').className='nmChk no';$('nmChk').textContent='Se esse nome é seu, toque em "Já tenho nome".'}}
+  },e=>{bt.disabled=false;if(e&&e.j){err.textContent='O servidor não aceitou agora. Tente de novo.'}else{err.textContent='Sem internet agora. Tente de novo daqui a pouco.';$('bNmOff').classList.remove('hide')}})};
 $('bNmBack').onclick=()=>{nameAfter=null;menu()};
-$('bName').onclick=()=>{audio();askName(menu)};
+/* ---------- progresso na nuvem ---------- */
+const PROGK=['un','best','stars','time','coins','own','wear','seen','med','cnt','hero','daily'];
+function progOut(){const o={v:1};for(const k of PROGK)o[k]=save[k];return o}
+function progDefaults(){return{un:1,best:{},stars:{},time:{},coins:0,own:{},wear:{shirt:'azul',oculos:false,capacete:false,sshirt:'branca',cordao:false,bike:'padrao'},seen:{},med:{},cnt:{},hero:'r',daily:{last:null,streak:0,day:null,t:null}}}
+function mergeProg(r){if(!r||typeof r!=='object')return;
+  const num=x=>typeof x==='number'&&isFinite(x),obj=x=>x&&typeof x==='object'&&!Array.isArray(x),okK=k=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype';
+  const fresh=!Object.keys(save.best||{}).length;
+  if(num(r.un))save.un=Math.max(save.un||1,Math.min(Math.floor(r.un),RACE+1));
+  const mx=(a,b)=>{if(obj(b))for(const k in b)if(okK(k)&&num(b[k]))a[k]=num(a[k])?Math.max(a[k],b[k]):b[k]};
+  mx(save.best,r.best);mx(save.stars,r.stars);mx(save.cnt,r.cnt);
+  if(obj(r.time))for(const k in r.time)if(okK(k)&&num(r.time[k])&&(!num(save.time[k])||r.time[k]<save.time[k]))save.time[k]=r.time[k];
+  if(num(r.coins))save.coins=Math.max(save.coins||0,Math.floor(r.coins));
+  const un=(a,b)=>{if(obj(b))for(const k in b)if(okK(k)&&b[k]){if(num(b[k]))a[k]=num(a[k])?Math.max(a[k],b[k]):b[k];else if(!a[k])a[k]=1}};
+  un(save.own,r.own);un(save.seen,r.seen);un(save.med,r.med);
+  if(obj(r.daily)&&typeof r.daily.last==='string'){const D=save.daily||{};
+    if(!D.last||r.daily.last>D.last)save.daily=Object.assign({},D,{last:r.daily.last,streak:num(r.daily.streak)?r.daily.streak:0,day:r.daily.day,t:num(r.daily.t)?r.daily.t:null});
+    else if(r.daily.last===D.last){if(num(r.daily.streak))D.streak=Math.max(D.streak||0,r.daily.streak);if(num(r.daily.t)&&(!num(D.t)||r.daily.t<D.t))D.t=r.daily.t}}
+  if(fresh){if(r.hero==='s'||r.hero==='r')save.hero=r.hero;
+    if(obj(r.wear)){const w=r.wear;if(SHIRTS[w.shirt])save.wear.shirt=w.shirt;if(SSHIRTS[w.sshirt])save.wear.sshirt=w.sshirt;if(w.bike==='padrao'||BIKECOL[w.bike])save.wear.bike=w.bike;for(const k of['oculos','capacete','cordao'])if(typeof w[k]==='boolean')save.wear[k]=w[k]}}}
+let cloudT=0,cloudSynced=null,cloudBusy=false;
+function cloudSave(now){if(!save.tok)return;if(cloudT&&!now)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,now?60:3000)}
+function cloudPush(){cloudT=0;if(!save.tok)return;if(cloudBusy){cloudT=setTimeout(cloudPush,2000);return}
+  const prog=progOut(),js=JSON.stringify(prog);if(js===cloudSynced)return;cloudBusy=true;const tok=save.tok;
+  rpc('save_progress',{p_token:tok,p_progress:prog}).then(j=>{cloudBusy=false;if(j&&j.ok){cloudSynced=js}else if(j&&j.error==='token_invalido'){if(tok===save.tok)tokLost(false)}else if(!(j&&j.error==='progresso_grande'))cloudRetry()},
+    ()=>{cloudBusy=false;cloudRetry()})}
+function cloudRetry(){if(!cloudT&&window.fetch)cloudT=setTimeout(cloudPush,30000)}
+function tokLost(atBoot){save.tok=null;cloudSynced=null;try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}catch(e){}
+  if(atBoot&&state==='title')askName(menu,'entrar','Você entrou com esse nome em outro celular. Digite o PIN de novo para continuar aqui.')}
+function cloudBoot(){if(!save.tok)return;rpc('load_progress',{p_token:save.tok}).then(j=>{
+    if(j&&j.ok){if(j.progress)mergeProg(j.progress);if(typeof j.name==='string'&&j.name)save.name=j.name;store();cloudSave(true);if(state==='title'&&!$('sTitle').classList.contains('hide'))buildMenu()}
+    else if(j&&j.error==='token_invalido')tokLost(true)},()=>{})}
+addEventListener('online',()=>{if(save.tok)cloudSave(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.tok&&cloudT){clearTimeout(cloudT);cloudPush()}});
+function logout(){const bt=$('bName2');
+  if(!save.tok){askName(menu,'novo');return}
+  if(!outArm){outArm=setTimeout(()=>{outArm=0;bt.textContent='Trocar nome'},3500);bt.textContent='Toque de novo para trocar';return}
+  clearTimeout(outArm);outArm=0;bt.textContent='Guardando seu progresso...';bt.disabled=true;
+  rpc('save_progress',{p_token:save.tok,p_progress:progOut()}).then(j=>{bt.disabled=false;bt.textContent='Trocar nome';
+    if(j&&j.ok){Object.assign(save,progDefaults());save.tok=null;save.name='';save.rq=[];cloudSynced=null;guestOK=false;store();askName(menu,'entrar')}
+    else{bt.textContent='Não deu para guardar agora, tente de novo';setTimeout(()=>{bt.textContent='Trocar nome'},3500)}},
+    ()=>{bt.disabled=false;bt.textContent='Sem internet, tente de novo depois';setTimeout(()=>{bt.textContent='Trocar nome'},3500)})}
+$('bName').onclick=()=>{audio();if(save.tok)setTab('mais');else askName(menu,'novo')};
 function queueScore(i){
-  const tms=Math.round(lvTime*1000);if(!runId)return false;
+  const tms=Math.round(lvTime*1000);if(!runId||!save.tok)return false;
   const cp=runCp.filter(v=>v<tms);cp.push(tms);if(cp.length!==cpCount(i))return false;
   const rid=runId;runId=null;
-  save.rq.push({p_run_id:rid,p_name:save.name,p_level:i+1,p_time_ms:tms,p_summary:{checkpoints:cp,deaths,bikes:got,hero:save.hero,cap:save.own.capacete?1:0,cor:save.own.coracao?1:0},p_version:VERSION,inputs:runInputs()});
+  save.rq.push({p_run_id:rid,p_token:save.tok,p_level:i+1,p_time_ms:tms,p_summary:{checkpoints:cp,deaths,bikes:got,hero:save.hero,cap:save.own.capacete?1:0,cor:save.own.coracao?1:0},p_version:VERSION,inputs:runInputs()});
   if(save.rq.length>20)save.rq=save.rq.slice(-20);store();rqNext=0;setTimeout(flushRq,300);return true;
 }
 function flushRq(){
   if(rqBusy||!save.rq.length||Date.now()<rqNext)return;
-  rqBusy=true;const e=save.rq[0];
-  const {inputs:_in,...body}=e;rpc('submit_score',body).then(j=>{rqBusy=false;
+  const e=save.rq[0];if(!e.p_token){if(save.tok)e.p_token=save.tok;else{save.rq.shift();store();return}}
+  rqBusy=true;const {inputs:_in,p_name:_nm,...body}=e;rpc('submit_score_v2',body).then(j=>{rqBusy=false;
     if(j&&j.ok){save.rq.shift();store();rqNext=Date.now()+13000}
     else if(j&&j.error==='muitos_envios'){rqNext=Date.now()+60000}
     else if(j&&j.error){console.warn('ranking recusou:',j.error);save.rq.shift();store();rqNext=Date.now()+13000}
@@ -804,7 +881,7 @@ function buildRank(l){
   rkLevel=l;
   $('rkLv').innerHTML=Array.from({length:RACE+1},(_,k)=>`<button class="btn ${k+1===l?'':'alt'}" data-l="${k+1}">${rkLab(k+1)}</button>`).join('');
   $('rkList').innerHTML='<div><span>Carregando o ranking...</span></div>';
-  const pend=save.rq.length;$('rkNote').textContent=pend?`${pend} ${pend===1?'tempo seu está esperando':'tempos seus estão esperando'} a internet para entrar no ranking.`:`Você joga como ${save.name}.`;
+  const pend=save.rq.length;$('rkNote').textContent=pend?`${pend} ${pend===1?'tempo seu está esperando':'tempos seus estão esperando'} a internet para entrar no ranking.`:save.tok?`Você joga como ${save.name}.`:'Crie seu nome em Mais, Trocar nome, para entrar no ranking.';
   rpc('get_ranking',{p_level:l,p_limit:20}).then(rows=>{
     if(rkLevel!==l)return;
     if(!Array.isArray(rows)||!rows.length){$('rkList').innerHTML=`<div><span>Ninguém terminou ${l===RACE+1?'a Corrida':'a Fase '+l} ainda. Seja o primeiro!</span></div>`;return}
@@ -843,7 +920,7 @@ function doUpdate(){
   for(const u of[dir,dir+'index.html',dir+'version.json',dir+'manifest.webmanifest'])try{jobs.push(fetch(u,{cache:'reload'}).then(r=>r.text()).catch(()=>{}))}catch(e){}
   Promise.all(jobs).then(go,go);setTimeout(go,4000);
 }
-function store(){try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}catch(e){}}
+function store(){try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}catch(e){}if(save.tok)cloudSave()}
 
 /* ---------- audio ---------- */
 let ac=null,muted=false;
@@ -2057,7 +2134,7 @@ function startIntro(){
 }
 function endIntro(){
   document.body.classList.remove('intro');$('skip').classList.add('hide');bubble=null;
-  loadLevel(0);menu();if(!save.name)askName(menu);
+  loadLevel(0);menu();if(!save.tok)askName(menu,'novo',save.name?'Agora seu nome fica registrado e o progresso vai para a nuvem. Crie um PIN para guardar.':null);
 }
 function introStep(dt){
   introT+=dt;clock+=dt;const t=introT;
@@ -2550,7 +2627,7 @@ $('shopList').addEventListener('click',e=>{
 $('gScenes').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;audio();startBoteco(+b.dataset.b,true)});
 $('bShopBack').onclick=()=>setTab(menuTab);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setTab(b.dataset.t)});
-$('bName2').onclick=()=>{audio();askName(menu)};
+$('bName2').onclick=()=>{audio();logout()};
 const wGo=d=>{const n=Math.max(0,Math.min(3,wIdx+d));if(n!==wIdx){wIdx=n;buildMenu()}};
 $('wPrev').onclick=()=>wGo(-1);$('wNext').onclick=()=>wGo(1);
 $('wDots').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){wIdx=+b.dataset.w;buildMenu()}});
@@ -2561,7 +2638,7 @@ $('spec').addEventListener('click',e=>{const b=e.target.closest('button[data-l]'
 $('bDaily').onclick=()=>{if($('bDaily').disabled)return;audio();start(DAILY)};
 $('bCont').onclick=()=>{audio();start(+$('bCont').dataset.l)};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;audio();start(+b.dataset.l)});
-function start(i,keepRun){if(!save.name){askName(()=>start(i));return}runCp=[];cpMark=0;jumpBuf=0;if(!keepRun){startRun(i);recStart()}goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
+function start(i,keepRun){if(!keepRun&&!save.tok&&!guestOK){askName(()=>start(i),'novo');return}runCp=[];cpMark=0;jumpBuf=0;if(!keepRun){startRun(i);recStart()}goFull();fireTouch.clear();newMeds=[];medToast=null;loadLevel(i);state='play';winT=0;touchInp={l:false,r:false,j:false};setInp();show(null)}
 function pause(){if(state!=='play')return;state='pause';touchInp={l:false,r:false,j:false};setInp();show('sPause')}
 function resume(){state='play';show(null);last=performance.now()}
 function menu(){state='title';buildMenu();setTab(menuTab);checkUpdate();flushRq()}
@@ -2623,6 +2700,7 @@ $('bShare').onclick=()=>{
   else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 };
 $('bMenu').onclick=menu;$('bMenu2').onclick=menu;
+setTimeout(cloudBoot,400);
 $('bNext').onclick=()=>start(lvlIdx+1);
 $('bAgain').onclick=()=>start(lvlIdx);
 function bossRetry(){if(rec&&rec.win<0)rec.e.push([rec.n,'R']);const k=bossKeep;start(lvlIdx,true);runCp=k.cp.slice();cpMark=11;fruits=k.fruits;got=k.got;lvTime=k.lvTime;deaths=k.deaths;enterBoss();lives=maxLives();$('lc').textContent=lives}
