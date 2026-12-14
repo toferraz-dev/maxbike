@@ -185,6 +185,7 @@ body.tabs #bShopBack,body.tabs #bRkBack{display:none}
 .world{padding:8px}
 .whd{padding:4px 4px 8px;align-items:center}
 .wg,.wg.two{gap:8px}
+.ov{grid-template-columns:minmax(0,1fr)}
 body.tabs .ov{place-items:start center}
 body.tabs .ov>*{margin:0 auto}
 body.tabs .ov>.card{width:min(520px,100%);padding:14px 14px 16px}
@@ -204,6 +205,32 @@ body.tabs .ov>.card>h2{margin-top:2px}
 .lvls .btn .bdg{top:-8px;right:6px}
 #tabs button span{line-height:1.1}
 @media (max-width:360px){.shop,.meds{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero>span{grid-column:1/-1;text-align:center}}
+
+/* desafios e especiais */
+.specs{margin-top:12px;background:rgba(0,0,0,.2);border-radius:16px;padding:8px;display:grid;gap:8px;text-align:left}
+.specs #spec{display:grid;gap:8px}
+.shd{font-family:'Lilita One',sans-serif;color:var(--sun);font-size:18px;padding:2px 4px 0}
+.xc{display:grid;grid-template-columns:56px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;min-height:80px;padding:10px 12px;border:0;border-radius:14px;background:linear-gradient(180deg,#3a5078,#28385a);box-shadow:0 4px 0 #121a2c;color:var(--ink);text-align:left;font-family:Nunito,sans-serif}
+.xc:active{transform:translateY(3px);box-shadow:0 1px 0 #121a2c}
+.xc .ic{position:relative;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.xc.dly .ic{background:linear-gradient(180deg,#4fd1bf,#1f7f8a)}
+.xc.race .ic{background:linear-gradient(180deg,#ffab5a,#e8503a)}
+.xc.traf .ic{background:linear-gradient(180deg,#7db4ff,#3b5bd1)}
+.xc .tx{display:flex;flex-direction:column;min-width:0}
+.xc b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:19px;line-height:1.1;color:var(--sun)}
+.xc .d{font-size:13px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.xc .s{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:900;white-space:nowrap}
+.xc .s .st{color:#ffd25a;letter-spacing:1px;font-size:14px}
+.xc .s.ok{color:#9be07a}
+.xc .s.lkd{color:#c9d3e6}
+.xc .new{background:#ffd25a;color:#3b1d06;border-radius:8px;padding:1px 8px;font-size:12px}
+.xc .go{color:#ffd25a;font:400 30px/1 'Lilita One',sans-serif;text-align:center}
+.xc .lk{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#1e1309;border:2px solid #28385a;display:grid;place-items:center}
+.xc:disabled{opacity:1;background:linear-gradient(180deg,#2e3a52,#232d42)}
+.xc:disabled .ic>svg{filter:grayscale(.9);opacity:.55}
+.xc:disabled .ic{background:#3a465e}
+.xc:disabled b{color:#c9d3e6}
+.xc.dly.done .ic{background:linear-gradient(180deg,#5d7d82,#33494d)}
 
 body.intro #pad{visibility:hidden}
 body.port #pad{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
@@ -250,8 +277,7 @@ body.app #fsB{display:none!important}
       <div class="upd hide" id="upd"><span id="updMsg">Nova versão disponível.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
       <button class="btn big" id="bCont"></button>
       <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
-      <button class="btn daily" id="bDaily"></button>
-      <div class="world"><div class="whd"><b>Especiais</b><span>Corrida e avenida</span></div><div class="wg two lvls" id="spec"></div></div>
+      <div class="specs"><div class="shd">Desafios e especiais</div><button class="xc dly" id="bDaily"></button><div id="spec"></div></div>
       <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small></div></div>
     </div>
     <div class="pane hide" id="pFases">
@@ -277,7 +303,7 @@ body.app #fsB{display:none!important}
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
       </details>
-      <div class="ver">Versão 2026.12.14-13</div>
+      <div class="ver">Versão 2026.12.14-14</div>
       <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
   </div>
@@ -715,7 +741,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-13';
+const VERSION='2026.12.14-14';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
@@ -2398,6 +2424,10 @@ function contTarget(){
   return{i:lo,word:(save.stars[lo]||0)<3?'Buscar estrelas':'Jogar de novo',done:true};
 }
 const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const XIC={
+ daily:'<svg width="34" height="34" viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="23" rx="4" fill="#fff8e6"/><rect x="4" y="7" width="26" height="7" rx="3" fill="#e8503a"/><rect x="9" y="3" width="3" height="7" rx="1.5" fill="#1c2a44"/><rect x="22" y="3" width="3" height="7" rx="1.5" fill="#1c2a44"/><path d="M17 16.5l2 4 4.4.6-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.6z" fill="#f2a92e"/></svg>',
+ race:'<svg width="38" height="34" viewBox="0 0 38 34"><path d="M27 2v14" stroke="#fff8e6" stroke-width="2"/><path d="M27 2h9v8h-9z" fill="#fff8e6"/><path d="M27 2h3v2.7h-3zM33 2h3v2.7h-3zM30 4.7h3v2.6h-3zM27 7.3h3V10h-3zM33 7.3h3V10h-3z" fill="#1c2a44"/><circle cx="9" cy="25" r="6.5" fill="none" stroke="#1c2a44" stroke-width="3"/><circle cx="27" cy="25" r="6.5" fill="none" stroke="#1c2a44" stroke-width="3"/><path d="M9 25l6-10h9l3 10M15 15l4 10h-10M22 12h4" fill="none" stroke="#fff8e6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+ traf:'<svg width="38" height="34" viewBox="0 0 38 34"><rect x="2" y="3" width="10" height="26" rx="4" fill="#1c2a44"/><circle cx="7" cy="9" r="2.8" fill="#e8503a"/><circle cx="7" cy="16" r="2.8" fill="#ffd25a"/><circle cx="7" cy="23" r="2.8" fill="#7cc95a"/><path d="M15 22l3-7h12l4 7v6H15z" fill="#fff8e6"/><path d="M19 16h4v5h-6zM25 16h4l2.3 5H25z" fill="#6aa8ff"/><circle cx="20" cy="28" r="3" fill="#1c2a44"/><circle cx="30" cy="28" r="3" fill="#1c2a44"/></svg>'};
 function buildMenu(){
   const lockOf=i=>i===TRAF?save.best[5]==null:i+1>save.un;
   const nx=contTarget();
@@ -2421,7 +2451,11 @@ function buildMenu(){
     $('lvls').innerHTML=`<div class="wg">${[f,f+1,f+2].map(i=>tile(i,true)).join('')}</div>`;
     $('wDots').innerHTML=W.map((w,k)=>`<button class="${k===wIdx?'on':''}" data-w="${k}" aria-label="${w[0]}"></button>`).join('');
     $('wPrev').disabled=wIdx===0;$('wNext').disabled=wIdx===3}
-  $('spec').innerHTML=tile(RACE)+tile(TRAF);
+  {const LK='<svg width="11" height="13" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#ffd25a"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#ffd25a" stroke-width="2.2"/></svg>';
+    const xc=(i,cls,ic,ttl,desc,why)=>{const lock=lockOf(i),b=save.best[i],st=save.stars[i]||0,tm=save.time[i];
+      const stl=lock?`<span class="s lkd">${LK}${why}</span>`:b!=null?`<span class="s"><span class="st">${starTxt(st)}</span>${tm!=null?`<span>Recorde ${tm}s</span>`:''}</span>`:'<span class="s"><span class="new">Nova!</span></span>';
+      return `<button class="xc ${cls}" data-l="${i}" ${lock?'disabled':''}><span class="ic">${ic}${lock?`<span class="lk">${LK}</span>`:''}</span><span class="tx"><b>${ttl}</b><span class="d">${desc}</span>${stl}</span><span class="go">${lock?'':'›'}</span></button>`};
+    $('spec').innerHTML=xc(RACE,'race',XIC.race,'Corrida MaxBike','Bike montada, contra o relógio','Termine a Fase 12')+xc(TRAF,'traf',XIC.traf,'Trânsito da avenida','Cones, buracos e teto de carro','Termine a Fase 6')}
   {const c=$('bCont');c.dataset.l=nx.i;const bs=BOSSES[nx.i];
     c.innerHTML=`${nx.word}<small>${lvLabel(nx.i)} · ${NAMES[nx.i]}${bs?' · Chefão: '+bs.n:''}</small>`}
   const n=partsOwned();$('gTxt').textContent=`${n} de ${NREG} peças`;
@@ -2430,7 +2464,9 @@ function buildMenu(){
   let tot=0;for(let i=0;i<DAILY;i++)tot+=save.stars[i]||0;$('gStars').textContent=`Estrelas: ${tot} de ${DAILY*3}`;
   {const D=save.daily,k=dayKey(),done=D.last===k,lock=save.best[1]==null,stk=D.last===k||D.last===dayKey(-1)?D.streak:0,next=20+5*Math.min(stk,6);const b=$('bDaily');
     b.disabled=lock;b.classList.toggle('done',done);
-    b.innerHTML=`Desafio do dia<small>${lock?'Termine a Fase 2 para abrir':done?`Feito hoje${D.t!=null&&D.day===k?' em '+D.t+'s':''}. Amanhã tem outro!`:`Prêmio de hoje: +${next} bicicletinhas`}${!lock&&stk>1?` · ${stk} dias seguidos`:''}</small>`}
+    const LK='<svg width="11" height="13" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="9" rx="2" fill="#ffd25a"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#ffd25a" stroke-width="2.2"/></svg>';
+    const stl=lock?`<span class="s lkd">${LK}Termine a Fase 2</span>`:done?`<span class="s ok">Feito hoje${D.t!=null&&D.day===k?' em '+D.t+'s':''}</span>`:`<span class="s"><span class="new">+${next}</span><span>bicicletinhas hoje</span></span>`;
+    b.innerHTML=`<span class="ic">${XIC.daily}${lock?`<span class="lk">${LK}</span>`:''}</span><span class="tx"><b>Desafio do dia</b><span class="d">${done?'Amanhã tem uma fase nova':'Uma fase nova todo dia'}${!lock&&stk>1?` · ${stk} dias seguidos`:''}</span>${stl}</span><span class="go">${lock||done?'':'›'}</span>`}
   $('tCoins').textContent=save.coins;
   $('tMed').textContent=`${Object.keys(save.med).length}/${MEDALS.length}`;
   musLabel();
