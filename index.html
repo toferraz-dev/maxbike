@@ -196,7 +196,7 @@ body.app #fsB{display:none!important}
     <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
     <div class="mhd">Mais</div>
     <div class="mgrid"><button class="btn" id="bShop">Loja<small><span id="tCoins">0</span> bicicletinhas</small></button><button class="btn" id="bRank">Ranking<small>Tempos entre amigos</small></button><button class="btn alt" id="bMed">Medalhas<small><span id="tMed">0</span></small></button><button class="btn alt" id="bMus">Música: ligada</button><button class="btn alt" id="bIntro">Ver a intro</button><button class="btn alt hide" id="fsB"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-10</div>
+    <div class="ver">Versão 2026.12.14-11</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <details class="howd"><summary>Como jogar</summary>
@@ -631,9 +631,9 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-10';
+const VERSION='2026.12.14-11';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
-let sbBearer=true,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
+let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
 const cpCount=i=>12+(BOSSES[i]?1+BOSSES[i].hp:0);
 let runId=null,runTok=0;
