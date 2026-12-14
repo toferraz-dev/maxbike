@@ -115,7 +115,10 @@ body.port #hud button{width:32px;height:32px}
 #iosHint p{margin:0;max-width:none;font-size:14px}
 #iosHint button{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
 body.app #fsB{display:none!important}
-#skip{position:absolute;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px);min-height:44px;padding:8px 18px;border-radius:14px;border:2px solid rgba(255,248,230,.5);background:rgba(12,18,32,.6);color:var(--ink);font-family:'Lilita One',sans-serif;font-size:17px}
+#skip{position:fixed;z-index:60;right:calc(var(--sr) + 12px);top:calc(var(--st) + 12px);min-height:46px;padding:8px 20px;border-radius:14px;border:3px solid #1c2a44;background:#f2c230;color:#1c2a44;font-family:'Lilita One',sans-serif;font-size:19px;box-shadow:0 4px 0 #1c2a44}
+#tapHint{position:fixed;z-index:60;left:50%;bottom:calc(var(--sb) + 18px);transform:translateX(-50%);padding:12px 22px;border-radius:999px;background:#fff8e6;color:#1c2a44;border:3px solid #f2c230;font:900 18px Nunito,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 4px rgba(28,42,68,.35),0 6px 18px rgba(0,0,0,.45);animation:tapP 1s ease-in-out infinite alternate}
+#tapHint small{display:block;text-align:center;font-size:13px;opacity:.75}
+@keyframes tapP{from{transform:translateX(-50%) scale(1);opacity:.85}to{transform:translateX(-50%) scale(1.07);opacity:1}}
 @media (max-height:430px){.card{padding:14px 18px}.how{margin-top:10px}.card p{margin-top:6px}}
 </style>
 </head>
@@ -147,7 +150,7 @@ body.app #fsB{display:none!important}
     <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-5</div>
+    <div class="ver">Versão 2026.12.14-6</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -228,6 +231,7 @@ body.app #fsB{display:none!important}
 </div>
 
 <button id="skip" class="hide">Pular intro</button>
+<div id="tapHint" class="hide"></div>
 </div>
 
 
@@ -559,7 +563,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-5';
+const VERSION='2026.12.14-6';
 function checkUpdate(){
   if(typeof location==='undefined'||!/github\.io$/.test(location.hostname)||!window.fetch)return;
   const dir=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -1093,9 +1097,10 @@ const BOTECO={
   11:[['R','Sérgio, olha a bicicleta dourada!'],['S','Que linda! Tem porta-copo?'],['R','Bicicleta não tem porta-copo, Sérgio!'],['S','Então eu vou na garupa segurando a cerveja.'],['R','Vem, cachaceiro. Eu te amo, mas hoje você vai de capacete.'],['S','Partiu Corrida MaxBike! Saideira na chegada!']]
 };
 let bot=null;
-function startBoteco(i,replay){bot={i,k:0,t:0,replay:!!replay};state='boteco';document.body.classList.add('intro');$('skip').textContent='Pular cena';$('skip').classList.remove('hide');show(null)}
-function nextBoteco(){if(!bot)return;bot.k++;bot.t=0;sfx.grab();if(bot.k>=BOTECO[bot.i].length)endBoteco()}
-function endBoteco(){if(!bot)return;const rp=bot.replay;save.seen[bot.i]=1;store();bot=null;document.body.classList.remove('intro');$('skip').classList.add('hide');$('skip').textContent='Pular intro';if(rp)menu();else showWin()}
+function startBoteco(i,replay){bot={i,k:0,t:0,replay:!!replay};state='boteco';document.body.classList.add('intro');$('skip').textContent='Pular cena ⏭';$('skip').classList.remove('hide');$('tapHint').classList.remove('hide');botHint();show(null)}
+function botHint(){if(bot)$('tapHint').innerHTML=`Toque na tela para continuar<small>Fala ${Math.min(bot.k+1,BOTECO[bot.i].length)} de ${BOTECO[bot.i].length}</small>`}
+function nextBoteco(){if(!bot)return;bot.k++;bot.t=0;sfx.grab();if(bot.k>=BOTECO[bot.i].length)endBoteco();else botHint()}
+function endBoteco(){if(!bot)return;const rp=bot.replay;save.seen[bot.i]=1;store();bot=null;document.body.classList.remove('intro');$('skip').classList.add('hide');$('tapHint').classList.add('hide');$('skip').textContent='Pular intro';if(rp)menu();else showWin()}
 function drawSergio(x,y,t){
   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.7)*.05);
   ctx.lineCap='round';ctx.lineJoin='round';
@@ -1189,7 +1194,6 @@ function drawBoteco(){
   const ln=BOTECO[bot.i][Math.min(bot.k,BOTECO[bot.i].length-1)];
   const ax=ln[0]==='S'?sx+10:rx,ay=ty-(ln[0]==='S'?46:32)*sc;
   sayBox(ln[1],ax,ay,ln[0]);
-  ctx.textAlign='center';ctx.font="800 12px Nunito,sans-serif";ctx.fillStyle=`rgba(255,248,230,${.55+.35*Math.sin(t*4)})`;ctx.fillText('Toque na tela para continuar',VW/2,VH-12);ctx.textAlign='left';
 }
 
 /* ---------- drawing helpers ---------- */
@@ -1815,7 +1819,7 @@ function introScreen(){
   }
 }
 $('skip').onclick=()=>{audio();if(state==='boteco')endBoteco();else endIntro()};
-cv.addEventListener('pointerdown',()=>{if(state==='boteco')nextBoteco()});
+document.addEventListener('pointerdown',e=>{if(state==='boteco'&&!(e.target&&e.target.closest&&e.target.closest('#skip')))nextBoteco()});
 $('bIntro').onclick=()=>{audio();startIntro()};
 
 /* ---------- bosses ---------- */
