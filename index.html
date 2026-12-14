@@ -150,7 +150,7 @@ body.app #fsB{display:none!important}
     <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-6</div>
+    <div class="ver">Versão 2026.12.14-7</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -563,7 +563,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-6';
+const VERSION='2026.12.14-7';
 function checkUpdate(){
   if(typeof location==='undefined'||!/github\.io$/.test(location.hostname)||!window.fetch)return;
   const dir=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -1097,9 +1097,9 @@ const BOTECO={
   11:[['R','Sérgio, olha a bicicleta dourada!'],['S','Que linda! Tem porta-copo?'],['R','Bicicleta não tem porta-copo, Sérgio!'],['S','Então eu vou na garupa segurando a cerveja.'],['R','Vem, cachaceiro. Eu te amo, mas hoje você vai de capacete.'],['S','Partiu Corrida MaxBike! Saideira na chegada!']]
 };
 let bot=null;
-function startBoteco(i,replay){bot={i,k:0,t:0,replay:!!replay};state='boteco';document.body.classList.add('intro');$('skip').textContent='Pular cena ⏭';$('skip').classList.remove('hide');$('tapHint').classList.remove('hide');botHint();show(null)}
+function startBoteco(i,replay){bot={i,k:0,t:0,replay:!!replay};state='boteco';document.body.classList.add('intro');$('skip').classList.add('hide');bot.at=Date.now();$('tapHint').classList.remove('hide');botHint();show(null)}
 function botHint(){if(bot)$('tapHint').innerHTML=`Toque na tela para continuar<small>Fala ${Math.min(bot.k+1,BOTECO[bot.i].length)} de ${BOTECO[bot.i].length}</small>`}
-function nextBoteco(){if(!bot)return;bot.k++;bot.t=0;sfx.grab();if(bot.k>=BOTECO[bot.i].length)endBoteco();else botHint()}
+function nextBoteco(){if(!bot||Date.now()-bot.at<300)return;bot.at=Date.now();bot.k++;bot.t=0;sfx.grab();if(bot.k>=BOTECO[bot.i].length)endBoteco();else botHint()}
 function endBoteco(){if(!bot)return;const rp=bot.replay;save.seen[bot.i]=1;store();bot=null;document.body.classList.remove('intro');$('skip').classList.add('hide');$('tapHint').classList.add('hide');$('skip').textContent='Pular intro';if(rp)menu();else showWin()}
 function drawSergio(x,y,t){
   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.7)*.05);
