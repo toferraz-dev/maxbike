@@ -326,7 +326,7 @@ body.app #fsB{display:none!important}
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
       </details>
-      <div class="ver">Versão 2026.12.14-17</div>
+      <div class="ver">Versão 2026.12.14-18</div>
       <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
   </div>
@@ -769,7 +769,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-17';
+const VERSION='2026.12.14-18';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
@@ -860,17 +860,26 @@ function queueScore(i){
   const tms=Math.round(lvTime*1000);if(!runId||!save.tok)return false;
   const cp=runCp.filter(v=>v<tms);cp.push(tms);if(cp.length!==cpCount(i))return false;
   const rid=runId;runId=null;
-  save.rq.push({p_run_id:rid,p_token:save.tok,p_level:i+1,p_time_ms:tms,p_summary:{checkpoints:cp,deaths,bikes:got,hero:save.hero,cap:save.own.capacete?1:0,cor:save.own.coracao?1:0},p_version:VERSION,inputs:runInputs()});
+  save.rq.push({at:Date.now(),p_run_id:rid,p_token:save.tok,p_level:i+1,p_time_ms:tms,p_summary:{checkpoints:cp,deaths,bikes:got,hero:save.hero,cap:save.own.capacete?1:0,cor:save.own.coracao?1:0},p_version:VERSION,inputs:runInputs()});
   if(save.rq.length>20)save.rq=save.rq.slice(-20);store();rqNext=0;setTimeout(flushRq,300);return true;
 }
+let vrMissing=false;
+function verifyRun(e){
+  if(!window.fetch)return Promise.reject(new Error('offline'));
+  const body={run_id:e.p_run_id,token:e.p_token,level:e.p_level,time_ms:e.p_time_ms,summary:e.p_summary,inputs:e.inputs,version:e.p_version};
+  return fetch(SB_URL+'/functions/v1/verify-run',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>{if(r.status===404){vrMissing=true;return null}return r.json().catch(()=>({ok:false,error:'servidor_indisponivel'}))})}
 function flushRq(){
   if(rqBusy||!save.rq.length||Date.now()<rqNext)return;
   const e=save.rq[0];if(!e.p_token){if(save.tok)e.p_token=save.tok;else{save.rq.shift();store();return}}
-  rqBusy=true;const {inputs:_in,p_name:_nm,...body}=e;rpc('submit_score_v2',body).then(j=>{rqBusy=false;
+  rqBusy=true;const {inputs:_in,p_name:_nm,at:_at,...body}=e;
+  const viaRpc=()=>rpc('submit_score_v2',body);
+  const go=e.inputs&&!vrMissing?verifyRun(e).then(j=>j===null?viaRpc():j):viaRpc();
+  go.then(j=>{rqBusy=false;
     if(j&&j.ok){save.rq.shift();store();rqNext=Date.now()+13000}
     else if(j&&j.error==='muitos_envios'){rqNext=Date.now()+60000}
-    else if(j&&j.error){console.warn('ranking recusou:',j.error);save.rq.shift();store();rqNext=Date.now()+13000}
-    else{save.rq.shift();store();rqNext=Date.now()+13000}
+    else if(j&&(j.error==='servidor_indisponivel'||(j.error==='versao_antiga'&&e.p_version===VERSION&&Date.now()-(e.at||0)<15*60000))){rqNext=Date.now()+120000}
+    else{if(j&&j.error)console.warn('ranking recusou:',j.error,j.why||'');save.rq.shift();store();rqNext=Date.now()+13000}
   },()=>{rqBusy=false;rqNext=Date.now()+60000});
 }
 setInterval(()=>{if(save.rq&&save.rq.length)flushRq()},15000);
