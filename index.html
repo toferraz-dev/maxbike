@@ -232,6 +232,25 @@ body.tabs .ov>.card>h2{margin-top:2px}
 .xc:disabled b{color:#c9d3e6}
 .xc.dly.done .ic{background:linear-gradient(180deg,#5d7d82,#33494d)}
 
+/* controles com peças de bicicleta */
+.b.gearb{background:radial-gradient(circle,rgba(255,248,230,.10) 55%,rgba(255,248,230,0) 72%);border:0;transition:transform .08s,filter .08s}
+.b.gearb .ring{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.ring .spin,.whl .spin{transform-box:view-box;transform-origin:center}
+.b.gearb.on{background:radial-gradient(circle,rgba(255,210,90,.38) 55%,rgba(255,210,90,0) 74%);transform:scale(.93)}
+.b.gearb.on .spin .t{fill:#ffd25a}
+.b.gearb.on .spin .a{stroke:#ffd25a}
+#br.on .spin{animation:spinR .7s linear infinite}
+#bl.on .spin{animation:spinR .7s linear infinite reverse}
+@keyframes spinR{to{transform:rotate(360deg)}}
+#bj{background:linear-gradient(180deg,rgba(255,248,230,.16),rgba(255,248,230,.06));border:2px solid rgba(255,210,90,.55)}
+#bj div{gap:0}
+#bj .whl{display:block;margin-top:-2px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+#bj span{margin-top:-4px;color:#ffd25a;text-shadow:0 1px 0 #1c1f25}
+#bj.on{background:rgba(255,210,90,.4);border-color:#ffd25a}
+#bj.on .whl{animation:hop .35s ease-out}
+#bj.on .whl .spin{animation:spinR .5s linear infinite}
+@keyframes hop{40%{transform:translateY(-5px)}}
+
 body.intro #pad{visibility:hidden}
 body.port #pad{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
 body.port #hud{order:-1;flex:1 0 100%}
@@ -257,8 +276,8 @@ body.app #fsB{display:none!important}
 <canvas id="cv"></canvas>
 
 <div id="pad">
-  <div class="b" id="bl"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M20 4L8 15l12 11" stroke="#fff8e6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="b" id="br"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M10 4l12 11-12 11" stroke="#fff8e6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="b gearb" id="bl"><svg class="ring" viewBox="0 0 64 64"><g class="spin"><path class="t" d="M59.5 32.0 L59.4 34.2 L62.8 35.1 L62.1 39.6 L58.5 39.3 L57.8 41.4 L57.0 43.4 L59.9 45.5 L57.6 49.4 L54.4 47.9 L53.1 49.7 L51.6 51.3 L53.6 54.2 L50.1 57.1 L47.6 54.6 L45.8 55.8 L43.8 56.8 L44.7 60.3 L40.4 61.8 L38.9 58.6 L36.8 59.1 L34.6 59.4 L34.3 62.9 L29.7 62.9 L29.4 59.4 L27.2 59.1 L25.1 58.6 L23.6 61.8 L19.3 60.3 L20.2 56.8 L18.3 55.8 L16.4 54.6 L13.9 57.1 L10.4 54.2 L12.4 51.3 L10.9 49.7 L9.6 47.9 L6.4 49.4 L4.1 45.5 L7.0 43.4 L6.2 41.4 L5.5 39.3 L1.9 39.6 L1.2 35.1 L4.6 34.2 L4.5 32.0 L4.6 29.8 L1.2 28.9 L1.9 24.4 L5.5 24.7 L6.2 22.6 L7.0 20.6 L4.1 18.5 L6.4 14.6 L9.6 16.1 L10.9 14.3 L12.4 12.7 L10.4 9.8 L13.9 6.9 L16.4 9.4 L18.2 8.2 L20.2 7.2 L19.3 3.7 L23.6 2.2 L25.1 5.4 L27.2 4.9 L29.4 4.6 L29.7 1.1 L34.3 1.1 L34.6 4.6 L36.8 4.9 L38.9 5.4 L40.4 2.2 L44.7 3.7 L43.8 7.2 L45.7 8.2 L47.6 9.4 L50.1 6.9 L53.6 9.8 L51.6 12.7 L53.1 14.3 L54.4 16.1 L57.6 14.6 L59.9 18.5 L57.0 20.6 L57.8 22.6 L58.5 24.7 L62.1 24.4 L62.8 28.9 L59.4 29.8Z" fill="#b9c2cf" stroke="#2a2f38" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="32" r="22" fill="#2a2f38"/><circle cx="32" cy="32" r="19" fill="#3d4450"/><path class="a" d="M32 32L32.0 12.0M32 32L51.0 25.8M32 32L43.8 48.2M32 32L20.2 48.2M32 32L13.0 25.8" stroke="#b9c2cf" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#b9c2cf" stroke="#2a2f38" stroke-width="1.5"/></g><path d="M37 21L26 32l11 11" stroke="#1c1f25" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 21L26 32l11 11" stroke="#ffd25a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="b gearb" id="br"><svg class="ring" viewBox="0 0 64 64"><g class="spin"><path class="t" d="M59.5 32.0 L59.4 34.2 L62.8 35.1 L62.1 39.6 L58.5 39.3 L57.8 41.4 L57.0 43.4 L59.9 45.5 L57.6 49.4 L54.4 47.9 L53.1 49.7 L51.6 51.3 L53.6 54.2 L50.1 57.1 L47.6 54.6 L45.8 55.8 L43.8 56.8 L44.7 60.3 L40.4 61.8 L38.9 58.6 L36.8 59.1 L34.6 59.4 L34.3 62.9 L29.7 62.9 L29.4 59.4 L27.2 59.1 L25.1 58.6 L23.6 61.8 L19.3 60.3 L20.2 56.8 L18.3 55.8 L16.4 54.6 L13.9 57.1 L10.4 54.2 L12.4 51.3 L10.9 49.7 L9.6 47.9 L6.4 49.4 L4.1 45.5 L7.0 43.4 L6.2 41.4 L5.5 39.3 L1.9 39.6 L1.2 35.1 L4.6 34.2 L4.5 32.0 L4.6 29.8 L1.2 28.9 L1.9 24.4 L5.5 24.7 L6.2 22.6 L7.0 20.6 L4.1 18.5 L6.4 14.6 L9.6 16.1 L10.9 14.3 L12.4 12.7 L10.4 9.8 L13.9 6.9 L16.4 9.4 L18.2 8.2 L20.2 7.2 L19.3 3.7 L23.6 2.2 L25.1 5.4 L27.2 4.9 L29.4 4.6 L29.7 1.1 L34.3 1.1 L34.6 4.6 L36.8 4.9 L38.9 5.4 L40.4 2.2 L44.7 3.7 L43.8 7.2 L45.7 8.2 L47.6 9.4 L50.1 6.9 L53.6 9.8 L51.6 12.7 L53.1 14.3 L54.4 16.1 L57.6 14.6 L59.9 18.5 L57.0 20.6 L57.8 22.6 L58.5 24.7 L62.1 24.4 L62.8 28.9 L59.4 29.8Z" fill="#b9c2cf" stroke="#2a2f38" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="32" r="22" fill="#2a2f38"/><circle cx="32" cy="32" r="19" fill="#3d4450"/><path class="a" d="M32 32L32.0 12.0M32 32L51.0 25.8M32 32L43.8 48.2M32 32L20.2 48.2M32 32L13.0 25.8" stroke="#b9c2cf" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#b9c2cf" stroke="#2a2f38" stroke-width="1.5"/></g><path d="M27 21l11 11-11 11" stroke="#1c1f25" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 21l11 11-11 11" stroke="#ffd25a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div id="hud">
     <div class="pill"><svg width="22" height="18" viewBox="0 0 22 18"><circle cx="5" cy="12" r="4" fill="none" stroke="#fff8e6" stroke-width="2"/><circle cx="17" cy="12" r="4" fill="none" stroke="#fff8e6" stroke-width="2"/><path d="M5 12l4-7h6l2 7M9 5l2 7 4-7M8 3h3M15 5l-1-3h3" fill="none" stroke="#e8503a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fc">0/0</span></div>
     <div class="pill"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 17S2 12 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#e8503a"/></svg><span id="lc">5</span></div>
@@ -266,7 +285,7 @@ body.app #fsB{display:none!important}
     <button id="mb" aria-label="Som"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 7h3l5-4v14l-5-4H3z" fill="#fff8e6"/><path id="mw" d="M14 6c2 2 2 6 0 8" stroke="#fff8e6" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
     <button id="pb" aria-label="Pausar"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="1" width="4" height="14" rx="1" fill="#fff8e6"/><rect x="10" y="1" width="4" height="14" rx="1" fill="#fff8e6"/></svg></button>
   </div>
-  <div class="b" id="bj"><div><svg width="32" height="24" viewBox="0 0 34 26"><path d="M4 22L17 8l13 14" stroke="#fff8e6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pular</span></div></div>
+  <div class="b" id="bj"><div><svg class="whl" width="46" height="46" viewBox="0 0 48 48"><g class="spin"><circle cx="24" cy="24" r="19.5" fill="none" stroke="#1c1f25" stroke-width="7"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#3a3f48" stroke-width="3" stroke-dasharray="3 3.1"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#c9d1dc" stroke-width="1.8"/><path d="M24 24L39.0 24.0M24 24L34.6 34.6M24 24L24.0 39.0M24 24L13.4 34.6M24 24L9.0 24.0M24 24L13.4 13.4M24 24L24.0 9.0M24 24L34.6 13.4" stroke="#c9d1dc" stroke-width="1.2"/><circle cx="24" cy="24" r="3.4" fill="#c9d1dc" stroke="#2a2f38" stroke-width="1"/></g><path d="M15 27l9-9 9 9" stroke="#1c1f25" stroke-width="8.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 27l9-9 9 9" stroke="#ffd25a" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pular</span></div></div>
 </div>
 
 <div id="sTitle" class="ov">
@@ -303,7 +322,7 @@ body.app #fsB{display:none!important}
       <div><b>Peças doidas:</b> pule em cima das correntes e das catracas, pinhões e guidões que voam. Fuja dos pneus que pulam do canal e use as balsas para atravessar.</div>
     </div>
       </details>
-      <div class="ver">Versão 2026.12.14-14</div>
+      <div class="ver">Versão 2026.12.14-15</div>
       <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
   </div>
@@ -741,7 +760,7 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-14';
+const VERSION='2026.12.14-15';
 const SB_URL='https://bvuphumwbzzsgtwwfrec.supabase.co',SB_KEY='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2';
 let sbBearer=false,runCp=[],cpMark=0,rqBusy=false,rqNext=0,nameAfter=null;
 function cpPush(){if(!p||lvlIdx>RACE)return;const ms=Math.round(lvTime*1000),l=runCp[runCp.length-1];if(l==null||ms>l)runCp.push(ms)}
