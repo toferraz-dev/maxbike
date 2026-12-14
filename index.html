@@ -146,11 +146,11 @@ body.app #fsB{display:none!important}
     <p>A bicicleta do Renato voou em pedaços no meio da cidade e as peças ganharam vida. Junte as bicicletinhas, apague os tocos em chamas e chegue à loja MaxBike. São 12 fases, 4 chefões e uma corrida final, com 5 vidas em cada fase.</p>
     <div class="garage"><canvas id="gc" width="240" height="144"></canvas><div><b>Bicicleta do Renato</b><span id="gTxt">0 de 12 peças</span><small id="gNext"></small><small id="gStars"></small><div class="scenes" id="gScenes"></div></div></div>
     <div class="hero" id="hero"><span>Jogar com:</span><button class="btn alt" data-h="r">Renato</button><button class="btn alt" data-h="s">Sérgio</button></div>
-    <div class="upd hide" id="upd"><span>Nova versão disponível (<span id="updV"></span>).</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
+    <div class="upd hide" id="upd"><span id="updMsg">Nova versão disponível.</span><button class="btn" id="bUpd" style="min-height:36px;font-size:15px;padding:6px 14px">Atualizar</button></div>
     <button class="btn daily" id="bDaily"></button>
     <div class="lvls" id="lvls"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bShop" style="min-height:40px;font-size:15px">Loja (<span id="tCoins">0</span> bicicletinhas)</button><button class="btn alt" id="bMed" style="min-height:40px;font-size:15px">Medalhas (<span id="tMed">0</span>)</button><button class="btn alt" id="bMus" style="min-height:40px;font-size:15px">Música: ligada</button><button class="btn alt" id="bIntro" style="min-height:40px;font-size:15px">Ver a intro</button><button class="btn alt hide" id="fsB" style="min-height:40px;font-size:15px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" stroke="#1c2a44" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button></div>
-    <div class="ver">Versão 2026.12.14-8</div>
+    <div class="ver">Versão 2026.12.14-9</div>
     <div id="iosHint" class="hide"><p>Para jogar sem as barras do navegador, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois é só abrir pelo ícone MaxBike.</p><button class="btn alt" id="iosOk">Entendi</button></div>
     </div>
     <div class="how">
@@ -563,20 +563,34 @@ const SHOP=[
 const partsOwned=()=>{let n=0;for(let i=0;i<NREG;i++)if(save.best[i]!=null)n++;return n};
 const maxLives=()=>5+(save.own.capacete?1:0)+(save.own.coracao?1:0);
 const GAME_URL='https://toferraz-dev.github.io/maxbike/';
-const VERSION='2026.12.14-8';
+const VERSION='2026.12.14-9';
+const verN=v=>String(v).split(/\D+/).filter(Boolean).map(Number);
+function verCmp(a,b){const x=verN(a),y=verN(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+const updDir=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+function updMem(v){try{if(v===undefined)return JSON.parse(localStorage.getItem('mb-upd')||'{}');localStorage.setItem('mb-upd',JSON.stringify(v))}catch(e){return {}}}
+let updWant=null;
 function checkUpdate(){
   if(typeof location==='undefined'||!/github\.io$/.test(location.hostname)||!window.fetch)return;
-  const dir=location.origin+location.pathname.replace(/[^/]*$/,'');
-  fetch(dir+'version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
-    if(j&&j.version&&j.version!==VERSION){$('upd').classList.remove('hide');$('updV').textContent=j.version}
+  fetch(updDir()+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    const box=$('upd');
+    if(!j||!j.version||verCmp(j.version,VERSION)<=0){box.classList.add('hide');const m=updMem();if(m.v&&verCmp(m.v,VERSION)<=0)updMem({});return}
+    updWant=j.version;const m=updMem(),recent=m.v===j.version&&Date.now()-m.t<10*60*1000;
+    if(recent){
+      if(m.shown){box.classList.add('hide');return}
+      m.shown=1;updMem(m);box.classList.remove('hide');$('updMsg').textContent='Atualizando para a versão '+j.version+'... pode levar alguns minutos.';$('bUpd').classList.add('hide');return;
+    }
+    box.classList.remove('hide');$('updMsg').textContent='Nova versão disponível ('+j.version+').';$('bUpd').classList.remove('hide');
   }).catch(()=>{});
 }
 function doUpdate(){
-  const dir=location.origin+location.pathname.replace(/[^/]*$/,''),go=()=>location.replace(dir+'?v='+Date.now());
+  const v=updWant||'',dir=updDir();updMem({v,t:Date.now()});
+  let done=false;const go=()=>{if(done)return;done=true;location.replace(dir+'?v='+encodeURIComponent(v)+'&t='+Date.now())};
+  $('updMsg').textContent='Baixando a versão nova...';$('bUpd').classList.add('hide');
   const jobs=[];
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(x=>x.unregister()))))}catch(e){}
   try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))))}catch(e){}
-  Promise.all(jobs).then(go,go);setTimeout(go,1500);
+  for(const u of[dir,dir+'index.html',dir+'version.json',dir+'manifest.webmanifest'])try{jobs.push(fetch(u,{cache:'reload'}).then(r=>r.text()).catch(()=>{}))}catch(e){}
+  Promise.all(jobs).then(go,go);setTimeout(go,4000);
 }
 function store(){try{localStorage.setItem('cipo-dourado',JSON.stringify(save))}catch(e){}}
 
