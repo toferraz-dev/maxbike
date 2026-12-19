@@ -194,12 +194,13 @@ h1 i{font-style:normal;color:#ff4b3e}
 <div id="load">Carregando o MaxBike 3D…</div>
 </div>
 
-<script>window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&l.style.display!=='none'){l.innerHTML='';var a=document.createElement('div');a.textContent='Não consegui abrir o MaxBike 3D neste aparelho. Tente recarregar a página.';var b=document.createElement('div');b.style.cssText='font-size:11px;opacity:.75;margin-top:8px';b.textContent=String(e.message||'erro').slice(0,160);l.appendChild(a);l.appendChild(b);}});</script>
+<script>window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&l.style.display!=='none'){l.innerHTML='';var a=document.createElement('div');a.textContent='Não consegui abrir o MaxBike 3D neste aparelho. Tente recarregar a página.';var b=document.createElement('div');b.style.cssText='font-size:11px;opacity:.75;margin-top:8px';b.textContent=String(window.__mbErr||e.message||'erro').slice(0,160);if(window.__mbErr)a.textContent='Este aparelho ou navegador não abriu o 3D (sem WebGL). Tente outro navegador ou atualize o aparelho.';l.appendChild(a);l.appendChild(b);}});</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
 <script>
 /*GAME*/
 (function(){
 'use strict';
+if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
 const T=window.THREE;
 const $=id=>document.getElementById(id);
 if(!T){$('load').textContent='Não consegui carregar o 3D. Confira a internet e abra de novo.';return;}
@@ -212,7 +213,7 @@ function persist(){try{localStorage.setItem('mb3d',JSON.stringify(save));}catch(
 /* ---------- renderizador ---------- */
 const canvas=$('c');
 let pixelRatio=Math.min(window.devicePixelRatio||1,2);
-const renderer=new T.WebGLRenderer({canvas,antialias:pixelRatio<1.5,powerPreference:'high-performance',context:window.__mbGL});
+const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:pixelRatio<1.5,powerPreference:'high-performance',context:window.__mbGL});}catch(e){window.__mbErr='WebGL: '+(e&&e.message);throw e;}})();
 renderer.setPixelRatio(pixelRatio);
 renderer.shadowMap.enabled=save.shadows;
 renderer.shadowMap.type=T.PCFShadowMap;
