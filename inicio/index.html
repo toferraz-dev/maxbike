@@ -2,7 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MaxBike">
+<meta name="theme-color" content="#1d4e89">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
 <title>MaxBike: escolha o jogo</title>
 <meta name="claude:search" content="Tela inicial de um jogo de bicicleta com duas versões para escolher: um jogo clássico de plataforma em 2D e um jogo de aventura em 3D. Dois cartões grandes e coloridos, cada um com um desenho e um botão para abrir o jogo. Menu de jogos, seletor de versão.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
@@ -33,6 +40,7 @@ small{opacity:.75;font-size:12px;text-align:center}
 @media (max-height:420px){p.lead{display:none}.art{height:clamp(56px,30dvh,140px)}}
 @media (max-width:420px) and (max-height:720px){.txt .ds{display:none}}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+#a2hs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;max-width:min(560px,94vw);background:#fff3c4;color:#3b1d06;border-radius:14px;padding:6px 8px 6px 12px;font-size:13px;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.3)}#a2hs button{flex:none;border:0;border-radius:10px;background:#3b1d06;color:#fff;font:800 13px "Baloo 2",sans-serif;padding:6px 10px}#a2hs.hide{display:none}
 </style>
 </head>
 <body>
@@ -70,5 +78,7 @@ small{opacity:.75;font-size:12px;text-align:center}
   </a>
 </div>
 <small>Os dois jogos abrem nos endereços de sempre.</small>
+<div id="a2hs" class="hide"><span>Para abrir em tela cheia no iPhone: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span><button id="a2hsOk">Entendi</button></div>
+<script>(function(){var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(matchMedia&&matchMedia("(display-mode: standalone)").matches);var k="mbA2hs";var ok=false;try{ok=localStorage.getItem(k)==="1"}catch(e){}var el=document.getElementById("a2hs");if(ios&&!sa&&!ok)el.classList.remove("hide");document.getElementById("a2hsOk").onclick=function(){el.classList.add("hide");try{localStorage.setItem(k,"1")}catch(e){}};})();</script>
 </body>
 </html>
