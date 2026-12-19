@@ -410,7 +410,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.19d';
+var APPV='3d-2026.12.19e';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -1053,7 +1053,7 @@ function kiosk(x,z,y){y=y||0;
   col(x-4.5,x+4.5,z-5.5,z-0.5,y+4.6,'bld');
   return {x,y,z:z+0.2,hw:2};
 }
-function fenceLine(x0,x1,z0,z1,h,color){const w=Math.max(0.2,x1-x0),d=Math.max(0.2,z1-z0);bx(w,h,d,color,(x0+x1)/2,h/2,(z0+z1)/2);col(x0,x1,z0,z1,h,'bld');}
+function fenceLine(x0,x1,z0,z1,h,color){const w=Math.max(0.2,x1-x0),d=Math.max(0.2,z1-z0);bx(w,h,d,color,(x0+x1)/2,h/2,(z0+z1)/2);const c=col(x0,x1,z0,z1,h,'bld');c.wall=true;c.base=0;}
 function mover(w,h,d,color,fn){const m=bx(w,h,d,color,0,0,0);m.userData.dyn=true;const c=col(0,0,0,0,0,'plat');const o={m,c,w,h,d,fn,x:0,y:0,z:0};LVL_BUILD.movers.push(o);upMover(o,0,true);return o;}
 var LVL_BUILD=null;
 function upMover(o,t,init){const [x,y,z]=o.fn(t);const dx=x-o.x,dy=y-o.y,dz=z-o.z;
@@ -1094,7 +1094,7 @@ function gate(id,x0,x1,z0,z1,y,h,o){o=o||{};const w=Math.max(0.3,x1-x0),d=Math.m
   for(let i=0;i<Math.ceil(L/0.6);i++){const off=-L/2+0.3+i*0.6;bx(along?0.6:d+0.1,0.3,along?d+0.1:0.6,i%2?0x1d1d24:0xffc300,along?off:0,h-0.15,along?0:off,g,false);}
   dynAll(g);
   const pg=new T.Group();scene.add(pg);for(const e of along?[[x0-0.25,(z0+z1)/2],[x1+0.25,(z0+z1)/2]]:[[(x0+x1)/2,z0-0.25],[(x0+x1)/2,z1+0.25]])bx(0.5,h+0.6,0.5,0x495057,e[0],y+(h+0.6)/2,e[1],pg);
-  const c=col(x0,x1,z0,z1,y+h,'gate');return pzAdd({type:'gate',id,x0,x1,z0,z1,y,h,g,c,open:false,k:0});}
+  const c=col(x0,x1,z0,z1,y+h,'gate');c.wall=true;c.base=y;return pzAdd({type:'gate',id,x0,x1,z0,z1,y,h,g,c,open:false,k:0});}
 function pzSign(x,y,z,ry,title,lines,o){o=o||{};const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry||0;scene.add(g);
   cyl(0.06,0.06,1.6,0x5c4033,-0.55,0.8,0,g,6);cyl(0.06,0.06,1.6,0x5c4033,0.55,0.8,0,g,6);
   const b=plane(1.5,0.9,o.tex||signTex(title,'#fff3c4','#3b1d06',384,230,58,'#8d5a2b'),0,1.55,0.03,0,g);b.material.side=T.DoubleSide;
@@ -1785,9 +1785,9 @@ const P={x:0,y:0,z:66,vy:0,rot:Math.PI,onG:true,coyote:0,jbuf:0,inv:0,kx:0,kz:0,
 let camYaw=Math.PI,camPitch=0.34,camDist=6.2;
 let state='menu',clock=0,sergioMet=false,tips={},idleT=8;
 
-function groundAt(x,z,y){let g=LVL.base;for(const c of cols){if(c.top>y+STEP)continue;if(x>c.x0-0.05&&x<c.x1+0.05&&z>c.z0-0.05&&z<c.z1+0.05&&c.top>g)g=c.top;}return g;}
+function groundAt(x,z,y){let g=LVL.base;for(const c of cols){if(c.top>y+STEP||(c.wall&&c.top>c.base+0.05))continue;if(x>c.x0-0.05&&x<c.x1+0.05&&z>c.z0-0.05&&z<c.z1+0.05&&c.top>g)g=c.top;}return g;}
 function pushOut(){
-  for(const c of cols){if(c.top<=P.y+STEP)continue;
+  for(const c of cols){if(c.top<=P.y+STEP&&!(c.wall&&c.top>c.base+0.05))continue;
     const nx=Math.max(c.x0,Math.min(P.x,c.x1)),nz=Math.max(c.z0,Math.min(P.z,c.z1));let dx=P.x-nx,dz=P.z-nz;const d2=dx*dx+dz*dz;
     if(d2<RAD*RAD){
       if(d2>1e-8){const d=Math.sqrt(d2);P.x=nx+dx/d*RAD;P.z=nz+dz/d*RAD;}
