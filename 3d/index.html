@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:n
 #bossbar{position:absolute;left:50%;top:calc(var(--st) + 10px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:4px;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 3px #000a;pointer-events:none;width:min(320px,40%)}
 .bb{width:100%;height:12px;border-radius:99px;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.7);overflow:hidden}
 #bossF{height:100%;width:100%;background:linear-gradient(90deg,#ff4b3e,#ffb347);transition:width .3s}
-.shgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(820px,100%);max-height:62%;overflow-y:auto}
+.shgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(820px,100%)}
 .shc{border-radius:14px;border:1.5px solid rgba(255,255,255,.45);background:rgba(14,32,60,.5);padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .shc b{font-size:13px}.shc span{font-size:11px;opacity:.85;min-height:13px}
 .sw{width:38px;height:38px;border-radius:50%;border:2px solid #fff}.sw.ic{display:flex;align-items:center;justify-content:center;background:#2f80ed;font-size:20px;font-weight:900}
@@ -76,13 +76,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:n
 .tog:disabled{opacity:.45}
 .lvc.day{border-color:#7bdff2;background:linear-gradient(160deg,rgba(80,200,255,.4),rgba(40,120,220,.18)),rgba(10,30,70,.45)}
 .lvc.week{border-color:#c77dff;background:linear-gradient(160deg,rgba(190,120,255,.4),rgba(110,60,200,.18)),rgba(30,10,60,.45)}
-#lvGrid{max-height:68%;overflow-y:auto}
-.rklist{width:min(560px,100%);max-height:56%;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+#lvGrid{}
+.rklist{width:min(560px,100%);display:flex;flex-direction:column;gap:4px}
+.rkcols{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:4px 8px}
+.rkcols.one{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
 .rkr{display:flex;gap:10px;align-items:center;padding:6px 12px;border-radius:12px;background:rgba(14,32,60,.55);font-weight:800;font-size:15px}
 .rkr.me{background:rgba(255,210,90,.28);border:1.5px solid #ffd25a}.rkr i{font-style:normal;width:30px;text-align:right;color:#ffd25a}.rkr b{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #accS input,#liveS input{height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:800;padding:0 14px;width:180px;outline:none}
 #accS input::placeholder,#liveS input::placeholder{color:#fffa}
-.mdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(820px,100%);max-height:62%;overflow-y:auto}
+.mdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(820px,100%)}
 .mdc{border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:rgba(14,32,60,.5);padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;opacity:.55}
 .mdc.on{opacity:1;border-color:#ffd25a}
 .mdc i{font-style:normal;font-size:22px;color:#ffd25a}.mdc b{font-size:13px}.mdc span{font-size:11px;opacity:.85}
@@ -118,7 +120,7 @@ h1 i{font-style:normal;color:#ff4b3e}
 /* ===== menus no estilo do MaxBike Clássico ===== */
 .hide{display:none!important}
 #root{font-family:Nunito,system-ui,sans-serif}
-.screen.mnu,.screen.dim{flex-direction:column;justify-content:flex-start;align-items:center;gap:0;background:rgba(10,16,30,.55);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.screen.mnu,.screen.dim{flex-direction:column;justify-content:flex-start;align-items:center;gap:0;background:rgba(10,16,30,.55);overflow:hidden;touch-action:none}
 #root.tabs .screen.mnu,#root.tabs .screen.dim{padding-bottom:calc(var(--sb) + 66px)}
 .card{width:min(760px,100%);margin:auto;background:linear-gradient(160deg,#2b3d5c,#172238);border:3px solid #f2c230;border-radius:22px;padding:12px 16px 14px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25);color:#fff8e6;display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .card h1,.card h2,.card>h1{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05;color:#ffd25a;text-shadow:0 3px 0 #7a3b12;font-size:30px!important}
@@ -238,6 +240,55 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 #tCh{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}#tCh .mb{min-height:38px;font-size:15px;padding:0 14px}
 #tSkip{position:absolute;top:calc(var(--st) + 10px);right:calc(var(--sr) + 14px);min-height:34px;font-size:13px}
 @media (max-height:420px){#tTxt{font-size:17px}#tBox{padding:8px 12px 8px 8px}#tPor{width:44px;height:44px}}
+#root.short #tTxt{font-size:17px}#root.short #tBox{padding:8px 12px 8px 8px;max-height:45%}#root.short #tPor{width:44px;height:44px}
+/* ===== tela baixa (celular deitado, como o iPhone 15): tudo cabe sem rolar ===== */
+#root.short .screen{padding-top:calc(var(--st) + 8px);padding-bottom:calc(var(--sb) + 8px)}
+#root.short.tabs .screen.mnu,#root.short.tabs .screen.dim{padding-bottom:calc(var(--sb) + 60px)}
+#root.short #tabs button{min-height:42px;font-size:11px}#root.short #tabs button svg{width:21px;height:21px}
+#root.short .card{padding:8px 14px 10px;gap:6px;border-width:2px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#root.short .card h1,#root.short .card h2,#root.short .card>h1{font-size:24px!important}
+#root.short .chip{height:30px;font-size:13px}
+#root.short #a2hs{padding:4px 8px;font-size:12px;line-height:1.2}#root.short #a2hs .mb.sm{min-height:30px;font-size:13px;padding:2px 10px}
+#root.short .menu h1{font-size:30px!important;margin-top:0}
+#root.short .tag{font-size:12px;margin-top:-2px}
+#root.short .pc{gap:6px}#root.short .pcols{gap:12px}
+#root.short .mb.big{min-height:50px;font-size:22px}#root.short .mb.big small{font-size:12px;margin-top:0}
+#root.short .hero{gap:6px}#root.short .hero>span{font-size:13px}#root.short .hero .mb{min-height:36px;font-size:15px}
+#root.short .lnk{padding:2px}
+#root.short .specs{padding:6px;gap:6px}#root.short .shd{font-size:16px;padding:0 4px}
+#root.short .xc{min-height:0;padding:5px 8px;grid-template-columns:36px minmax(0,1fr) 12px;gap:8px}
+#root.short .xc .ic{width:36px;height:36px;border-radius:11px}#root.short .xc .ic svg{width:22px;height:22px}
+#root.short .xc b{font-size:16px}#root.short .xc .d{display:none}#root.short .xc .s{font-size:12px}#root.short .xc .go{font-size:22px}
+/* Mais: três colunas */
+#root.short .mcols{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+#root.short .msec:nth-child(1){grid-column:1;grid-row:1}#root.short .msec:nth-child(4){grid-column:1;grid-row:2}
+#root.short .msec:nth-child(2){grid-column:2;grid-row:1/3}#root.short .msec:nth-child(3){grid-column:3;grid-row:1/3}
+#root.short .msec{padding:4px 8px 6px;border-radius:14px}
+#root.short .srow{min-height:42px;gap:8px;padding:3px 0}#root.short .srow .lb{font-size:15px}#root.short .srow .lb small{font-size:11px;margin-top:1px}
+#root.short .tgl{width:50px;height:30px}#root.short .tgl::after{width:20px;height:20px}#root.short .tgl.on::after{left:23px}
+#root.short .seg{margin-top:4px}#root.short .seg button{min-height:32px;font-size:13px}
+#root.short .srow .mb.sm{min-height:34px;font-size:13px;padding:2px 8px}
+#root.short .mgrid{gap:6px}#root.short .mgrid .mb{min-height:44px;font-size:14px;padding:4px 6px}
+#root.short .howd{padding:4px 10px}#root.short .howd summary{font-size:16px}
+#root.short .ver{font-size:11px}
+/* Como jogar abre por cima do cartão; toque para fechar */
+#root.short .howd[open] .how{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(680px,calc(100% - 24px));margin:0;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(160deg,#2b3d5c,#172238);border:2px solid #f2c230;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#root.short .howd[open] .how::after{content:'Toque para fechar';grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;opacity:.8}
+/* Loja */
+#root.short .card .shgrid{gap:6px}
+#root.short .shc{padding:5px 6px;gap:2px;border-radius:12px}#root.short .shc b{font-size:12px;line-height:1.15}#root.short .shc span{font-size:10.5px;line-height:1.2}
+#root.short .sw{width:28px;height:28px}#root.short .sw.ic{font-size:15px}
+#root.short .shc .tog{min-height:30px;font-size:13px}
+/* Medalhas */
+#root.short .card .mdgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#root.short .mdc{padding:4px 5px;gap:1px;border-radius:12px}#root.short .mdc i{font-size:15px;line-height:1}#root.short .mdc b{font-size:11.5px;line-height:1.15}#root.short .mdc span{font-size:10px;line-height:1.2}
+/* Fases, ranking, conta, amigos, pausa, vitória */
+#root.short .lvls{gap:8px;padding-top:4px}#root.short .lvls .mb{min-height:80px}#root.short .wnav .mb{width:40px;min-height:40px}
+#root.short .rkr{padding:4px 10px;font-size:14px}
+#root.short .card .tog{min-height:38px;font-size:15px}
+#root.short .big,#root.short .card .big{min-height:46px;font-size:18px}
+#root.short #accS input,#root.short #liveS input{height:42px;font-size:16px}
+#root.short #winS .card{gap:14px}#root.short #stars{font-size:36px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
 </head>
@@ -269,7 +320,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
       <h1>MaxBike 3D</h1><div class="tag">Uberaba Livre · com o Renato Bicicleta e o Sérgio</div>
       <button class="mb big" id="playB">Continuar<small id="contSub"></small></button>
       <div class="hero"><span>Jogar com:</span><button class="mb alt" id="hR">Renato</button><button class="mb alt" id="hS">Sérgio</button></div>
-      <a class="lnk link2d" href="https://toferraz-dev.github.io/maxbike/" target="_blank" rel="noopener">Jogar o MaxBike Clássico (2D)</a>
+      <a class="lnk link2d" href="../?classico">Jogar o MaxBike Clássico (2D)</a>
     </div>
     <div class="pc specs"><div class="shd">Desafios e especiais</div>
       <button class="xc city" id="xCity"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l4-3v15M9 21V4l6 3v14M15 21v-9l4 2v7"/></svg></div><div class="tx"><b>Uberaba aberta</b><span class="d">Rode de bike pela cidade</span><span class="s" id="xCityS">Entregas da MaxBike e portais das fases</span></div><span class="go">›</span></button>
@@ -281,18 +332,18 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
   <div class="pane hide" id="pMais">
     <div class="mcols">
       <div class="msec"><div class="shd">Som</div>
-        <div class="srow"><div class="lb">Música<small>Trilhas da cidade, do boteco e dos chefões</small></div><button class="tgl" id="tMus" aria-label="Música"></button></div>
-        <div class="srow"><div class="lb">Efeitos sonoros<small>Pulos, peças, fogo e chefões</small></div><button class="tgl" id="tSfx" aria-label="Efeitos sonoros"></button></div>
+        <div class="srow"><div class="lb">Música<small>Cidade, boteco e chefões</small></div><button class="tgl" id="tMus" aria-label="Música"></button></div>
+        <div class="srow"><div class="lb">Efeitos sonoros<small>Pulos, peças e fogo</small></div><button class="tgl" id="tSfx" aria-label="Efeitos sonoros"></button></div>
       </div>
       <div class="msec"><div class="shd">Controles e tela</div>
-        <div class="srow vcol"><div class="lb">Câmera<small>Livre: gire com o dedo. Fixa: sempre atrás do personagem.</small></div><div class="seg seg2"><button id="cLiv">Livre</button><button id="cFix">Fixa</button></div></div>
-        <div class="srow" id="fsRow"><div class="lb">Tela cheia<small id="fsSub">Joga sem as barras do navegador</small></div><button class="mb alt sm" id="fsB">Tela cheia</button></div>
-        <div class="srow rotRow"><div class="lb">Tela de cabeça para baixo?<small>Gira o jogo quando o celular está em pé</small></div><button class="mb alt sm" id="tFlip">Virar a tela</button></div>
+        <div class="srow vcol"><div class="lb">Câmera<small>Livre gira com o dedo. Fixa fica atrás.</small></div><div class="seg seg2"><button id="cLiv">Livre</button><button id="cFix">Fixa</button></div></div>
+        <div class="srow" id="fsRow"><div class="lb">Tela cheia<small id="fsSub">Sem as barras do navegador</small></div><button class="mb alt sm" id="fsB">Tela cheia</button></div>
+        <div class="srow rotRow"><div class="lb">Tela de cabeça para baixo?<small>Gira o jogo com o celular em pé</small></div><button class="mb alt sm" id="tFlip">Virar a tela</button></div>
       </div>
       <div class="msec"><div class="shd">Imagem</div>
-        <div class="srow"><div class="lb">Gráficos leves<small>Para celular mais fraco. Fica completo ao abrir de novo.</small></div><button class="tgl" id="tGfx" aria-label="Gráficos leves"></button></div>
-        <div class="srow"><div class="lb">Sombras<small>Desligue se o celular esquentar</small></div><button class="tgl" id="tSha" aria-label="Sombras"></button></div>
-        <div class="srow"><div class="lb">Céu da hora real<small>Amanhecer, pôr do sol e noite no horário de Brasília</small></div><button class="tgl" id="tSky" aria-label="Céu da hora real"></button></div>
+        <div class="srow"><div class="lb">Gráficos leves<small>Para celular mais fraco</small></div><button class="tgl" id="tGfx" aria-label="Gráficos leves"></button></div>
+        <div class="srow"><div class="lb">Sombras<small>Desligue se esquentar</small></div><button class="tgl" id="tSha" aria-label="Sombras"></button></div>
+        <div class="srow"><div class="lb">Céu da hora real<small>Sol e noite no horário de Brasília</small></div><button class="tgl" id="tSky" aria-label="Céu da hora real"></button></div>
       </div>
       <div class="msec"><div class="shd">Extras</div>
         <div class="mgrid"><button class="mb" id="medB">Medalhas<small id="medN2">0</small></button><button class="mb alt" id="introB">Ver a intro</button></div>
@@ -1690,7 +1741,7 @@ window.addEventListener('pointerdown',e=>{
 },{passive:false});
 window.addEventListener('pointermove',e=>{
   const [lx,ly]=toLocal(e.clientX,e.clientY);
-  if(e.pointerId===joy.id){let dx=lx-joy.x,dy=ly-joy.y;const L=Math.hypot(dx,dy),R=48;if(L>R){dx*=R/L;dy*=R/L;}knob.style.transform=`translate(${dx}px,${dy}px)`;inp.jx=dx/R;inp.jy=-dy/R;const jd=$('jdir'),mg=Math.hypot(dx,dy)/R;jd.style.opacity=mg>0.15?Math.min(1,mg*1.2):0;jd.style.transform='rotate('+Math.atan2(dx,-dy)+'rad)';}
+  if(e.pointerId===joy.id){let dx=lx-joy.x,dy=ly-joy.y;const L=Math.hypot(dx,dy),R=48;if(L>R){dx*=R/L;dy*=R/L;}knob.style.transform=`translate(${dx}px,${dy}px)`;inp.jx=dx/R;inp.jy=-dy/R;if(L>14)$('hint').style.display='none';const jd=$('jdir'),mg=Math.hypot(dx,dy)/R;jd.style.opacity=mg>0.15?Math.min(1,mg*1.2):0;jd.style.transform='rotate('+Math.atan2(dx,-dy)+'rad)';}
   else if(e.pointerId===camDrag.id){inp.camDX+=lx-camDrag.x;inp.camDY+=ly-camDrag.y;camDrag.x=lx;camDrag.y=ly;inp.lastDrag=clock;}
 },{passive:false});
 function endPtr(e){if(e.pointerId===joy.id){joy.id=null;inp.jx=inp.jy=0;restJoy();}if(e.pointerId===camDrag.id)camDrag.id=null;}
@@ -1776,6 +1827,7 @@ function stepPlayer(dt){
   if(!P.onG){P.vy-=GRAV*dt;P.y+=P.vy*dt;if(P.y<=g){P.y=g;P.vy=0;P.onG=true;}}
   else if(g>P.y)P.y=g;
   pushOut();
+  if(LVL.AR){const r=Math.hypot(P.x,P.z),mr=LVL.AR-0.4;if(r>mr){P.x*=mr/r;P.z*=mr/r;P.kx=P.kz=0;}}
   if(inp.act){inp.act=false;if(!busy)doAction();}
   if(P.inv>0)P.inv-=dt;
   /* jato de água */
@@ -1925,7 +1977,7 @@ function tipsCheck(){
 function setScreen(id){for(const el of document.querySelectorAll('.screen'))el.style.display=el.id===id?'flex':'none';
   const tb=TABSCR[id];$('tabs').style.display=tb?'grid':'none';$('root').classList.toggle('tabs',!!tb);if(tb){const t=id==='menu'?menuPane:tb;for(const b of document.querySelectorAll('#tabs button'))b.classList.toggle('on',b.dataset.t===t);$('pJogar').classList.toggle('hide',!(id==='menu'&&menuPane==='jogar'));$('pMais').classList.toggle('hide',!(id==='menu'&&menuPane==='mais'));if(id==='menu')updMenu();}
   const play=id===null;$('hud').style.display=play?'flex':'none';$('btns').style.display=play?'block':'none';$('comp').style.display=play?'flex':'none';
-  if(!play){$('joy').style.display='none';joy.id=null;inp.jx=inp.jy=0;}else restJoy();}
+  if(!play){$('joy').style.display='none';joy.id=null;inp.jx=inp.jy=0;$('hint').style.display='none';}else restJoy();fitSoon();}
 function resetLevel(){
   const st=LVL.cks[0];
   Object.assign(P,{x:st[0],y:0,z:st[1],vy:0,rot:st[3]!=null?st[3]:Math.PI,onG:true,inv:0,kx:0,kz:0,hearts:maxH(),hurts:0,got:0,time:0,falls:0,spray:0,ck:0,speed:0,wave:0,soft:false,rt:0,tnext:1});P.trail=[[0,+st[0].toFixed(1),+st[1].toFixed(1)]];applyWear();
@@ -2001,7 +2053,7 @@ function openShop(){const g=$('shopGrid');g.innerHTML='';$('coinS').textContent=
 const MEDALS=[
   ['entrega','Entregador','Fazer uma entrega da MaxBike'],['entrega10','Entregador de ouro','Fazer 10 entregas da MaxBike'],
   ['top1','Número 1','Ficar em 1º lugar num ranking online'],
-  ['f1','Primeira entrega','Vencer a fase 1'],['all5','Rei de Uberaba','Vencer as 5 fases'],['b1','Desmontou o pneu','Vencer o Pneu Gigante'],['b2','Catraca quebrada','Vencer o Catracão'],
+  ['f1','Primeira fase','Vencer a fase 1'],['all5','Rei de Uberaba','Vencer as 5 fases'],['b1','Desmontou o pneu','Vencer o Pneu Gigante'],['b2','Catraca quebrada','Vencer o Catracão'],
   ['b3','Coroa de ouro','Vencer o Rei das Catracas'],['race','Pé no pedal','Vencer a Corrida MaxBike'],['noturbo','Sem turbo','Vencer a corrida sem usar turbo'],['stars3','Três estrelas','Fazer 3 estrelas numa fase'],
   ['allstars','Perfeito','3 estrelas nas 5 fases'],['fire20','Bombeiro','Apagar 20 tocos pegando fogo'],['parts50','Colecionador','Juntar 50 peças de bike'],['sergio','Braço forte','Vencer uma fase com o Sérgio'],
   ['boteco','Freguês do boteco','Ver a conversa no boteco'],['nohit','Intocável','Vencer uma fase sem se machucar'],['shop','Cliente MaxBike','Comprar algo na loja'],['daily','Desafio aceito','Vencer a Fase do Dia']];
@@ -2041,7 +2093,7 @@ function introStep(dt){introT+=dt;let k=0;while(k<INTRO.length-2&&introT>INTRO[k
   if(introT>INTRO[INTRO.length-1][0])endIntro();}
 function endIntro(){state='menu';resetLevel();setScreen('menu');updBest();updCamera(0,true);}
 function toMenu(){if(LIVE)liveLeave();MODE=null;menuPane='jogar';state='menu';resetLevel();setScreen('menu');updBest();}
-function updBest(){if($('menu').style.display==='flex')updMenu();const n=LV.filter((l,i)=>!l.city&&save.lv[i]).length;$('bestM').textContent=(n?'Fases completas: '+n+' de '+LVN+' · ':'')+'MaxBike 3D, versão 2026.12.19';}
+function updBest(){if($('menu').style.display==='flex')updMenu();const n=LV.filter((l,i)=>!l.city&&save.lv[i]).length;$('bestM').textContent=(n?'Fases completas: '+n+' de '+LVN+' · ':'')+'MaxBike 3D, versão 2026.12.19-2';}
 function syncToggles(){$('tSky').classList.toggle('on',save.sky!=='dia');$('tGfx').classList.toggle('on',save.gfx==='lo');for(const [a,b,k] of [['tMus','pMus','music'],['tSfx','pSfx','sfx'],['tSha','pSha','shadows']]){$(a).classList.toggle('on',!!save[k]);$(b).classList.toggle('on',!!save[k]);}}
 function toggle(k){save[k]=!save[k];persist();syncToggles();if(k==='shadows'){renderer.shadowMap.enabled=save.shadows;sun.castShadow=save.shadows;scene.traverse(n=>{if(n.material){const m=Array.isArray(n.material)?n.material:[n.material];m.forEach(x=>x.needsUpdate=true);}});}}
 $('playB').onclick=()=>start(contLevel());$('medB').onclick=openMedals;$('medBack').onclick=()=>setScreen('menu');$('introB').onclick=playIntro;$('skipI').onclick=endIntro;$('againB').onclick=()=>{if(MODE&&MODE.type==='daily')startDaily();else if(MODE&&MODE.type==='week')startWeek();else start(LVL.id);};$('nextB').onclick=()=>start(nextOf(LVL.id));$('shopBack').onclick=()=>{setScreen('menu');updBest();};$('win2shop').onclick=()=>{toMenu();openShop();};$('lvBack').onclick=()=>setScreen('menu');$('win2lv').onclick=()=>{toMenu();openLevels();};$('contB').onclick=resume;$('restB').onclick=()=>{if(MODE&&MODE.type==='daily')startDaily();else if(MODE&&MODE.type==='week')startWeek();else start(LVL.id);};$('menuB').onclick=toMenu;$('win2menu').onclick=toMenu;$('pauseB').onclick=pause;
@@ -2075,12 +2127,21 @@ function vpSize(){let w=innerWidth,h=innerHeight;
     else{const de=document.documentElement;if(de&&de.clientHeight>h&&de.clientHeight-h<120)h=de.clientHeight;if(de&&de.clientWidth>w&&de.clientWidth-w<120)w=de.clientWidth;}}catch(e){}
   return [w,h];}
 let vpLast='';
+/* cada tela de menu cabe inteira na tela (iPhone deitado ou em pé), sem rolar */
+let fitQ=false;
+function fitSoon(){if(fitQ)return;fitQ=true;requestAnimationFrame(()=>{fitQ=false;fitScreens();});}
+function fitScreens(){for(const sc of document.querySelectorAll('.screen')){if(sc.style.display!=='flex')continue;const cd=sc.querySelector(':scope>.card');if(!cd)continue;
+  cd.style.zoom='';const cs=getComputedStyle(sc);const aw=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=sc.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const k=Math.min(1,ah/Math.max(1,cd.offsetHeight),aw/Math.max(1,cd.offsetWidth));if(k<0.995)cd.style.zoom=Math.max(0.55,k-0.01).toFixed(3);}}
+try{new MutationObserver(fitSoon).observe(rootEl,{childList:true,subtree:true,characterData:true});}catch(e){}
+document.addEventListener('toggle',fitSoon,true);
+{const hw=document.querySelector('.howd');if(hw){const hv=hw.querySelector('.how');if(hv)hv.addEventListener('click',()=>{if(rootEl.classList.contains('short'))hw.open=false;});}}
 function resize(){
   const [w,h]=vpSize();vpLast=innerWidth+'x'+innerHeight;
   if(h>w){ROT=save.flip?-90:90;VW=h;VH=w;}else{ROT=0;VW=w;VH=h;}
   rootEl.style.width=VW+'px';rootEl.style.height=VH+'px';
   rootEl.style.transform=ROT===90?'translate('+w+'px,0) rotate(90deg)':ROT===-90?'translate(0,'+h+'px) rotate(-90deg)':'none';
-  rootEl.className=ROT===90?'r90':ROT===-90?'rm90':'';
+  rootEl.classList.toggle('r90',ROT===90);rootEl.classList.toggle('rm90',ROT===-90);rootEl.classList.toggle('short',VH<=500);fitSoon();
   renderer.setSize(VW,VH,false);camDist=VW>VH?5.4:6.2;camera.aspect=VW/VH;baseFov=VW<VH?66:58;camera.fov=baseFov;camera.updateProjectionMatrix();
 }
 window.addEventListener('orientationchange',()=>setTimeout(resize,250));
@@ -2172,7 +2233,9 @@ async function rkLoad(){const list=$('rkList');list.innerHTML='<div class="sub s
   list.innerHTML='';if(title){const h=document.createElement('div');h.className='sub small';h.textContent=title;list.appendChild(h);}
   if(!rows||!rows.length){const d=document.createElement('div');d.className='sub small';d.textContent='Ninguém no ranking ainda. Seja o primeiro!';list.appendChild(d);return;}
   const mine=save.acct&&save.acct.name.toLowerCase();
-  for(const r of rows){const d=document.createElement('div');d.className='rkr'+(mine&&r.player_name.toLowerCase()===mine?' me':'');const a=document.createElement('i');a.textContent=r.pos+'º';const b=document.createElement('b');b.textContent=r.player_name;const c=document.createElement('span');c.textContent=fmtR(r.time_ms);d.append(a,b,c);list.appendChild(d);}}
+  const mk=r=>{const d=document.createElement('div');d.className='rkr'+(mine&&r.player_name.toLowerCase()===mine?' me':'');const a=document.createElement('i');a.textContent=r.pos+'º';const b=document.createElement('b');b.textContent=r.player_name;const c=document.createElement('span');c.textContent=fmtR(r.time_ms);d.append(a,b,c);return d;};
+  const top=rows.slice(0,10),gr=document.createElement('div');gr.className='rkcols'+(top.length<=5?' one':'');for(const r of top)gr.appendChild(mk(r));list.appendChild(gr);
+  const me=mine&&rows.slice(10).find(r=>r.player_name.toLowerCase()===mine);if(me)list.appendChild(mk(me));}
 function openRank(){setScreen('rankS');rkSet(rkMode);}
 $('rankB').onclick=openRank;$('rankBack').onclick=()=>setScreen('menu');$('rkLv').onclick=()=>rkSet('lv');$('rkDay').onclick=()=>rkSet('day');$('rkWk').onclick=()=>rkSet('wk');
 $('rkPrev').onclick=()=>{rkIdx=(rkIdx+ORDER.length-1)%ORDER.length;rkLoad();};$('rkNext').onclick=()=>{rkIdx=(rkIdx+1)%ORDER.length;rkLoad();};
@@ -2184,7 +2247,7 @@ const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(displ
 const canFS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&!IOS;
 function goFS(){const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}
 function fsUI(){const ar=$('a2hs');ar.classList.toggle('hide',!(IOS&&!STANDALONE&&!save.a2hsOk));
-  if(STANDALONE){$('fsRow').classList.add('hide');}else if(IOS){$('fsSub').textContent='No iPhone: Compartilhar e Adicionar à Tela de Início';$('fsB').textContent='Como fazer';}}
+  if(STANDALONE){$('fsRow').classList.add('hide');}else if(IOS){$('fsSub').textContent='Pelo Compartilhar do Safari';$('fsB').textContent='Como fazer';}}
 $('a2hsOk').onclick=()=>{save.a2hsOk=1;persist();fsUI();};
 $('fsB').onclick=()=>{if(canFS){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}else goFS();}else{save.a2hsOk=0;persist();menuPane='jogar';setScreen('menu');fsUI();toast('Toque em Compartilhar e depois em Adicionar à Tela de Início. O jogo abre em tela cheia pelo ícone.',4);}};
 document.addEventListener('pointerdown',function f(){if(canFS&&!STANDALONE&&!save.noAutoFS&&state!=='menu'){goFS();document.removeEventListener('pointerdown',f);}},true);

@@ -48,7 +48,7 @@ small{opacity:.75;font-size:12px;text-align:center}
 <h1>Renato Bicicleta <span>MaxBike</span></h1>
 <p class="lead">Escolha o seu jogo</p>
 <div class="grid">
-  <a class="card c2d" href="../">
+  <a class="card c2d" href="../?classico">
     <svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="400" height="200" fill="#8ecae6"/>
       <g fill="#5d8fb8"><rect x="10" y="60" width="50" height="110"/><rect x="70" y="40" width="40" height="130"/><rect x="290" y="50" width="45" height="120"/><rect x="345" y="70" width="50" height="100"/></g>
@@ -78,7 +78,7 @@ small{opacity:.75;font-size:12px;text-align:center}
     <div class="txt"><span class="tag">Versão 3D</span><b>MaxBike 3D: Uberaba Livre</b><span class="ds">Rode de bike por Uberaba, faça entregas, vença os chefões e corra com os amigos.</span><span class="btn">Jogar o 3D</span></div>
   </a>
 </div>
-<small>Os dois jogos abrem nos endereços de sempre.</small>
+<small>Você escolhe o jogo toda vez que abrir o MaxBike.</small>
 <div id="a2hs" class="hide"><span>Para abrir em tela cheia no iPhone: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span><button id="a2hsOk">Entendi</button></div>
 <script>(function(){var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(matchMedia&&matchMedia("(display-mode: standalone)").matches);var k="mbA2hs";var ok=false;try{ok=localStorage.getItem(k)==="1"}catch(e){}var el=document.getElementById("a2hs");if(ios&&!sa&&!ok)el.classList.remove("hide");document.getElementById("a2hsOk").onclick=function(){el.classList.add("hide");try{localStorage.setItem(k,"1")}catch(e){}};})();</script>
 <script>(function(){var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(matchMedia&&matchMedia("(display-mode: standalone)").matches);if(!ios||!sa)return;function fit(){var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),land=typeof window.orientation==="number"?Math.abs(window.orientation)===90:innerWidth>innerHeight;document.body.style.height=(land?a:b)+"px";}fit();addEventListener("orientationchange",function(){setTimeout(fit,250)});addEventListener("resize",fit);})();</script>
