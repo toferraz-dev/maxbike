@@ -210,6 +210,11 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 .card .shgrid,.card .mdgrid,.card .rklist{width:100%;max-height:none}
 .card .shc,.card .mdc,.card .rkr{background:linear-gradient(180deg,#3a5078,#28385a);border:0;box-shadow:0 3px 0 #121a2c}
 .card .mdc.on{outline:2px solid #ffd25a}
+#winS{background:rgba(10,16,30,.45)}
+#winS .card{flex-direction:row;align-items:center;gap:18px;width:min(720px,100%)}
+#winS .col{max-width:none;flex:1;gap:8px}
+#winS .big{width:100%;min-height:48px}
+#winS .sub{max-width:none}
 #winS h1,#pauseS h1{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;color:#ffd25a;text-shadow:0 3px 0 #7a3b12}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
@@ -322,7 +327,7 @@ const $=id=>document.getElementById(id);$('load').style.display='none';
 $('c').style.background='linear-gradient(#5fb4ef,#cfe8f5 55%,#8a8f95 56%)';
 const P=new URLSearchParams(location.search),q=P.get('s')||'menu';if(P.get('h')){const r=$('root');r.style.height=P.get('h')+'px';r.style.bottom='auto';r.style.position='absolute';r.style.top='0';r.style.overflow='hidden';document.body.style.background='#000';}
 const show=id=>{for(const el of document.querySelectorAll('.screen'))el.style.display=el.id===id?'flex':'none';};
-for(const id of ['lvS','shopS','medS','pauseS','rankS','accS','liveS']){const sc=$(id);const c=document.createElement('div');c.className='card';while(sc.firstChild)c.appendChild(sc.firstChild);sc.appendChild(c);}
+for(const id of ['lvS','shopS','medS','pauseS','rankS','accS','liveS','winS']){const sc=$(id);const c=document.createElement('div');c.className='card';while(sc.firstChild)c.appendChild(sc.firstChild);sc.appendChild(c);}
 $('hR').classList.add('on');$('tMus').classList.add('on');$('tSfx').classList.add('on');$('tSha').classList.add('on');$('cLiv').classList.add('on');
 $('contSub').textContent='Fase 2: Pontes que andam';$('mStars').innerHTML='<span class="st">★</span> 3 de 27';$('mCoins').innerHTML='<span class="st">●</span> 50 moedas';$('accB').textContent='Thiago';
 $('xDayD').textContent='Elevadores da obra com um coração só';$('xDayS').textContent='Vale até a meia-noite';$('xWeekD').textContent='Avalanche de pneus';$('xWeekS').textContent='Melhor tempo da semana';
