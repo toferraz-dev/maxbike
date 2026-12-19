@@ -155,7 +155,8 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mgrid .mb{min-height:52px;font-size:17px}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 0;border-top:1px solid rgba(255,255,255,.1);text-align:left}
-.srow.col{flex-direction:column;align-items:stretch}
+.srow.vcol{flex-direction:column;align-items:stretch}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .srow .lb{font-family:'Lilita One',sans-serif;font-size:17px;color:#fff8e6;line-height:1.15;min-width:0}
 .srow .lb small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:12px;color:#c9d3e6;opacity:.9;margin-top:2px}
 .tgl{flex:none;width:58px;height:34px;border-radius:999px;border:2px solid #1c2a44;background:#5b6681;position:relative;padding:0;cursor:pointer;transition:background .15s}
@@ -193,7 +194,9 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 .lvls .mb.final{background:linear-gradient(180deg,#8a4dff,#3b1d8a);box-shadow:0 4px 0 #1d0d4a,0 0 14px rgba(255,210,90,.6)}
 .lvls .mb.race{background:linear-gradient(180deg,#7db4ff,#3b5bd1);color:#fff8e6;box-shadow:0 4px 0 #1d2f7a}.lvls .mb.race .st{color:#ffe07a}
 .lvls .mb .bdg{position:absolute;top:-8px;right:6px;background:#1e1309;color:#ffd25a;font-family:Nunito,sans-serif;font-weight:900;font-size:9.5px;padding:3px 6px;border-radius:8px;letter-spacing:.3px}
-.lvls .mb.lk{background:#33405a;color:#b9c5db;box-shadow:0 4px 0 #1d2638;outline:none}
+.lvls .mb.lk{background:#33405a;color:#b9c5db;box-shadow:0 4px 0 #1d2638;outline:none;opacity:1}
+.lvls{padding-top:6px}
+@media (max-height:440px){.card{padding:10px 14px 12px;gap:6px}.menu h1{font-size:32px!important}.mb.big{min-height:54px;font-size:22px}.xc{min-height:60px;padding:6px 10px}.xc .ic{width:42px;height:42px;border-radius:13px}.xc{grid-template-columns:42px minmax(0,1fr) 16px}.chip{height:32px}.hero .mb{min-height:38px}.srow{min-height:46px}.lvls .mb{min-height:86px}#tabs button{min-height:44px}#root.tabs .screen.mnu,#root.tabs .screen.dim{padding-bottom:calc(var(--sb) + 58px)}}
 .lvls .mb.nx{outline:3px solid #fff;outline-offset:-4px}
 .wdots{display:flex;justify-content:center;gap:8px}
 .wdots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3)}
@@ -248,12 +251,14 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
   </div></div>
   <div class="pane hide" id="pMais">
     <div class="mgrid"><button class="mb" id="medB">Medalhas<small id="medN2">0</small></button><button class="mb alt" id="introB">Ver a intro</button></div>
+    <div class="sgrid">
     <div class="srow"><div class="lb">Música<small>Toque para ligar ou desligar</small></div><button class="tgl" id="tMus" aria-label="Música"></button></div>
     <div class="srow"><div class="lb">Efeitos sonoros<small>Pulos, peças, fogo e chefões</small></div><button class="tgl" id="tSfx" aria-label="Efeitos sonoros"></button></div>
     <div class="srow"><div class="lb">Sombras<small>Desligue se o celular esquentar</small></div><button class="tgl" id="tSha" aria-label="Sombras"></button></div>
     <div class="srow"><div class="lb">Gráficos leves<small>Para celular mais fraco. Fica completo ao abrir de novo.</small></div><button class="tgl" id="tGfx" aria-label="Gráficos leves"></button></div>
-    <div class="srow col"><div class="lb">Câmera<small>Livre: gire com o dedo. Fixa: sempre atrás do personagem.</small></div><div class="seg seg2"><button id="cLiv">Livre</button><button id="cFix">Fixa</button></div></div>
+    <div class="srow vcol"><div class="lb">Câmera<small>Livre: gire com o dedo. Fixa: sempre atrás do personagem.</small></div><div class="seg seg2"><button id="cLiv">Livre</button><button id="cFix">Fixa</button></div></div>
     <div class="srow rotRow"><div class="lb">Tela de cabeça para baixo?<small>Gira o jogo quando o celular está em pé</small></div><button class="mb alt sm" id="tFlip">Virar a tela</button></div>
+    </div>
     <details class="howd"><summary>Como jogar</summary><div class="how">
       <div><b>Andar:</b> arraste o lado esquerdo da tela.</div><div><b>Câmera:</b> arraste o lado direito (na câmera livre).</div>
       <div><b>Pular:</b> botão verde. <b>Ação:</b> botão azul apaga fogo e fala com o Sérgio.</div><div><b>Peças:</b> junte todas e chegue na loja MaxBike.</div>
@@ -313,18 +318,21 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <script>window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&l.style.display!=='none'){l.innerHTML='';var a=document.createElement('div');a.textContent='Não consegui abrir o MaxBike 3D neste aparelho. Tente recarregar a página.';var b=document.createElement('div');b.style.cssText='font-size:11px;opacity:.75;margin-top:8px';b.textContent=String(window.__mbErr||e.message||'erro').slice(0,160);if(window.__mbErr)a.textContent='Este aparelho ou navegador não abriu o 3D (sem WebGL). Tente outro navegador ou atualize o aparelho.';l.appendChild(a);l.appendChild(b);}});</script>
 
 <script>
-const $=id=>document.getElementById(id);document.getElementById('load').style.display='none';
-document.getElementById('c').style.background='linear-gradient(#5fb4ef,#cfe8f5 55%,#8a8f95 56%)';
-const q=new URLSearchParams(location.search).get('s')||'menu';
+const $=id=>document.getElementById(id);$('load').style.display='none';
+$('c').style.background='linear-gradient(#5fb4ef,#cfe8f5 55%,#8a8f95 56%)';
+const P=new URLSearchParams(location.search),q=P.get('s')||'menu';if(P.get('h')){const r=$('root');r.style.height=P.get('h')+'px';r.style.bottom='auto';r.style.position='absolute';r.style.top='0';r.style.overflow='hidden';document.body.style.background='#000';}
 const show=id=>{for(const el of document.querySelectorAll('.screen'))el.style.display=el.id===id?'flex':'none';};
 for(const id of ['lvS','shopS','medS','pauseS','rankS','accS','liveS']){const sc=$(id);const c=document.createElement('div');c.className='card';while(sc.firstChild)c.appendChild(sc.firstChild);sc.appendChild(c);}
 $('hR').classList.add('on');$('tMus').classList.add('on');$('tSfx').classList.add('on');$('tSha').classList.add('on');$('cLiv').classList.add('on');
 $('contSub').textContent='Fase 2: Pontes que andam';$('mStars').innerHTML='<span class="st">★</span> 3 de 27';$('mCoins').innerHTML='<span class="st">●</span> 50 moedas';$('accB').textContent='Thiago';
 $('xDayD').textContent='Elevadores da obra com um coração só';$('xDayS').textContent='Vale até a meia-noite';$('xWeekD').textContent='Avalanche de pneus';$('xWeekS').textContent='Melhor tempo da semana';
-$('root').classList.add('tabs');$('tabs').style.display='grid';
+const tabs=on=>{$('root').classList.toggle('tabs',on);$('tabs').style.display=on?'grid':'none';};
 const tabOn=t=>{for(const b of document.querySelectorAll('#tabs button'))b.classList.toggle('on',b.dataset.t===t);};
+tabs(['menu','mais','fases'].includes(q));
 if(q==='menu'){show('menu');tabOn('jogar');$('pMais').classList.add('hide');}
 if(q==='mais'){show('menu');tabOn('mais');$('pJogar').classList.add('hide');$('pMais').classList.remove('hide');}
+if(q==='pause')show('pauseS');
+if(q==='win'){show('winS');$('winT').textContent='Tempo 0:42. Você ganhou 50 moedas.';$('stars').innerHTML='★★<span>★</span>';}
 if(q==='fases'){show('lvS');tabOn('fases');$('wHd').innerHTML='<b>Mundo 1: Centro de Uberaba</b><span>3 de 9 estrelas</span>';
  $('lvGrid').innerHTML='<button class="mb"><span class="ln">1</span><span class="nm">Avenida de Uberaba</span><span class="st">★★★<em></em></span><small>Recorde 0:41</small></button><button class="mb nx"><span class="ln">2</span><span class="nm">Pontes que andam</span><span class="st"><em>★★★</em></span><small>Ainda não jogada</small></button><button class="mb boss lk" disabled><span class="ln">★</span><span class="nm">Pneu Gigante</span><span class="st"></span><small>Bloqueada</small><span class="bdg">CHEFÃO</span></button>';
  $('wDots').innerHTML='<button class="on"></button><button></button><button></button>';}
