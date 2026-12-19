@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaxBike: escolha o jogo</title>
+<meta name="claude:search" content="Tela inicial de um jogo de bicicleta com duas versões para escolher: um jogo clássico de plataforma em 2D e um jogo de aventura em 3D. Dois cartões grandes e coloridos, cada um com um desenho e um botão para abrir o jogo. Menu de jogos, seletor de versão.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#1d4e89;color:#fff;font:16px/1.5 "Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;overflow-x:clip;
+  background:radial-gradient(circle at 20% 10%,#3f9de6,transparent 55%),radial-gradient(circle at 80% 90%,#ff4b3e55,transparent 50%),#1d4e89}
+h1{margin:0 0 4px;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;text-align:center;text-shadow:0 3px 0 #0b2b57}
+h1 span{color:#ffd25a}
+p.lead{margin:0 0 18px;text-align:center;font-size:17px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;width:min(900px,100%)}
+a.card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:#14243a;background:#fff;box-shadow:0 10px 0 #0b2b57,0 18px 30px #0006;transition:transform .12s}
+a.card:active,a.card:hover{transform:translateY(3px)}
+a.card:focus-visible{outline:4px solid #ffd25a;outline-offset:4px}
+.art{height:clamp(150px,28vh,220px);display:block;width:100%}
+.txt{padding:14px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.tag{font-size:13px;font-weight:800;color:#ff4b3e}
+.txt b{font-size:26px;line-height:1.05}
+.txt span{font-size:15px;color:#3a4a5e}
+.btn{margin-top:8px;align-self:flex-start;background:#ff4b3e;color:#fff;font-weight:800;font-size:18px;padding:10px 20px;border-radius:14px;box-shadow:0 4px 0 #a8241b}
+.c3d .btn{background:#2f80ed;box-shadow:0 4px 0 #1a4d96}
+.c3d .tag{color:#2f80ed}
+small{margin-top:16px;opacity:.75;font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<h1>Renato Bicicleta <span>MaxBike</span></h1>
+<p class="lead">Escolha o seu jogo</p>
+<div class="grid">
+  <a class="card c2d" href="../">
+    <svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="200" fill="#8ecae6"/>
+      <g fill="#5d8fb8"><rect x="10" y="60" width="50" height="110"/><rect x="70" y="40" width="40" height="130"/><rect x="290" y="50" width="45" height="120"/><rect x="345" y="70" width="50" height="100"/></g>
+      <g fill="#cfe8f5"><rect x="20" y="70" width="10" height="10"/><rect x="40" y="70" width="10" height="10"/><rect x="80" y="55" width="8" height="10"/><rect x="95" y="55" width="8" height="10"/><rect x="300" y="65" width="10" height="10"/><rect x="318" y="65" width="10" height="10"/></g>
+      <rect y="168" width="400" height="32" fill="#b5654a"/><g fill="#8d4a36"><rect x="0" y="168" width="40" height="6"/><rect x="80" y="168" width="40" height="6"/><rect x="160" y="168" width="40" height="6"/><rect x="240" y="168" width="40" height="6"/><rect x="320" y="168" width="40" height="6"/></g>
+      <rect x="150" y="120" width="60" height="12" fill="#c08a4b"/>
+      <g transform="translate(180 128)"><rect x="-8" y="-40" width="16" height="22" fill="#2f80ed"/><rect x="-7" y="-18" width="6" height="18" fill="#1b2a4a"/><rect x="1" y="-18" width="6" height="18" fill="#1b2a4a"/><rect x="-7" y="-54" width="14" height="14" fill="#e0aa82"/><rect x="-7" y="-56" width="14" height="5" fill="#3b2416"/></g>
+      <g transform="translate(250 150)"><rect x="-6" y="-18" width="12" height="18" fill="#6b4226"/><path d="M-6 -18 L0 -40 L6 -18 Z" fill="#ff7a2a"/><path d="M-3 -18 L0 -30 L3 -18 Z" fill="#ffe27a"/></g>
+      <circle cx="120" cy="90" r="9" fill="none" stroke="#222" stroke-width="4"/><circle cx="120" cy="90" r="3" fill="#ffc83d"/>
+    </svg>
+    <div class="txt"><span class="tag">Versão 2D</span><b>MaxBike Clássico: Pedala, Renato!</b><span>O jogo de plataforma de lado, com ranking, Fase do Dia e corrida ao vivo.</span><span class="btn">Jogar o Clássico</span></div>
+  </a>
+  <a class="card c3d" href="../3d/">
+    <svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9de6"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient></defs>
+      <rect width="400" height="200" fill="url(#sk)"/>
+      <path d="M0 200 L170 95 L230 95 L400 200 Z" fill="#454a52"/>
+      <path d="M197 95 L190 200 M203 95 L210 200" stroke="#f2c230" stroke-width="4"/>
+      <path d="M0 40 L150 80 L150 140 L0 200 Z" fill="#f4a261"/><path d="M0 40 L150 80 L150 95 L0 70 Z" fill="#d1495b"/>
+      <path d="M400 30 L250 78 L250 140 L400 200 Z" fill="#8ecae6"/><path d="M400 30 L250 78 L250 92 L400 60 Z" fill="#2a9d8f"/>
+      <g fill="#4f7ea6"><path d="M20 90 L60 98 L60 120 L20 115 Z"/><path d="M80 102 L120 108 L120 126 L80 123 Z"/><path d="M380 85 L340 93 L340 115 L380 110 Z"/><path d="M320 97 L280 103 L280 122 L320 119 Z"/></g>
+      <rect x="182" y="78" width="36" height="16" fill="#ff4b3e"/><text x="200" y="90" font-size="10" font-weight="800" text-anchor="middle" fill="#ffd25a" font-family="sans-serif">MaxBike</text>
+      <g transform="translate(200 170)"><rect x="-14" y="-62" width="28" height="30" fill="#2f80ed"/><rect x="-12" y="-32" width="10" height="28" fill="#1b2a4a"/><rect x="2" y="-32" width="10" height="28" fill="#1b2a4a"/><rect x="-11" y="-84" width="22" height="22" fill="#e0aa82"/><rect x="-12" y="-88" width="24" height="9" fill="#3b2416"/><rect x="-20" y="-60" width="7" height="22" fill="#e0aa82"/><rect x="13" y="-60" width="7" height="22" fill="#e0aa82"/></g>
+      <g transform="translate(120 160)"><rect x="-8" y="-14" width="16" height="14" fill="#6b4226"/><path d="M-8 -14 L0 -40 L8 -14 Z" fill="#ff7a2a"/></g>
+      <g fill="none" stroke="#ffc83d" stroke-width="3" opacity=".8"><path d="M286 150 v-50"/></g><circle cx="286" cy="150" r="8" fill="none" stroke="#222" stroke-width="4"/>
+    </svg>
+    <div class="txt"><span class="tag">Versão 3D</span><b>MaxBike 3D: Uberaba Livre</b><span>Ande pela cidade em 3D, vença os chefões, a corrida de bike e a Fase do Dia.</span><span class="btn">Jogar o 3D</span></div>
+  </a>
+</div>
+<small>Os dois jogos abrem nos endereços de sempre.</small>
+</body>
+</html>
