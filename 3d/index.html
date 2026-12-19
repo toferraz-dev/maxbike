@@ -2200,10 +2200,13 @@ if(save.best&&!save.lv[0])save.lv[0]={best:save.best,stars:save.best<100?3:save.
 setHero(save.hero);setCam(save.cam);resize();resetLevel();syncToggles();updBest();updCamera(0,true);
 $('load').style.display='none';setScreen('menu');if(!save.introSeen&&!window.__mbGL)playIntro();
 requestAnimationFrame(frame);
+/* versão nova no site: recarrega sozinho quando o jogo está no menu (vale também no app da Tela de Início) */
+function verCheck(){try{if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===GVER||state==='play')return;let done=false;try{done=sessionStorage.getItem('mbv')===j.v;sessionStorage.setItem('mbv',j.v);}catch(e){}if(!done)location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}).catch(()=>{});}catch(e){}}
+verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck();});
 window.__MB={pzGet,pzNear,BUD,talkNext,talkEnd,talkTap,get TK(){return TK;},set story(v){STORY=v;},get cityDel(){return cityDel;},CITY,startDaily,startWeek,playIntro,openMedals,get MODE(){return MODE;},RACEPATH,racePlace,openShop,applyWear,ORDER,getClock:()=>clock,setLevel,LV,get LVL(){return LVL;},setCamMode:m=>setCam(m),cutNext,setHero,get HK(){return HK;},toLocal,get VW(){return VW;},get VH(){return VH;},get ROT(){return ROT;},step,P,parts,stumps,cars,inp,cols,start,render:()=>renderer.render(scene,camera),get state(){return state;},camera,scene,renderer,setCam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p;},get camYaw(){return camYaw;},groundAt,resize};
 
 /* ===== Online: conta, ranking, Fase do Dia e semana ===== */
-const SB='https://bvuphumwbzzsgtwwfrec.supabase.co',SBK='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2',GVER='3d-2026.12.19';
+const SB='https://bvuphumwbzzsgtwwfrec.supabase.co',SBK='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2',GVER='3d-2026.12.19b';
 let NET=null; /* null = ainda não sabe, true = servidor responde, false = sem acesso (ex.: link de teste) */
 async function rpc(fn,args){const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),9000);
   try{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:ctl?ctl.signal:undefined});
