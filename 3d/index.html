@@ -809,10 +809,12 @@ function person(o){
   const shirtM=SM(o.shirt,0.82,1),shoeM=SM(o.shoes,0.45),pantsM=SM(o.pants,0.85,1),skinM=SM(o.skin,0.55),skin2M=SM(o.skin2,0.6),beltM=SM(o.belt,0.4),hairM=SM(o.hair==='buzz'?0x3a302a:o.hairC,0.9);
   const cap=(r,len,mat,x,y,z,par,sx,sz)=>{const m=mk(new T.CapsuleGeometry(r,len,rs,seg),mat,x,y,z,par);if(sx)m.scale.set(sx,1,sz||sx);return m;};
   const sph=(r,mat,x,y,z,par,sx,sy,sz)=>{const m=mk(new T.SphereGeometry(r,seg+4,LOW?8:14),mat,x,y,z,par);m.scale.set(sx||1,sy||1,sz||1);return m;};
-  const hip=0.92,legs=[],arms=[];
+  const hip=0.92,legs=[],arms=[],knees=[],elbows=[];
   for(const sd of [-1,1]){const p=new T.Group();p.position.set(sd*(W?0.15:0.115),hip,0);body.add(p);
-    cap(W?0.13:0.108,0.28,pantsM,0,-0.2,0,p);cap(W?0.112:0.094,0.3,pantsM,0,-0.56,0,p);
-    sph(0.12,shoeM,0,-0.84,0.06,p,W?1.12:1,0.55,1.62);cap(0.035,0.14,beltM,0,-0.9,0.06,p).rotation.x=Math.PI/2;legs.push(p);}
+    cap(W?0.13:0.108,0.22,pantsM,0,-0.18,0,p);
+    const kn=new T.Group();kn.position.y=-0.38;p.add(kn);sph(W?0.118:0.1,pantsM,0,0,0,kn);
+    cap(W?0.112:0.094,0.26,pantsM,0,-0.19,0,kn);sph(0.12,shoeM,0,-0.46,0.06,kn,W?1.12:1,0.55,1.62);cap(0.035,0.14,beltM,0,-0.52,0.06,kn).rotation.x=Math.PI/2;
+    legs.push(p);knees.push(kn);}
   const wx=W?1.42:1,fz=W?0.7:0.62;
   const prof=[[0.001,0],[0.195,0.01],[0.212,0.1],[0.2,0.25],[0.215,0.4],[0.245,0.56],[0.24,0.66],[0.17,0.75],[0.06,0.79],[0.001,0.8]].map(([r,y])=>new T.Vector2(r,y));
   const torso=mk(new T.LatheGeometry(prof,LOW?12:28),shirtM,0,hip-0.03,0,body);torso.scale.set(wx,1,fz*wx*(W?0.9:1));
@@ -835,19 +837,20 @@ function person(o){
     for(const sd of [-1,1])cap(0.025,0.07,hairM,sd*0.168,0.06,0.05,head);}
   const chest=W?0.72:0.5;
   for(const sd of [-1,1]){const p=new T.Group();p.position.set(sd*(chest/2+(W?0.1:0.07)),hip+0.63,0);body.add(p);
-    sph(W?0.135:0.1,shirtM,0,-0.02,0,p);cap(W?0.125:0.098,0.12,shirtM,0,-0.12,0,p);
-    cap(W?0.098:0.07,0.32,skinM,0,-0.4,0,p);sph(W?0.085:0.066,skin2M,0,-0.66,0.01,p,0.85,1.12,0.8);arms.push(p);}
-  [body,head,...legs,...arms].forEach(mergeLocal);
+    sph(W?0.135:0.1,shirtM,0,-0.02,0,p);cap(W?0.125:0.098,0.12,shirtM,0,-0.12,0,p);cap(W?0.1:0.072,0.1,skinM,0,-0.24,0,p);
+    const el=new T.Group();el.position.y=-0.31;p.add(el);sph(W?0.1:0.072,skinM,0,0,0,el);cap(W?0.094:0.068,0.17,skinM,0,-0.13,0,el);sph(W?0.085:0.066,skin2M,0,-0.33,0.01,el,0.85,1.12,0.8);
+    arms.push(p);elbows.push(el);}
+  [body,head,...legs,...arms,...knees,...elbows].forEach(mergeLocal);
   g.scale.setScalar(o.scale||0.92);
   const helmet=new T.Group();head.add(helmet);{const hm=mk(new T.SphereGeometry(0.2,seg+4,10,0,Math.PI*2,0,Math.PI*0.5),Mshiny(0xe63946,70),0,0.08,0,helmet);hm.scale.set(1.05,1,1.12);rbx(0.06,0.05,0.42,0xffffff,0,0.27,0,helmet,0.4);const vz=mk(new T.CylinderGeometry(0.205,0.205,0.04,seg+4,1,true,-0.9,1.8),M(0x222222),0,0.08,0,helmet);vz.scale.set(1.05,1,1.12);}helmet.visible=false;
-  return {g,body,legs,arms,head,phase:0,shirtM,shoeM,helmet};
+  return {g,body,legs,arms,knees,elbows,head,phase:0,shirtM,shoeM,helmet};
 }
 const renato=person({shirt:0x2f80ed,pants:0x1b2a4a,belt:0x3b2412,shoes:0x2a1a10,skin:0xe0aa82,skin2:0xd39a72,hairC:0x3b2416,brow:0x2b190f,placket:0x2466c4,collar:0x2a72d6,scale:0.92});
 scene.add(renato.g);
 const sergio=person({wide:true,shirt:0xf7f7f2,pants:0x2f3337,belt:0x1e1e1e,shoes:0x161616,skin:0xc98d64,skin2:0xbb7f58,hair:'buzz',brow:0x2a2a2a,placket:0xe0e0da,collar:0xffffff,scale:0.95});
 sergio.g.position.set(-7.9,0.15,21.6);sergio.g.rotation.y=Math.PI/2;scene.add(sergio.g);
 col(-8.35,-7.45,21.15,22.05,1.9,'sergio');
-const sergioCup=cyl(0.05,0.045,0.13,0xf2c14e,0,-0.74,0.06,sergio.arms[1],8);sergioCup.castShadow=false;
+const sergioCup=cyl(0.05,0.045,0.13,0xf2c14e,0,-0.43,0.06,sergio.elbows[1],8);sergioCup.castShadow=false;
 /* quem joga e quem fica no boteco */
 let HERO=renato,NPC=sergio,HK='r',NK='s';
 const NPCPOS={x:-7.9,z:21.6};
@@ -1845,7 +1848,7 @@ function stepPlayer(dt){
   const g=groundAt(P.x,P.z,P.y);
   if(P.onG&&g<P.y-0.01&&P.y-g<STEP&&P.vy<=0){P.y=g;}
   if(P.onG&&P.y>g+0.01){P.onG=false;P.coyote=0.1;}
-  if(!P.onG){const gm=P.vy>1.5?(P.jcut?2.4:0.92):P.vy>-1.5?0.55:1.15;P.vy-=GRAV*gm*dt;P.y+=P.vy*dt;if(P.y<=g){if(P.vy<-6){P.sq=Math.min(1,-P.vy/16);for(let i=0;i<4;i++)puff(P.x+(Math.random()-.5)*0.5,P.y+0.1,P.z+(Math.random()-.5)*0.5);}P.y=g;P.vy=0;P.onG=true;}}
+  if(!P.onG){const gm=P.vy>1.5?(P.jcut?2.4:0.92):P.vy>-1.5?0.55:1.15;P.vy-=GRAV*gm*dt;P.y+=P.vy*dt;if(P.y<=g){if(P.vy<-3)P.sq=Math.min(0.9,-P.vy/13);if(P.vy<-6){for(let i=0;i<4;i++)puff(P.x+(Math.random()-.5)*0.5,P.y+0.1,P.z+(Math.random()-.5)*0.5);}P.y=g;P.vy=0;P.onG=true;}}
   else if(g>P.y)P.y=g;
   pushOut();
   if(LVL.AR){const r=Math.hypot(P.x,P.z),mr=LVL.AR-0.4;if(r>mr){P.x*=mr/r;P.z*=mr/r;P.kx=P.kz=0;}}
@@ -1893,24 +1896,27 @@ function stepWorld(dt){
 }
 
 function animPerson(p,speed,onG,dt,extra){
-  extra=extra||{};
-  const k=Math.min(1,speed/7);
-  p.phase+=dt*(4+speed*1.35);
-  const s=Math.sin(p.phase);
-  let lA=s*0.75*k,rA=-s*0.75*k,lL=-s*0.85*k,rL=s*0.85*k;
-  if(!onG){lL=-0.7;rL=0.35;lA=-2.2;rA=-2.2;}
-  if(extra.spray){rA=-1.45;lA=-0.4;}
-  if(extra.wave){rA=-2.6+Math.sin(clock*14)*0.35;}
-  if(extra.cup){rA=-0.6-Math.max(0,Math.sin(clock*0.9))*1.3;lA=0.12;}
-  if(extra.ride){const ph=clock*(2+speed*0.55);lL=-1.25+Math.sin(ph)*0.55;rL=-1.25-Math.sin(ph)*0.55;lA=-1.15;rA=-1.15;}
-  const lerp=Math.min(1,dt*11);
-  p.arms[0].rotation.x+=(lA-p.arms[0].rotation.x)*lerp;p.arms[1].rotation.x+=(rA-p.arms[1].rotation.x)*lerp;
-  p.legs[0].rotation.x+=(lL-p.legs[0].rotation.x)*lerp;p.legs[1].rotation.x+=(rL-p.legs[1].rotation.x)*lerp;
-  p.body.position.y=extra.ride?0:onG?Math.abs(Math.sin(p.phase))*0.06*k+Math.sin(clock*2)*0.008:0;p.body.rotation.x=extra.ride?0.28:0;
-  p.arms[0].rotation.z=0.06+(onG?0:0.25);p.arms[1].rotation.z=-0.06-(onG?0:0.25);
-  if(extra.sq!=null){const q=extra.sq;p.body.scale.set(1+q*0.12,1-q*0.14,1+q*0.12);}
+  extra=extra||{};const k=Math.min(1,speed/7),run=Math.max(0,Math.min(1,(speed-4)/3));
+  p.phase+=dt*(4+speed*1.35);const s=Math.sin(p.phase),c=Math.cos(p.phase);
+  const hs=(0.55+0.35*run)*k,as=(0.5+0.35*run)*k,kb=(0.7+0.7*run)*k;
+  let lL=-s*hs,rL=s*hs,lK=0.1*k+kb*Math.max(0,c),rK=0.1*k+kb*Math.max(0,-c);
+  let lA=s*as,rA=-s*as,lE=-(0.2+0.55*k+0.45*run),rE=lE,lean=0.05*k+0.12*run,ry=0;
+  if(k<0.05){lK=rK=0.06;lE=rE=-0.14;lA=rA=0.04;}
+  if(!onG){const up=(extra.vy||0)>0;lL=-0.9;lK=1.45;rL=0.2;rK=0.6;lA=up?-1.6:-1.0;rA=up?-1.2:-0.7;lE=-0.8;rE=-0.6;lean=0.12;}
+  const q=extra.sq||0;if(q>0&&onG){lL-=0.6*q;rL-=0.6*q;lK+=1.25*q;rK+=1.25*q;lE-=0.4*q;rE-=0.4*q;lA+=0.3*q;rA+=0.3*q;lean+=0.3*q;}
+  if(extra.spray){rA=-1.45;rE=-0.1;lA=-0.5;lE=-1.0;}
+  if(extra.wave){rA=-2.7;rE=-0.5+Math.sin(clock*14)*0.45;}
+  if(extra.cup){const u=Math.max(0,Math.sin(clock*0.9));rA=-0.25-u*0.5;rE=-1.1-u*0.9;lA=0.08;lE=-0.2;}
+  if(extra.ride){const pp=clock*(2+speed*0.55);lL=-1.2+Math.sin(pp)*0.45;rL=-1.2-Math.sin(pp)*0.45;lK=1.55-Math.sin(pp)*0.6;rK=1.55+Math.sin(pp)*0.6;lA=-1.0;rA=-1.0;lE=-0.55;rE=-0.55;lean=0;}
+  const lerp=Math.min(1,dt*13),st=(o,v)=>{o.rotation.x+=(v-o.rotation.x)*lerp;};
+  st(p.legs[0],lL);st(p.legs[1],rL);st(p.knees[0],lK);st(p.knees[1],rK);st(p.arms[0],lA);st(p.arms[1],rA);st(p.elbows[0],lE);st(p.elbows[1],rE);
+  p.arms[0].rotation.z=0.08+(onG?0:0.35);p.arms[1].rotation.z=-0.08-(onG?0:0.35);
+  const leg=(a,b)=>0.38*Math.cos(a)+0.52*Math.cos(a+b),reach=Math.max(leg(p.legs[0].rotation.x,p.knees[0].rotation.x),leg(p.legs[1].rotation.x,p.knees[1].rotation.x));
+  p.body.position.y=extra.ride||!onG?0:-(0.9-reach)+Math.sin(clock*2)*0.005;
+  p.body.rotation.x+=((extra.ride?0.28:lean)-p.body.rotation.x)*lerp;
+  const sy=q<0?1-q*0.05:1;p.body.scale.set(1,sy,1);
   if(extra.lean!=null)p.body.rotation.z+=(extra.lean-p.body.rotation.z)*Math.min(1,dt*8);
-  p.head.rotation.y=extra.look||0;
+  p.head.rotation.y=extra.look||0;p.head.rotation.x=-lean*0.6;
 }
 
 /* ---------- câmera ---------- */
@@ -2185,8 +2191,8 @@ function step(dt){
   stepWorld(dt);
   const riding=(LVL.race||LVL.city)&&state!=='win';HERO.g.position.set(P.x,P.y+(riding?0.32:0),P.z);HERO.g.rotation.y=P.rot;heroBike.visible=riding;if(riding){heroBike.position.set(P.x,P.y,P.z);heroBike.rotation.y=P.rot;}
   HERO.g.visible=!(P.inv>0&&state==='play'&&Math.floor(P.inv*12)%2===0&&P.hearts<maxH());
-  if(P.sq){P.sq+=(0-P.sq)*Math.min(1,dt*10);if(Math.abs(P.sq)<0.01)P.sq=0;}{const dr=angDiff(P.rot,P.prot==null?P.rot:P.prot);P.prot=P.rot;P.lean=(P.lean||0)+(Math.max(-0.3,Math.min(0.3,-dr/Math.max(dt,1e-3)*0.04*Math.min(1,P.speed/5)))-(P.lean||0))*Math.min(1,dt*6);}
-  animPerson(HERO,state==='play'||riding||state==='intro'?P.speed:0,riding?true:P.onG,dt,{spray:P.spray>0,wave:P.wave>0,ride:riding,sq:riding?0:(P.sq||0),lean:riding?0:(P.lean||0)});
+  if(P.sq){P.sq+=(0-P.sq)*Math.min(1,dt*7);if(Math.abs(P.sq)<0.01)P.sq=0;}{const dr=angDiff(P.rot,P.prot==null?P.rot:P.prot);P.prot=P.rot;P.lean=(P.lean||0)+(Math.max(-0.3,Math.min(0.3,-dr/Math.max(dt,1e-3)*0.04*Math.min(1,P.speed/5)))-(P.lean||0))*Math.min(1,dt*6);}
+  animPerson(HERO,state==='play'||riding||state==='intro'?P.speed:0,riding?true:P.onG,dt,{spray:P.spray>0,wave:P.wave>0,ride:riding,sq:riding?0:(P.sq||0),lean:riding?0:(P.lean||0),vy:P.vy});
   const sd=Math.hypot(P.x-NPCPOS.x,P.z-NPCPOS.z);
   animPerson(NPC,BUD.on?BUD.sp:0,true,dt,{cup:NPC===sergio&&sd>3.2&&state!=='cut'&&!BUD.on,wave:NPC===renato&&sd<6&&sd>3&&state==='play',look:sd<8?Math.max(-0.8,Math.min(0.8,angDiff(Math.atan2(P.x-NPCPOS.x,P.z-NPCPOS.z),Math.PI/2))):0});
   goalRing.rotation.z+=dt;goalRing.scale.setScalar(1+Math.sin(clock*4)*0.08);
@@ -2206,7 +2212,7 @@ verCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden
 window.__MB={pzGet,pzNear,BUD,talkNext,talkEnd,talkTap,get TK(){return TK;},set story(v){STORY=v;},get cityDel(){return cityDel;},CITY,startDaily,startWeek,playIntro,openMedals,get MODE(){return MODE;},RACEPATH,racePlace,openShop,applyWear,ORDER,getClock:()=>clock,setLevel,LV,get LVL(){return LVL;},setCamMode:m=>setCam(m),cutNext,setHero,get HK(){return HK;},toLocal,get VW(){return VW;},get VH(){return VH;},get ROT(){return ROT;},step,P,parts,stumps,cars,inp,cols,start,render:()=>renderer.render(scene,camera),get state(){return state;},camera,scene,renderer,setCam:(y,p)=>{camYaw=y;if(p!=null)camPitch=p;},get camYaw(){return camYaw;},groundAt,resize};
 
 /* ===== Online: conta, ranking, Fase do Dia e semana ===== */
-const SB='https://bvuphumwbzzsgtwwfrec.supabase.co',SBK='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2',GVER='3d-2026.12.19b';
+const SB='https://bvuphumwbzzsgtwwfrec.supabase.co',SBK='sb_publishable_h4AS45fW7WaECTaodn_otA__bdnOsI2',GVER='3d-2026.12.19c';
 let NET=null; /* null = ainda não sabe, true = servidor responde, false = sem acesso (ex.: link de teste) */
 async function rpc(fn,args){const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),9000);
   try{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:ctl?ctl.signal:undefined});
