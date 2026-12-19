@@ -11,11 +11,11 @@
 <meta name="apple-mobile-web-app-title" content="MaxBike 3D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-180.png">
-<meta name="theme-color" content="#5fb4ef">
+<meta name="theme-color" content="#0d1626">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#5fb4ef;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #root{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;transform-origin:0 0;
   --sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 #root.r90{--sl:env(safe-area-inset-top);--sr:env(safe-area-inset-bottom);--st:env(safe-area-inset-right);--sb:env(safe-area-inset-left)}
@@ -2068,8 +2068,15 @@ function perfCheck(dt){if(perf.done||state!=='play')return;perf.t+=dt;perf.n++;
 let VW=innerWidth,VH=innerHeight,ROT=0;
 const rootEl=$('root');
 function toLocal(x,y){if(ROT===90)return [y,innerWidth-x];if(ROT===-90)return [innerHeight-y,x];return [x,y];}
+function vpSize(){let w=innerWidth,h=innerHeight;
+  try{const ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const sa=navigator.standalone||(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches));
+    if(ios&&sa&&screen.width&&screen.height){const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);const land=typeof window.orientation==='number'?Math.abs(window.orientation)===90:w>h;w=land?b:a;h=land?a:b;}
+    else{const de=document.documentElement;if(de&&de.clientHeight>h&&de.clientHeight-h<120)h=de.clientHeight;if(de&&de.clientWidth>w&&de.clientWidth-w<120)w=de.clientWidth;}}catch(e){}
+  return [w,h];}
+let vpLast='';
 function resize(){
-  const w=innerWidth,h=innerHeight;
+  const [w,h]=vpSize();vpLast=innerWidth+'x'+innerHeight;
   if(h>w){ROT=save.flip?-90:90;VW=h;VH=w;}else{ROT=0;VW=w;VH=h;}
   rootEl.style.width=VW+'px';rootEl.style.height=VH+'px';
   rootEl.style.transform=ROT===90?'translate('+w+'px,0) rotate(90deg)':ROT===-90?'translate(0,'+h+'px) rotate(-90deg)':'none';
@@ -2077,7 +2084,7 @@ function resize(){
   renderer.setSize(VW,VH,false);camDist=VW>VH?5.4:6.2;camera.aspect=VW/VH;baseFov=VW<VH?66:58;camera.fov=baseFov;camera.updateProjectionMatrix();
 }
 window.addEventListener('orientationchange',()=>setTimeout(resize,250));
-window.addEventListener('resize',resize);
+window.addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);setInterval(()=>{if(innerWidth+'x'+innerHeight!==vpLast)resize();},600);
 function step(dt){
   clock+=dt;
   liveStep(dt);

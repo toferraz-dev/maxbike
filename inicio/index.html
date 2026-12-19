@@ -17,9 +17,10 @@
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{min-height:100%;background:radial-gradient(circle at 20% 10%,#3f9de6,transparent 55%),radial-gradient(circle at 80% 90%,#ff4b3e55,transparent 50%),#1d4e89;background-attachment:fixed}
 body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:#fff;font:15px/1.35 "Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6dvh,14px);
   padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
-  background:radial-gradient(circle at 20% 10%,#3f9de6,transparent 55%),radial-gradient(circle at 80% 90%,#ff4b3e55,transparent 50%),#1d4e89}
+  background:transparent}
 h1{margin:0;font-size:clamp(22px,min(6vw,6dvh),44px);line-height:1.05;font-weight:800;text-align:center;text-shadow:0 3px 0 #0b2b57}
 h1 span{color:#ffd25a}
 p.lead{margin:0;text-align:center;font-size:clamp(13px,2.2dvh,17px);opacity:.9}
@@ -80,5 +81,6 @@ small{opacity:.75;font-size:12px;text-align:center}
 <small>Os dois jogos abrem nos endereços de sempre.</small>
 <div id="a2hs" class="hide"><span>Para abrir em tela cheia no iPhone: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span><button id="a2hsOk">Entendi</button></div>
 <script>(function(){var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(matchMedia&&matchMedia("(display-mode: standalone)").matches);var k="mbA2hs";var ok=false;try{ok=localStorage.getItem(k)==="1"}catch(e){}var el=document.getElementById("a2hs");if(ios&&!sa&&!ok)el.classList.remove("hide");document.getElementById("a2hsOk").onclick=function(){el.classList.add("hide");try{localStorage.setItem(k,"1")}catch(e){}};})();</script>
+<script>(function(){var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(matchMedia&&matchMedia("(display-mode: standalone)").matches);if(!ios||!sa)return;function fit(){var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),land=typeof window.orientation==="number"?Math.abs(window.orientation)===90:innerWidth>innerHeight;document.body.style.height=(land?a:b)+"px";}fit();addEventListener("orientationchange",function(){setTimeout(fit,250)});addEventListener("resize",fit);})();</script>
 </body>
 </html>
