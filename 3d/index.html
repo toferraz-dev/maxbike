@@ -76,6 +76,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:n
 .shc b{font-size:13px}.shc span{font-size:11px;opacity:.85;min-height:13px}
 .sw{width:38px;height:38px;border-radius:50%;border:2px solid #fff}.sw.ic{display:flex;align-items:center;justify-content:center;background:#2f80ed;font-size:20px;font-weight:900}
 .shc .tog{min-height:36px;font-size:12px;padding:0 10px}
+.shtabs{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}.shtabs .tog{min-height:34px;padding:0 14px;font-size:13px}
+.sw.bk{display:flex;align-items:center;justify-content:center}.sw.bk svg{width:72%;height:72%}
+#root.short .shtabs{margin:0 0 4px}#root.short .shtabs .tog{min-height:28px;font-size:12px}
 .tog:disabled{opacity:.45}
 .lvc.day{border-color:#7bdff2;background:linear-gradient(160deg,rgba(80,200,255,.4),rgba(40,120,220,.18)),rgba(10,30,70,.45)}
 .lvc.week{border-color:#c77dff;background:linear-gradient(160deg,rgba(190,120,255,.4),rgba(110,60,200,.18)),rgba(30,10,60,.45)}
@@ -391,7 +394,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
     <button class="tog" id="win2menu">Voltar ao início</button>
   </div>
 </div>
-<div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
+<div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shtabs" id="shopTabs"><button class="tog" data-k="cam">Camisas</button><button class="tog" data-k="bike">Bicicletas</button><button class="tog" data-k="extra">Extras</button></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
 <div class="screen dim" id="medS"><h1 style="font-size:26px">Medalhas</h1><div class="sub" id="medN"></div><div class="mdgrid" id="medGrid"></div><button class="tog" id="medBack">Voltar</button></div>
 <div class="screen" id="introS"><div id="introTx"></div><button class="tog" id="skipI">Pular intro</button></div>
 <div class="screen dim" id="lvS"><div class="wnav"><button class="mb alt" id="wPrev" aria-label="Mundo anterior">‹</button><div id="wHd"></div><button class="mb alt" id="wNext" aria-label="Próximo mundo">›</button></div><div class="lvls" id="lvGrid"></div><div class="wdots" id="wDots"></div><button class="tog" id="lvBack">Voltar</button></div>
@@ -418,7 +421,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.20r';
+var APPV='3d-2026.12.21a';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2683,27 +2686,91 @@ function natalWin(){const nw=!owned('r_natal');if(nw){save.own.r_natal=1;save.ow
   $('winT').textContent+=nw?' Presente do Papai Noel: camisa de Natal para o Renato e o Sérgio! Já estão vestindo, e dá para trocar na Loja.':' A camisa de Natal já é sua. Chame os amigos: a fase de Natal vai até 6 de janeiro.';}
 const SHOP=[
   {id:'r_def',hero:'r',name:'Camisa azul',price:0,color:0x2f80ed},{id:'r_verm',hero:'r',name:'Camisa vermelha',price:40,color:0xe63946},{id:'r_verde',hero:'r',name:'Camisa verde',price:40,color:0x2b9348},{id:'r_amar',hero:'r',name:'Camisa amarela',price:60,color:0xffc300},{id:'r_roxa',hero:'r',name:'Camisa roxa',price:60,color:0x7b2cbf},{id:'r_natal',hero:'r',name:'Camisa de Natal',price:0,color:0xc1121f,xmas:1,desc:'Presente do Papai Noel'},
-  {id:'s_def',hero:'s',name:'Camisa branca',price:0,color:0xf7f7f2},{id:'s_preta',hero:'s',name:'Camisa preta',price:40,color:0x2b2b2b},{id:'s_azul',hero:'s',name:'Camisa azul-clara',price:40,color:0x9ad1f5},{id:'s_rosa',hero:'s',name:'Camisa rosa',price:60,color:0xff8fab},{id:'s_laranja',hero:'s',name:'Camisa laranja',price:60,color:0xf77f00},{id:'s_natal',hero:'s',name:'Camisa de Natal',price:0,color:0xc1121f,xmas:1,desc:'Presente do Papai Noel'},
-  {id:'capacete',name:'Capacete',price:80,icon:'◓',desc:'Aguenta uma pancada por vida'},{id:'coracao',name:'Coração extra',price:120,icon:'♥',desc:'Começa com 4 corações'},{id:'tenis',name:'Tênis de corrida',price:100,icon:'»',desc:'Corre mais rápido'}];
-function owned(id){return id==='r_def'||id==='s_def'||!!save.own[id];}
+  {id:'r_flor',hero:'r',name:'Camisa florida',price:35,color:0xffb347,desc:'Pronta pro churrasco do Sérgio'},{id:'r_dour',hero:'r',name:'Camisa dourada',price:80,color:0xffd25a,desc:'Para quem pegou tudo'},{id:'r_camp',hero:'r',name:'Camisa de campeão',price:0,color:0x7a4fd1,ex:'Só no torneio do 2D',desc:'Do 1º lugar no torneio da semana'},
+  {id:'s_def',hero:'s',name:'Camisa branca',price:0,color:0xf7f7f2},{id:'s_preta',hero:'s',name:'Camisa preta',price:40,color:0x2b2b2b},{id:'s_azul',hero:'s',name:'Camisa azul-clara',price:40,color:0x9ad1f5},{id:'s_rosa',hero:'s',name:'Camisa rosa',price:60,color:0xff8fab},{id:'s_laranja',hero:'s',name:'Camisa laranja',price:60,color:0xf77f00},{id:'s_natal',hero:'s',name:'Camisa de Natal',price:0,color:0xc1121f,xmas:1,desc:'Presente do Papai Noel'},{id:'s_regata',hero:'s',name:'Regata do boteco',price:35,color:0xf6f3ec,desc:'Para mostrar o braço'},
+  {id:'capacete',name:'Capacete',price:80,icon:'◓',desc:'Aguenta uma pancada por vida'},{id:'coracao',name:'Coração extra',price:120,icon:'♥',desc:'Começa com 4 corações'},{id:'tenis',name:'Tênis de corrida',price:100,icon:'»',desc:'Corre mais rápido'},
+  {id:'b_def',kind:'bike',name:'Bicicleta original',price:0,color:0xff4b3e,desc:'A vermelha de sempre'},{id:'b_azul',kind:'bike',name:'Bicicleta azul',price:30,color:0x3d8bd9,desc:'Pintura nova'},{id:'b_verde',kind:'bike',name:'Bicicleta verde',price:30,color:0x4fae4a,desc:'Pintura nova'},{id:'b_rosa',kind:'bike',name:'Bicicleta rosa',price:35,color:0xf27aa8,desc:'Combina com o Sérgio'},{id:'b_laranja',kind:'bike',name:'Bicicleta laranja',price:35,color:0xff8a2a,desc:'Para ser vista no trânsito'},{id:'b_preta',kind:'bike',name:'Bicicleta preta',price:45,color:0x2b2d35,desc:'Fosca, de quem manda na rua'}];
+function owned(id){return id==='r_def'||id==='s_def'||id==='b_def'||!!save.own[id]||own2d(id);}
 const wearOn=k=>!!(save.wear[k==='capacete'?'helmet':k]&&owned(k));
 function maxH(){if(MODE&&MODE.mod==='coracao')return 1;return 3+(owned('coracao')?1:0);}
 function spdMul(){return (wearOn('tenis')?1.12:1)*(MODE&&MODE.mod==='rapido'?1.2:1);}
 function applyWear(){const sc=h=>{const it=SHOP.find(i=>i.id===save.wear[h]&&owned(i.id));return it?it.color:(h==='r'?0x2f80ed:0xf7f7f2);};
   renato.shirtM.color.set(sc('r'));sergio.shirtM.color.set(sc('s'));const tn=wearOn('tenis');renato.shoeM.color.set(tn?0xe63946:0x2a1a10);sergio.shoeM.color.set(tn?0xe63946:0x161616);
-  const hl=wearOn('capacete');renato.helmet.visible=sergio.helmet.visible=hl;P.helmet=hl?1:0;natalWear();}
-function openShop(){const g=$('shopGrid');g.innerHTML='';$('coinS').textContent='Moedas: '+save.coins;
-  for(const it of SHOP){if(it.hero&&it.hero!==HK)continue;if(it.xmas&&!owned(it.id)&&!natalOn())continue;const c=document.createElement('div');c.className='shc';
-    const sw=document.createElement('div');sw.className='sw';if(it.color!=null)sw.style.background='#'+it.color.toString(16).padStart(6,'0');else{sw.textContent=it.icon;sw.classList.add('ic');}
-    const nm=document.createElement('b');nm.textContent=it.name;const ds=document.createElement('span');ds.textContent=it.desc||'';
+  const hl=wearOn('capacete');renato.helmet.visible=sergio.helmet.visible=hl;P.helmet=hl?1:0;natalWear();wear2d();}
+/* ---------- roupas e bicicletas do MaxBike Clássico (2D) ---------- */
+/* o 3D só LÊ o save do 2D ('cipo-dourado'): o que foi comprado lá já é seu aqui; nada é escrito no save do 2D */
+function d2id(id){return {r_verm:'vermelha',r_verde:'verde',r_flor:'havaiana',r_dour:'dourada',r_camp:'campeao',r_natal:'natal',s_azul:'s_azul',s_rosa:'s_rosa',s_preta:'s_preta',s_regata:'s_regata',s_natal:'s_natal',b_azul:'b_azul',b_verde:'b_verde',b_rosa:'b_rosa',b_laranja:'b_laranja',b_preta:'b_preta'}[id];}
+var SAVE2D=null;
+function rd2d(){try{const v=JSON.parse(localStorage.getItem('cipo-dourado')||'null');SAVE2D=v&&typeof v==='object'&&!Array.isArray(v)?v:null;}catch(e){SAVE2D=null;}return SAVE2D;}
+rd2d();
+function own2d(id){const k=d2id(id);return !!(k&&SAVE2D&&SAVE2D.own&&typeof SAVE2D.own==='object'&&SAVE2D.own[k]);}
+function bikeId(){const b=save.wear.bike;return b&&owned(b)&&SHOP.some(i=>i.id===b&&i.kind==='bike')?b:'b_def';}
+/* uma vez só: veste no 3D o que está escolhido no 2D, se no 3D ainda está a roupa padrão */
+function adopt2d(){if(save.w2d||!SAVE2D||!SAVE2D.un)return;save.w2d=1;const w=SAVE2D.wear&&typeof SAVE2D.wear==='object'?SAVE2D.wear:{};
+  const back=(v)=>{if(!v||typeof v!=='string')return null;for(const it of SHOP)if(d2id(it.id)===v)return it.id;return null;};
+  const r=back(w.shirt),s=back(w.sshirt),b=back(w.bike);
+  if(save.wear.r==='r_def'&&r&&r[0]==='r'&&owned(r))save.wear.r=r;
+  if(save.wear.s==='s_def'&&s&&s[0]==='s'&&owned(s))save.wear.s=s;
+  if(!save.wear.bike&&b&&owned(b))save.wear.bike=b;
+  persist();}
+/* camisa florida: estampa desenhada */
+var FLORT=null;
+function florTex(){if(FLORT)return FLORT;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');if(!x||!x.fillRect)return null;
+  x.fillStyle='#ffb347';x.fillRect(0,0,128,128);
+  const leaf=(cx,cy,a)=>{x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle='#2f9e5a';x.beginPath();x.ellipse(0,0,13,5,0,0,7);x.fill();x.strokeStyle='#1f7a42';x.lineWidth=1.2;x.beginPath();x.moveTo(-12,0);x.lineTo(12,0);x.stroke();x.restore();};
+  const flower=(cx,cy,r,col,mid)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;x.beginPath();x.ellipse(cx+Math.cos(a)*r*0.6,cy+Math.sin(a)*r*0.6,r*0.62,r*0.42,a,0,7);x.fill();}x.fillStyle=mid;x.beginPath();x.arc(cx,cy,r*0.28,0,7);x.fill();};
+  const F=[[18,20,11,'#e8364a'],[70,14,9,'#fff3e0'],[108,40,12,'#e8364a'],[44,58,10,'#ff7ab8'],[92,86,11,'#fff3e0'],[20,98,12,'#ff7ab8'],[60,110,9,'#e8364a'],[118,118,8,'#ff7ab8']];
+  for(const [cx,cy,r] of F){leaf(cx+r,cy+r*0.6,0.6);leaf(cx-r*0.9,cy+r*0.4,-0.7);}
+  for(const [cx,cy,r,col] of F){for(const dx of [-128,0,128])for(const dy of [-128,0,128])if(Math.abs(cx+dx-64)<64+r&&Math.abs(cy+dy-64)<64+r)flower(cx+dx,cy+dy,r,col,'#ffd25a');}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,2);if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=ANISO;FLORT=t;return t;}
+/* camisa de campeão: estrela e barra douradas */
+function champDeco(p){const wx=1,fz=0.62,hip=0.92,g=new T.Group();p.body.add(g);const GD=Mshiny(0xffd25a,80);
+  const hm=mk(new T.CylinderGeometry(0.222,0.218,0.06,24,1,true),new T.MeshStandardMaterial({color:0xffd25a,roughness:0.4,metalness:0.4,side:T.DoubleSide}),0,hip+0.1,0,g,false);hm.scale.set(wx*1.02,1,fz*1.03);
+  const sh=new T.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?0.04:0.09;if(i)sh.lineTo(Math.cos(a)*r,Math.sin(a)*r);else sh.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+  mk(new T.ShapeGeometry(sh),GD,0,hip+0.48,0.236*fz+0.008,g,false);g.visible=false;return g;}
+renato.champ=champDeco(renato);
+/* regata: as mangas viram braço */
+function sleeveInfo(p){if(p.slv)return p.slv;p.slv=p.arms.map(a=>{let sl=null,sk=null;for(const o of a.children){if(!o.isMesh)continue;if(o.material===p.shirtM)sl=o;else if(!sk)sk=o;}return {sl,sk:sk?sk.material:null};});return p.slv;}
+/* bicicleta do jogador (corrida e cidade) e a bike montada no fim: pintura própria */
+function paintable(b,c0){const old=Mshiny(c0,70),m=old.clone();let n=0;b.traverse(o=>{if(o.isMesh&&o.material===old){o.material=m;n++;}});return n?m:null;}
+var HBM=paintable(heroBike,0xff4b3e),GBM=paintable(goldBike,0xffc83d);
+function wear2d(){
+  for(const [p,k] of [[renato,'r'],[sergio,'s']]){const id=save.wear[k],on=owned(id),m=p.shirtM,flor=on&&id==='r_flor',gold=on&&id==='r_dour';
+    const mp=flor?florTex():null;if(m.map!==mp){m.map=mp;m.needsUpdate=true;}if(flor&&mp)m.color.set(0xffffff);
+    if('metalness' in m){m.metalness=gold?0.3:0;m.roughness=gold?0.38:0.82;}if(m.emissive)m.emissive.set(gold?0x5a4200:0x000000);
+    if(p.champ)p.champ.visible=on&&id==='r_camp';
+    const tank=on&&id==='s_regata';for(const s of sleeveInfo(p))if(s.sl&&s.sk)s.sl.material=tank?s.sk:p.shirtM;}
+  const bi=SHOP.find(i=>i.id===bikeId());
+  if(HBM)HBM.color.set(bi.color);if(GBM)GBM.color.set(bi.id==='b_def'?0xffc83d:bi.color);}
+function swatch(sw,it){const hx=c=>'#'+c.toString(16).padStart(6,'0');
+  if(it.kind==='bike'){sw.classList.add('bk');sw.style.background=hx(it.color);sw.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-7h6l3 7M9.5 9l3 7h-7M15 6h2.5"/></svg>';return;}
+  if(it.color==null){sw.textContent=it.icon;sw.classList.add('ic');return;}
+  if(it.id==='r_flor')sw.style.background='radial-gradient(circle at 30% 30%,#e8364a 0 18%,transparent 19%),radial-gradient(circle at 72% 62%,#fff3e0 0 16%,transparent 17%),radial-gradient(circle at 35% 80%,#ff7ab8 0 12%,transparent 13%),#ffb347';
+  else if(it.id==='r_dour')sw.style.background='linear-gradient(135deg,#fff1a8,#ffd25a 45%,#c9961c)';
+  else if(it.id==='r_camp'){sw.style.background='#7a4fd1';sw.classList.add('ic');sw.style.color='#ffd25a';sw.textContent='★';}
+  else if(it.id==='s_regata')sw.style.background='linear-gradient(90deg,#c98d64 0 24%,#f6f3ec 24% 76%,#c98d64 76%)';
+  else sw.style.background=hx(it.color);}
+var SHOPT='cam';
+function openShop(){rd2d();adopt2d();applyWear();const g=$('shopGrid');g.innerHTML='';$('coinS').textContent='Moedas: '+save.coins;
+  for(const b of document.querySelectorAll('#shopTabs button'))b.classList.toggle('on',b.dataset.k===SHOPT);
+  for(const it of SHOP){const cat=it.hero?'cam':it.kind==='bike'?'bike':'extra';if(cat!==SHOPT)continue;
+    if(it.hero&&it.hero!==HK)continue;if(it.xmas&&!owned(it.id)&&!natalOn())continue;const c=document.createElement('div');c.className='shc';
+    const sw=document.createElement('div');sw.className='sw';swatch(sw,it);
+    const nm=document.createElement('b');nm.textContent=it.name;const ds=document.createElement('span');
+    ds.textContent=owned(it.id)&&!save.own[it.id]&&own2d(it.id)?'Comprada no Clássico (2D)':(it.desc||'');
     const bt=document.createElement('button');bt.className='tog';
     if(!owned(it.id)&&it.xmas){bt.textContent='Termine a fase de Natal';bt.disabled=true;}
-    else if(!owned(it.id)){bt.textContent='Comprar · '+it.price;bt.disabled=save.coins<it.price;bt.onclick=()=>{if(save.coins<it.price)return;save.coins-=it.price;save.own[it.id]=1;medal('shop');if(it.hero)save.wear[it.hero]=it.id;else save.wear[it.id==='capacete'?'helmet':it.id]=true;persist();applyWear();sfx.coin();openShop();};}
+    else if(!owned(it.id)&&it.ex){bt.textContent=it.ex;bt.disabled=true;}
+    else if(!owned(it.id)){bt.textContent='Comprar · '+it.price;bt.disabled=save.coins<it.price;bt.onclick=()=>{if(save.coins<it.price)return;save.coins-=it.price;save.own[it.id]=1;medal('shop');if(it.hero)save.wear[it.hero]=it.id;else if(it.kind==='bike')save.wear.bike=it.id;else save.wear[it.id==='capacete'?'helmet':it.id]=true;persist();applyWear();sfx.coin();openShop();};}
     else if(it.hero){const on=save.wear[it.hero]===it.id;bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{save.wear[it.hero]=it.id;persist();applyWear();openShop();};}
+    else if(it.kind==='bike'){const on=bikeId()===it.id;bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{save.wear.bike=it.id;persist();applyWear();openShop();};}
     else if(it.id==='coracao'){bt.textContent='Comprado';bt.classList.add('on');}
     else{const k=it.id==='capacete'?'helmet':it.id;const on=!!save.wear[k];bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{save.wear[k]=!save.wear[k];persist();applyWear();openShop();};}
     c.append(sw,nm,ds,bt);g.appendChild(c);}
   setScreen('shopS');}
+for(const b of document.querySelectorAll('#shopTabs button'))b.onclick=()=>{SHOPT=b.dataset.k;openShop();};
+addEventListener('storage',e=>{if(e.key!=='cipo-dourado')return;rd2d();try{applyWear();}catch(er){}if($('shopS').style.display==='flex')openShop();});
+adopt2d();setTimeout(()=>{try{applyWear();}catch(e){}},0);
 const MEDALS=[
   ['entrega','Entregador','Fazer uma entrega da MaxBike'],['entrega10','Entregador de ouro','Fazer 10 entregas da MaxBike'],
   ['top1','Número 1','Ficar em 1º lugar num ranking online'],
