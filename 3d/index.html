@@ -59,6 +59,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:n
 .bubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#ffd23f;border-bottom:0}
 #toast{position:absolute;left:50%;top:calc(var(--st) + 62px);transform:translateX(-50%);background:rgba(8,28,58,.82);color:#fff;font-weight:800;font-size:15px;padding:9px 14px;border-radius:14px;max-width:min(560px,70%);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
 #toast.show{opacity:1}
+#trk{position:absolute;left:50%;top:calc(var(--st) + 108px);transform:translateX(-50%) scale(.85);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:6;white-space:nowrap}
+#trk.show{opacity:1;transform:translateX(-50%) scale(1)}
+#trk b{display:block;font-size:26px;font-weight:900;color:#ffd25a;text-shadow:0 2px 0 #7a3b00,0 0 12px rgba(0,0,0,.45);-webkit-text-stroke:1px #7a3b00}
+#trk i{display:block;font-style:normal;font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);margin-top:2px}
+#trk.bad b{color:#ff8a7a;-webkit-text-stroke:1px #6a0f08}
 .screen{position:absolute;inset:0;display:none;flex-direction:row;align-items:center;justify-content:space-around;gap:16px;padding:calc(var(--st) + 14px) calc(var(--sr) + 20px) calc(var(--sb) + 14px) calc(var(--sl) + 20px);color:#fff;text-align:center;background:linear-gradient(to right,rgba(10,40,90,.78),rgba(10,40,90,.15) 50%,rgba(10,40,90,.78))}
 .screen.dim{flex-direction:column;justify-content:center;gap:10px;background:rgba(8,24,50,.74)}
 .screen.cut{flex-direction:column;justify-content:space-between;align-items:flex-end;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 16%,transparent 84%,rgba(0,0,0,.45))}
@@ -325,7 +330,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <div class="bubble" id="bubR"></div>
 <div class="bubble" id="bubS"></div>
 <div class="bubble" id="bubN"></div>
-<div id="toast"></div>
+<div id="toast"></div><div id="trk"></div>
 <div id="fade"></div>
 
 <div class="screen mnu" id="menu"><div class="vtag" id="vtag"></div><div class="card menu tabbed">
@@ -570,7 +575,7 @@ window.MBCard={W:W,H:H,draw:draw,
 </script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21u';
+var APPV='3d-2026.12.21v';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -1713,7 +1718,7 @@ const RACEPATH=(()=>{const c=[[30,51],[30,-51],[-30,-51],[-30,51]],pts=[];for(le
 const RN=RACEPATH.length,LAPS=2;
 const heroBike=bikeModel(0xff4b3e);heroBike.scale.setScalar(1.15);heroBike.visible=false;scene.add(heroBike);
 function arrowTex(){const [c,x]=cv(128,128);x.fillStyle='#ffd25a';x.fillRect(0,0,128,128);x.fillStyle='#ff4b3e';for(let i=0;i<2;i++){x.beginPath();x.moveTo(24,70-i*44+40);x.lineTo(64,30-i*44+40);x.lineTo(104,70-i*44+40);x.lineTo(104,90-i*44+40);x.lineTo(64,50-i*44+40);x.lineTo(24,90-i*44+40);x.fill();}return tex(c);}
-newLevel({story:()=>[['C','Corrida é comigo, menino. Não chora quando eu passar.'],['H','Dona Cida, com todo respeito, a senhora tem oitenta anos.'],['C','E sessenta de pedal. Tonhão, conta pra ele.'],['T','É verdade. Ela já me passou na subida da Leopoldino.']],name:'Corrida MaxBike',race:true,par:85,ckR:3,tip:'Corrida de 2 voltas! Use o joystick para virar, Pular para pular e Turbo para acelerar.',
+newLevel({story:()=>[['C','Corrida é comigo, menino. Não chora quando eu passar.'],['H','Dona Cida, com todo respeito, a senhora tem oitenta anos.'],['C','E sessenta de pedal. Tonhão, conta pra ele.'],['T','É verdade. Ela já me passou na subida da Leopoldino.']],name:'Corrida MaxBike',race:true,par:85,ckR:3,tip:'Corrida de 2 voltas! Use o joystick para virar, Pular para pular e Turbo para acelerar. Nas rampas, dê mortal e giro no ar!',
   env:{top:0x4a7fd0,hor:0xf6c89f,near:45,far:150,hs:0xffe6cc,hg:0x6b5a48,hi:1.35,sc:0xffc98a,si:2.3},
   cks:[[30,6,0,Math.PI]],goal:{x:30,y:0,z:0,hw:0},
   build(L){LVL_BUILD=L;
@@ -2330,11 +2335,9 @@ function cityStep(dt){
   P.v+=(top-P.v)*Math.min(1,dt*(brake&&P.v>0.6?3.2:top>P.v?1.3:1.6));
   const ox=P.x,oz=P.z;P.x+=Math.sin(P.rot)*P.v*dt+P.kx*dt;P.z+=Math.cos(P.rot)*P.v*dt+P.kz*dt;const kd=Math.pow(0.02,dt);P.kx*=kd;P.kz*=kd;
   pushOut();const moved=Math.hypot(P.x-ox,P.z-oz),exp=Math.abs(P.v)*dt;if(exp>0.05&&moved<exp*0.5)P.v*=Math.pow(0.05,dt);
-  if(inp.jump){P.jbuf=0.2;inp.jump=false;}P.jbuf-=dt;
-  if(P.jbuf>0&&P.onG){P.vy=7.5;P.onG=false;P.jbuf=0;sfx.jump();}
-  const g=groundAt(P.x,P.z,P.y);if(!P.onG){P.vy-=GRAV*dt;P.y+=P.vy*dt;if(P.y<=g){P.y=g;P.vy=0;P.onG=true;}}else P.y=g;
+  trkAir(dt);
   if(P.inv>0)P.inv-=dt;P.speed=Math.abs(P.v);
-  if(inp.act){inp.act=false;cityAction();}}
+  if(inp.act&&!trkAct()){inp.act=false;cityAction();}}
 function openCity(){MODE=null;start(CITY.id);}
 function raceIdx(x,z){let b=0,bd=1e9;for(let i=0;i<RN;i++){const d=Math.hypot(RACEPATH[i][0]-x,RACEPATH[i][1]-z);if(d<bd){bd=d;b=i;}}return b;}
 function advance(o,x,z){for(let s=1;s<=3;s++){const j=(o.idx+s)%RN;if(Math.hypot(RACEPATH[j][0]-x,RACEPATH[j][1]-z)<6.5){o.prog+=s;o.idx=j;return;}}}
@@ -2362,14 +2365,12 @@ function raceStep(dt){const L=LVL;
   if(go){P.rot-=(Math.abs(jx)>0.12?jx:0)*2.4*dt*(0.6+0.4*Math.min(1,P.v/8));
     let top=jy<-0.4?3:13.2*spdMul();if(P.boost>0){P.boost-=dt;top=20;}
     P.v+=(top-P.v)*Math.min(1,dt*(top>P.v?1.1:2.5));
-    if(inp.act){inp.act=false;if(P.turbo>0&&P.boost<=0){P.turbo--;P.boost=1.6;P.v=Math.max(P.v,16);sfx.jump();toast('Turbo!',0.8);}else if(P.turbo<=0)toast('Acabou o turbo',1);}
+    if(inp.act&&!trkAct()){inp.act=false;if(P.turbo>0&&P.boost<=0){P.turbo--;P.boost=1.6;P.v=Math.max(P.v,16);sfx.jump();toast('Turbo!',0.8);}else if(P.turbo<=0)toast('Acabou o turbo',1);}
     for(const [x,z] of L.pads)if(Math.abs(P.x-x)<1.6&&Math.abs(P.z-z)<1.9&&P.boost<0.6){P.boost=1.0;P.v=Math.max(P.v,17);}
   }else{P.v*=Math.pow(0.2,dt);inp.act=false;}
   const ox=P.x,oz=P.z;P.x+=Math.sin(P.rot)*P.v*dt+P.kx*dt;P.z+=Math.cos(P.rot)*P.v*dt+P.kz*dt;const kd=Math.pow(0.02,dt);P.kx*=kd;P.kz*=kd;
   pushOut();const moved=Math.hypot(P.x-ox,P.z-oz),exp=P.v*dt;if(exp>0.05&&moved<exp*0.5){P.v*=Math.pow(0.05,dt);}
-  if(inp.jump){P.jbuf=0.2;inp.jump=false;}P.jbuf-=dt;
-  if(P.jbuf>0&&P.onG){P.vy=7.5;P.onG=false;P.jbuf=0;sfx.jump();}
-  const g=groundAt(P.x,P.z,P.y);if(!P.onG){P.vy-=GRAV*dt;P.y+=P.vy*dt;if(P.y<=g){P.y=g;P.vy=0;P.onG=true;}}else P.y=g;
+  trkAir(dt);
   if(P.inv>0)P.inv-=dt;P.speed=P.v;
   if(go)advance({get idx(){return P.ridx;},set idx(v){P.ridx=v;},get prog(){return P.prog;},set prog(v){P.prog=v;}},P.x,P.z);
   if(go&&P.prog>=LAPS*RN){P.raceDone=true;if(MODE&&MODE.type==='live'){liveFinish();return;}const pl=racePlace();if(pl===1)win();else raceLose(pl);}
@@ -2380,6 +2381,89 @@ function raceLose(pl){state='win';clearOnl();hideBubbles();const gain=5;save.coi
   $('nextB').style.display='none';$('botB').style.display='none';winCam.pos.set(P.x+Math.sin(P.rot)*5,2.2,P.z+Math.cos(P.rot)*5);winCam.look.set(P.x,1,P.z);updCamera(0,true);setScreen('winS');say(HK,'Na próxima eu ganho!',3);updBest();}
 
 function nextOf(i){const k=ORDER.indexOf(i);return ORDER[k+1];}
+/* ===== Manobras no ar (de bike): rampas, mortal e giro ===== */
+const TRKD={flip:{d:0.52,p:100,c:2,n:'Mortal'},spin:{d:0.42,p:50,c:1,n:'Giro'}},TRK_CAP=20;
+const TRK={cur:null,q:null,combo:[],ramp:null,crashT:0,lab:'',jl:'',run:0,runC:0,best:0,posed:false,hudT:0,ck:0,tipT:0};
+const TRK_OUCH=['Ai! Caí torto!','Opa, aterrissei mal!','Essa doeu!','Faltou girar!'];
+function trkReset(){TRK.cur=null;TRK.q=null;TRK.combo=[];TRK.ramp=null;TRK.crashT=0;TRK.run=0;TRK.runC=0;TRK.best=0;const e=document.getElementById('trk');if(e)e.classList.remove('show');TRK.hudT=0;}
+/* rampa: cunha de madeira com flechas; (x,z) é a ponta baixa, ang é a direção de subida (igual a P.rot) */
+let TRK_TEX=null;
+function trkRamp(L,x,z,ang,o){o=o||{};const len=o.len||4.2,w=o.w||3.2,h=o.h||1.15,hw=w/2;
+  const P6=[[-hw,0,0],[hw,0,0],[hw,h,len],[-hw,h,len],[-hw,0,len],[hw,0,len]];
+  const tri=[[0,1,2,0,2,3],[4,3,2,4,2,5],[0,3,4],[1,5,2],[0,4,5,0,5,1]];
+  const pos=[],uv=[];const UVS={0:[0,0],1:[1,0],2:[1,1],3:[0,1]};
+  const cx=0,cy=h/3,cz=len*2/3;
+  tri.forEach((f,fi)=>{for(let t=0;t<f.length;t+=3){let a=f[t],b=f[t+1],c=f[t+2];const A=P6[a],B=P6[b],C=P6[c];
+    const ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],vx=C[0]-A[0],vy=C[1]-A[1],vz=C[2]-A[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    if(nx*((A[0]+B[0]+C[0])/3-cx)+ny*((A[1]+B[1]+C[1])/3-cy)+nz*((A[2]+B[2]+C[2])/3-cz)<0){const k=b;b=c;c=k;}
+    for(const i of [a,b,c]){pos.push(...P6[i]);uv.push(...(fi===0?UVS[i]:[0.02,0.02]));}}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+  g.addGroup(0,6,0);g.addGroup(6,pos.length/3-6,1);
+  if(!TRK_TEX){TRK_TEX=arrowTex();}
+  const m=new T.Mesh(g,[MT({map:TRK_TEX}),M(0x8d5a2b)]);m.position.set(x,0.01,z);m.rotation.y=ang;m.castShadow=true;m.receiveShadow=true;scene.add(m);
+  (L.ramps||(L.ramps=[])).push({x,z,ang,s:Math.sin(ang),c:Math.cos(ang),len,w,h});}
+function trkRampAt(x,z){const rs=LVL.ramps;if(!rs)return null;for(const r of rs){const dx=x-r.x,dz=z-r.z,u=dx*r.s+dz*r.c,l=dx*r.c-dz*r.s;if(u>=0&&u<=r.len&&Math.abs(l)<=r.w/2)return {r,u,h:r.h*u/r.len};}return null;}
+/* quanto tempo falta para tocar o chão */
+function trkTLand(){const h=Math.max(0,P.y-groundAt(P.x,P.z,P.y));return (P.vy+Math.sqrt(Math.max(0,P.vy*P.vy+2*GRAV*h)))/GRAV;}
+function trkCan(k){if(!(LVL.race||LVL.city)||state!=='play'||P.onG||TRK.crashT>0)return false;
+  if(TRK.cur)return !TRK.q&&TRK.cur.t/TRKD[TRK.cur.k].d>=0.45;
+  return trkTLand()>=TRKD[k].d*0.75+0.04;}
+function trkTry(k){if(!trkCan(k))return false;if(TRK.cur)TRK.q=k;else{TRK.cur={k,t:0};tone(520,0.12,'triangle',0.07,880);}return true;}
+function trkAct(){if(trkTry('spin')){inp.act=false;return true;}return false;}
+function trkHud(a,b,bad){const e=document.getElementById('trk');if(!e)return;e.innerHTML='';const x=document.createElement('b');x.textContent=a;e.appendChild(x);if(b){const y=document.createElement('i');y.textContent=b;e.appendChild(y);}e.classList.toggle('bad',!!bad);e.classList.add('show');TRK.hudT=bad?1.6:1.9;}
+function trkLand(){
+  if(TRK.cur){const pr=TRK.cur.t/TRKD[TRK.cur.k].d;if(pr>=0.75){TRK.combo.push(TRK.cur.k);TRK.cur=null;}
+    else{/* caiu mal: perde a manobra e a velocidade */TRK.cur=null;TRK.q=null;TRK.combo=[];TRK.crashT=0.9;P.v*=0.2;P.speed=Math.abs(P.v);P.vy=3;P.onG=false;
+      sfx.hurt();say(HK,TRK_OUCH[TRK.ck++%TRK_OUCH.length],1.6);trkHud('Caiu mal!','Perdeu a manobra e a velocidade',true);return;}}
+  TRK.q=null;if(!TRK.combo.length)return;
+  const n=TRK.combo.length;let p=0,c=0;for(const k of TRK.combo){p+=TRKD[k].p;c+=TRKD[k].c;}p*=n;
+  c=Math.max(0,Math.min(c,TRK_CAP-TRK.runC));TRK.run+=p;TRK.runC+=c;if(p>TRK.best)TRK.best=p;
+  const st=save.trk||(save.trk={best:0,n:0});st.n=(st.n||0)+n;const rec=p>(st.best||0);if(rec)st.best=p;
+  if(c){save.coins=(save.coins||0)+c;save.stat.earned=(save.stat.earned||0)+c;}persist();
+  const nm=TRK.combo.map(k=>TRKD[k].n).join(' + ');TRK.combo=[];
+  trkHud(nm+(n>1?' ×'+n:'')+'  +'+p,(c?'+'+c+(c>1?' moedas':' moeda')+' · ':'')+(rec&&st.n>n?'Recorde de manobra! · ':'')+'Manobras: '+TRK.run);
+  sfx.coin();if(n>1)say(HK,['Que manobra!','Isso que é pedalar!','Uberaba nunca viu isso!'][TRK.ck++%3],1.6);}
+/* pulo, rampas e manobras (substitui o pulo da bike na corrida e na cidade) */
+function trkAir(dt){
+  if(inp.jump){inp.jump=false;if(!trkTry('flip'))P.jbuf=0.2;}P.jbuf-=dt;
+  if(P.jbuf>0&&P.onG){P.vy=7.5;P.onG=false;P.jbuf=0;sfx.jump();}
+  let g=groundAt(P.x,P.z,P.y);
+  if(LVL.ramps&&!P.onG&&P.vy<=0){const ra=trkRampAt(P.x,P.z);/* caiu em cima da rampa: continua subindo por ela */
+    if(ra&&P.v>0.5&&Math.cos(P.rot-ra.r.ang)>0.5&&P.y>=ra.h-0.35&&ra.h>g){g=ra.h;TRK.ramp=ra.r;}}
+  if(LVL.ramps&&P.onG){const ra=trkRampAt(P.x,P.z);
+    if(ra&&P.v>0.5&&Math.cos(P.rot-ra.r.ang)>0.5&&(TRK.ramp===ra.r||ra.h<=P.y+0.45)){TRK.ramp=ra.r;if(ra.h>g)g=ra.h;}
+    else if(TRK.ramp){const r=TRK.ramp;TRK.ramp=null;const u=(P.x-r.x)*r.s+(P.z-r.z)*r.c;
+      if(u>=r.len-0.05&&P.y>g+0.3){P.onG=false;P.vy=Math.min(12.5,3+Math.max(0,P.v)*0.62);sfx.jump();
+        if(!(save.trk&&save.trk.n>=3)&&TRK.tipT<=0){TRK.tipT=8;toast('No ar: toque em Mortal ou Giro!',2.4);}}
+      else if(P.y>g+0.05){P.onG=false;P.vy=0;}}}
+  if(!P.onG){P.vy-=GRAV*dt;P.y+=P.vy*dt;if(P.y<=g){P.y=g;P.vy=0;P.onG=true;trkLand();}}else P.y=g;
+  if(TRK.cur){TRK.cur.t+=dt;if(TRK.cur.t>=TRKD[TRK.cur.k].d){TRK.combo.push(TRK.cur.k);TRK.cur=null;if(TRK.q){TRK.cur={k:TRK.q,t:0};TRK.q=null;tone(520,0.12,'triangle',0.07,880);}}}}
+/* rotação do Renato e da bike no ar, nomes dos botões e o letreiro */
+const _tq=new T.Quaternion(),_tq2=new T.Quaternion(),_tax=new T.Vector3(),_tc=new T.Vector3(),_tv=new T.Vector3();
+function trkPose(dt,riding){
+  if(TRK.crashT>0)TRK.crashT-=dt;if(TRK.tipT>0)TRK.tipT-=dt;
+  if(TRK.hudT>0){TRK.hudT-=dt;if(TRK.hudT<=0){const e=document.getElementById('trk');if(e)e.classList.remove('show');}}
+  const bike=(LVL.race||LVL.city)&&state==='play';
+  const lab=bike&&trkCan('spin')?'Giro':'',jl=bike&&trkCan('flip')?'Mortal':'Pular';TRK.lab=lab;
+  if(jl!==TRK.jl){TRK.jl=jl;const sp=document.querySelector('#bJump span');if(sp)sp.textContent=jl;}
+  if(typeof ACTICON==='object'&&!ACTICON.Giro)ACTICON.Giro='<path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7"/><path d="M20 3.5v4.6h-4.6"/>';
+  let flip=0,spin=0,wob=0;
+  if(riding&&TRK.cur){const pr=Math.min(1,TRK.cur.t/TRKD[TRK.cur.k].d),e=pr*pr*(3-2*pr);if(TRK.cur.k==='flip')flip=e*Math.PI*2;else spin=e*Math.PI*2;}
+  if(riding&&TRK.crashT>0)wob=Math.sin(TRK.crashT*22)*0.3*TRK.crashT;
+  if(!flip&&!spin&&!wob){if(TRK.posed){TRK.posed=false;HERO.g.rotation.x=0;heroBike.rotation.x=0;}return;}
+  TRK.posed=true;HERO.g.rotation.x=0;heroBike.rotation.x=0;
+  _tc.set(P.x,P.y+0.75,P.z);_tq.setFromAxisAngle(_tax.set(Math.cos(P.rot),0,-Math.sin(P.rot)),-flip);
+  _tq2.setFromAxisAngle(_tax.set(0,1,0),spin);_tq.premultiply(_tq2);
+  if(wob){_tq2.setFromAxisAngle(_tax.set(Math.sin(P.rot),0,Math.cos(P.rot)),wob);_tq.premultiply(_tq2);}
+  for(const o of [HERO.g,heroBike]){_tv.copy(o.position).sub(_tc).applyQuaternion(_tq).add(_tc);o.position.copy(_tv);o.quaternion.premultiply(_tq);}}
+/* rampas na corrida e na cidade (fora da linha dos rivais) */
+(()=>{const RACE=LV.find(l=>l.race),add=(L,list)=>{if(!L)return;const b=L.build;L.build=function(LL){b.call(this,LL);for(const r of list)trkRamp(LL,r[0],r[1],r[2]);};};
+  add(RACE,[[33.2,-6,Math.PI],[14,-48.2,-Math.PI/2],[-27.2,-10,0],[-14,53.8,Math.PI/2]]);
+  add(CITY,[[2.5,20,Math.PI],[-42.5,-10,0],[30,-42.5,-Math.PI/2],[82.5,30,Math.PI],[-24,2.5,Math.PI/2]]);})();
+/* placar das manobras no fim da corrida */
+{const w0=win,l0=raceLose;
+  win=function(){w0.apply(this,arguments);if(LVL.race&&TRK.run>0&&state==='win')$('winT').textContent+=' Manobras: '+TRK.run+' pontos'+(TRK.runC?' (+'+TRK.runC+(TRK.runC>1?' moedas)':' moeda)'):'')+'.';};
+  raceLose=function(){l0.apply(this,arguments);if(TRK.run>0)$('winT').textContent+=' Manobras: '+TRK.run+' pontos'+(TRK.runC?' (+'+TRK.runC+(TRK.runC>1?' moedas)':' moeda)'):'')+'.';};}
 
 
 
@@ -2739,6 +2823,7 @@ function updHUD(dt){
   let lab=LVL.race?'Turbo':'Ação',hot=LVL.race&&P.turbo>0&&P.boost<=0;if(LVL.race&&!ACTICON.Turbo)ACTICON.Turbo='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
   if(LVL.city){const n=cityNear();if(n){lab=n.kind==='shop'?(cityDel?'Ação':'Entrega'):'Entrar';hot=n.kind==='portal'?unlocked(n.p.lv):!cityDel;}}
   else if(LVL.race){}else if(pzNear()){lab=pzLabel(pzNear());hot=true;}else if(budNearPlate()){lab='Fica aqui';hot=true;}else if(budCanCall()){lab='Vem comigo';hot=true;}else if(nearestStump(3.8)){lab='Apagar';hot=true;}else if(nearSergio()){lab='Falar';hot=true;}
+  if(TRK.lab){lab=TRK.lab;hot=true;}
   if(lab+hot!==actLabel){actLabel=lab+hot;$('actTxt').textContent=lab;$('actIco').innerHTML=ACTICON[lab];actEl.classList.toggle('hot',hot);}
   /* bússola */
   $('comp').style.visibility=LVL.isBoss||LVL.race||(LVL.city&&!cityDel)?'hidden':'visible';$('bossbar').style.display=LVL.isBoss?'flex':'none';
@@ -2787,7 +2872,7 @@ function resetLevel(){
   P.y=groundAt(st[0],st[1],(st[2]||0)+0.5);respawnT=0;$('fade').style.opacity=0;
   for(const p of parts){p.got=false;p.g.visible=true;p.halo.visible=true;p.beam.visible=true;}
   for(const s of stumps){s.out=false;s.burn=1;s.fire.visible=true;s.smoke.material.opacity=0;s.c.top=s.y+0.72;}
-  for(const m of LVL.movers)upMover(m,clock,true);if(LVL.reset)LVL.reset(LVL);pzReset(LVL);budReset();P.hint=false;P.push=0;
+  for(const m of LVL.movers)upMover(m,clock,true);if(LVL.reset)LVL.reset(LVL);trkReset();pzReset(LVL);budReset();P.hint=false;P.push=0;
   goalRing.visible=false;goldBike.visible=false;tips={t0:clock};sergioMet=false;camYaw=P.rot;camPitch=0.34;idleT=8;
   for(const k in bub){bub[k].t=0;bub[k].el.style.display='none';}
 }
@@ -3039,7 +3124,7 @@ function step(dt){
   goalRing.rotation.z+=dt;goalRing.scale.setScalar(1+Math.sin(clock*4)*0.08);
   if(state==='intro')introStep(dt);else updCamera(dt);
   if(state!=='menu')updHUD(dt);else for(const k in bub){if(bub[k].t>0)bub[k].t-=dt;}
-  realStep(dt,riding);
+  realStep(dt,riding);trkPose(dt,riding);
   musicTick();perfCheck(dt);
 }
 let last=performance.now();
