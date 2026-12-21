@@ -88,6 +88,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1626;touch-action:n
 .rkcols.one{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
 .rkr{display:flex;gap:10px;align-items:center;padding:6px 12px;border-radius:12px;background:rgba(14,32,60,.55);font-weight:800;font-size:15px}
 .rkr.me{background:rgba(255,210,90,.28);border:1.5px solid #ffd25a}.rkr i{font-style:normal;width:30px;text-align:right;color:#ffd25a}.rkr b{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#liveS select{height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.7);background:#28385a;color:#fff;font-size:16px;font-weight:800;padding:0 10px;max-width:min(340px,90vw);outline:none}
+#lvPickR{align-items:center;justify-content:center}#lvPickR span{font-weight:800}
 #accS input,#liveS input{height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:800;padding:0 14px;width:180px;outline:none}
 #accS input::placeholder,#liveS input::placeholder{color:#fffa}
 .mdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(820px,100%)}
@@ -413,6 +415,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
   <div class="row" id="lvJoin"><button class="big" id="lvNew">Criar sala</button><input id="lvCode" maxlength="6" placeholder="Código" autocomplete="off" autocapitalize="characters"><button class="big alt" id="lvGo">Entrar</button></div>
   <div class="sub" id="lvCodeBig" style="font-size:22px;letter-spacing:3px"></div>
   <div class="rklist" id="lvList"></div>
+  <div class="row" id="lvPickR" style="display:none"><span id="lvPickT">Fase:</span><select id="lvPick"></select></div>
   <div class="row"><button class="big" id="lvStart">Começar corrida</button><button class="big alt" id="lvTour">Passear na cidade</button><button class="tog" id="lvShare">Chamar amigos</button><button class="tog" id="lvLeave">Sair da sala</button><button class="tog" id="liveBack">Voltar</button></div></div>
 <div id="load">Carregando o MaxBike 3D…</div>
 </div>
@@ -421,7 +424,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21a';
+var APPV='3d-2026.12.21s';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2671,7 +2674,7 @@ function setHero(h){save.hero=h==='s'?'s':'r';persist();HK=save.hero;NK=HK==='r'
   NPC.g.position.set(NPCPOS.x,0.15,NPCPOS.z);NPC.g.rotation.y=Math.PI/2;NPC.g.visible=!!(LVL.npc||LVL.buddy);sergioCup.visible=NPC===sergio;
   $('hR').classList.toggle('on',HK==='r');$('hS').classList.toggle('on',HK==='s');}
 function trailPt(){return [Math.round(P.rt*1000),+P.x.toFixed(1),+P.z.toFixed(1)];}
-function win(){P.trail.push(trailPt());state='win';netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
+function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();return;}P.trail.push(trailPt());state='win';netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
   const G=LVL.goal;P.x=G.x-0.7;P.z=G.z+1.3;P.y=G.y;P.rot=0;P.speed=0;P.spray=0;goldBike.position.set(G.x+1.05,G.y,G.z+1.2);goldBike.rotation.y=Math.PI/2;goldBike.visible=true;goalRing.visible=false;
   winCam.pos.set(G.x+0.2,G.y+1.7,G.z+5.9);winCam.look.set(G.x+0.2,G.y+1.0,G.z+1.2);
   updCamera(0,true);const t=P.time;const rec=save.lv[LVL.id]||{};const best=rec.best&&rec.best<t?rec.best:t;const isRec=!rec.best||t<rec.best;
@@ -2990,7 +2993,7 @@ function rid(){let s='';for(const v of rnd32(4))s+=v.toString(36);return s.slice
 function newCode(){let s='';for(const v of rnd32(6))s+=LV_ALPHA[v%LV_ALPHA.length];return s;}
 function liveName(){if(save.acct)return save.acct.name;if(!save.lname){save.lname='Ciclista '+(10+Math.floor(Math.random()*90));persist();}return save.lname;}
 function liveJoin(code){liveLeave(true);if(!window.WebSocket){liveErr('Seu navegador não abre a corrida ao vivo.');return;}
-  LIVE={code,cid:rid(),j:Date.now(),ws:null,ref:1,topic:'realtime:mb3drace-'+code,ok:false,everOk:false,pres:{},pl:{},st:'lobby',n:0,hb:null,retry:0,err:'',myFin:null,who:[],sendT:0};
+  LIVE={code,cid:rid(),j:Date.now(),ws:null,ref:1,topic:'realtime:mb3dsala-'+code,sel:null,lv:null,ok:false,everOk:false,pres:{},pl:{},st:'lobby',n:0,hb:null,retry:0,err:'',myFin:null,who:[],sendT:0};
   liveConnect();liveUI();}
 let liveErrTx='';function liveErr(t){liveErrTx=t;liveUI();}
 function liveConnect(){const L=LIVE;if(!L)return;let ws;try{ws=new WebSocket(SB.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SBK)+'&vsn=1.0.0');}catch(e){L.err=OFFLIVE;liveUI();return;}
@@ -3004,11 +3007,11 @@ function liveConnect(){const L=LIVE;if(!L)return;let ws;try{ws=new WebSocket(SB.
   ws.onerror=()=>{};}
 function liveSend(o){const L=LIVE;if(!L||!L.ws||L.ws.readyState!==1)return false;if(o.topic===L.topic)o.join_ref='1';if(o.ref==null)o.ref=String(L.ref++);try{L.ws.send(JSON.stringify(o));return true;}catch(e){return false;}}
 function liveCast(p){const L=LIVE;if(!L||!L.ok)return;p.c=L.cid;if(JSON.stringify(p).length>300)return;liveSend({topic:L.topic,event:'broadcast',payload:{type:'broadcast',event:'m',payload:p},ref:null});}
-function liveTrack(){const L=LIVE;if(!L||!L.ok)return;liveSend({topic:L.topic,event:'presence',payload:{type:'presence',event:'track',payload:{nm:liveName().slice(0,16),h:HK,st:L.st,j:L.j,n:L.n,ft:L.myFin,m:L.m||'race'}}});}
+function liveTrack(){const L=LIVE;if(!L||!L.ok)return;liveSend({topic:L.topic,event:'presence',payload:{type:'presence',event:'track',payload:{nm:liveName().slice(0,16),h:HK,st:L.st,j:L.j,n:L.n,ft:L.myFin,m:L.m||'race',lv:L.m==='lv'?L.lv:null,sel:liveSel()}}});}
 function presMerge(o){const L=LIVE;if(!o||typeof o!=='object')return;let k=0;
   for(const key of Object.keys(o)){if(++k>12)break;const ms=o[key]&&Array.isArray(o[key].metas)?o[key].metas:[],m=ms[ms.length-1];if(!m||key.length>24)continue;
     const nm=String(m.nm||'').slice(0,16).trim();if(!nm)continue;
-    L.pres[key]={nm,h:m.h==='s'?'s':'r',st:['lobby','race','fin'].includes(m.st)?m.st:'lobby',j:okN(m.j,0,9e15)?m.j:9e15,n:okN(m.n,0,1e9)?m.n:0,ft:okN(m.ft,1000,6e5)?m.ft:null,m:m.m==='city'?'city':'race',ref:typeof m.phx_ref==='string'?m.phx_ref:''};
+    L.pres[key]={nm,h:m.h==='s'?'s':'r',st:['lobby','race','fin'].includes(m.st)?m.st:'lobby',j:okN(m.j,0,9e15)?m.j:9e15,n:okN(m.n,0,1e9)?m.n:0,ft:okN(m.ft,1000,6e5)?m.ft:null,m:m.m==='city'?'city':m.m==='lv'&&liveOkLv(m.lv)?'lv':'race',lv:liveOkLv(m.lv)?m.lv:null,sel:m.sel===8||liveOkLv(m.sel)?m.sel:null,ref:typeof m.phx_ref==='string'?m.phx_ref:''};
     if(L.pres[key].ft!=null&&L.pres[key].n===L.n&&key!==L.cid){const q=L.pl[key]||(L.pl[key]={s:[]});if(q.fin==null)q.fin=L.pres[key].ft;}}}
 function livePlayers(){const L=LIVE;return Object.keys(L.pres).map(k=>Object.assign({k},L.pres[k])).sort((a,b)=>a.j-b.j||(a.k<b.k?-1:1)).slice(0,LIVE_MAX);}
 const liveHost=()=>{const p=livePlayers();return p.length?p[0].k:null;};
@@ -3022,17 +3025,26 @@ function liveOn(m){const L=LIVE;if(!m||typeof m!=='object'||m.topic!==L.topic)re
   if(m.event==='broadcast'&&m.payload&&m.payload.event==='m')liveMsgIn(m.payload.payload);}
 function liveCheckFull(){const L=LIVE;if(L.ok&&L.pres[L.cid]&&!livePlayers().some(p=>p.k===L.cid)){liveLeave(true);liveErr('Essa sala já está cheia ('+LIVE_MAX+' pessoas).');}}
 function liveMsgIn(p){const L=LIVE;if(!p||typeof p!=='object')return;const c=typeof p.c==='string'?p.c:null;if(!c||c===L.cid||c.length>24||!L.pres[c])return;
-  if(p.k==='p'){if(L.st!=='race'&&L.st!=='fin')return;if(p.n!==L.n||!okN(p.x,-200,200)||!okN(p.z,-200,200)||!okN(p.r,-1e4,1e4)||!okN(p.v,0,40)||!okN(p.pr,0,1e4))return;
-    const q=L.pl[c]||(L.pl[c]={s:[]});q.s.push({at:performance.now(),x:p.x,z:p.z,r:p.r,v:p.v,pr:p.pr});if(q.s.length>8)q.s.shift();q.gone=false;return;}
+  if(p.k==='p'){if(L.st!=='race'&&L.st!=='fin')return;if(p.n!==L.n||!okN(p.x,-400,400)||!okN(p.z,-400,400)||!okN(p.r,-1e4,1e4)||!okN(p.v,0,40)||!okN(p.pr,0,1e4)||!okN(p.y,-80,300))return;
+    const q=L.pl[c]||(L.pl[c]={s:[]});q.s.push({at:performance.now(),x:p.x,y:p.y,z:p.z,r:p.r,v:p.v,pr:p.pr,w:p.w?1:0});if(q.s.length>8)q.s.shift();q.gone=false;return;}
   if(p.k==='fin'){if(p.n!==L.n||!okN(p.ms,1000,6e5))return;const q=L.pl[c]||(L.pl[c]={s:[]});q.fin=Math.round(p.ms);liveUI();return;}
-  if(p.k==='go'){if(c!==liveHost()||!okN(p.n,1,1e9)||p.n<=L.n)return;liveGo(p.n,p.m==='city'?'city':'race');}}
-function liveStart(m){m=m==='city'?'city':'race';const L=LIVE;if(!L||!L.ok)return;
-  if(liveHost()!==L.cid){const h=L.pres[liveHost()];if(m==='city'&&h&&h.st==='race'&&h.m==='city'&&h.n>0){liveGo(h.n,'city');}return;}
-  if(m==='race'&&livePlayers().length<2){liveErr('Espere mais alguém entrar na sala.');return;}
-  const n=Math.max(L.n,...livePlayers().map(p=>p.n||0))+1;liveCast({k:'go',n,m});setTimeout(()=>{if(LIVE===L&&L.n===n)liveCast({k:'go',n,m});},700);liveGo(n,m);}
-function liveGo(n,m){const L=LIVE;m=m==='city'?'city':'race';L.m=m;L.n=n;L.st='race';L.myFin=null;L.who=livePlayers().map(p=>({k:p.k,nm:p.nm,h:p.h}));for(const k in L.pl){L.pl[k].fin=null;L.pl[k].s=[];}
-  liveTrack();liveErrTx='';MODE={type:'live',m};start(m==='city'?CITY.id:8,true);toast(m==='city'?'Passeio na cidade com a sala '+L.code+'. Pedalem juntos!':'Corrida ao vivo! Sala '+L.code,2.6);}
-function liveFinish(){const L=LIVE;const ms=Math.max(1000,Math.round((P.time-3.6)*1000));state='win';hideBubbles();winCam.pos.set(P.x-Math.sin(P.rot)*6,4.2,P.z-Math.cos(P.rot)*6);winCam.look.set(P.x,1.2,P.z);
+  if(p.k==='go'){if(c!==liveHost()||!okN(p.n,1,1e9)||p.n<=L.n)return;if(p.m==='lv'&&!liveOkLv(p.lv))return;liveGo(p.n,p.m,p.lv);}
+  if(p.k==='sel'){if(c!==liveHost())return;if(L.pres[c])L.pres[c].sel=p.lv===8||liveOkLv(p.lv)?p.lv:null;liveUI();}}
+function liveStart(m){const L=LIVE;if(!L||!L.ok)return;
+  if(liveHost()!==L.cid){const h=L.pres[liveHost()];if(m!=='race'&&h&&h.st==='race'&&(h.m==='city'||h.m==='lv')&&h.n>0&&h.n>L.n){liveGo(h.n,h.m,h.lv);}return;}
+  let lv=null;if(m==='race'){const sl=liveSel();if(sl!=null&&sl!==8){m='lv';lv=sl;}}else m='city';
+  if(m!=='city'&&livePlayers().length<2){liveErr('Espere mais alguém entrar na sala.');return;}
+  const n=Math.max(L.n,...livePlayers().map(p=>p.n||0))+1;liveCast({k:'go',n,m,lv});setTimeout(()=>{if(LIVE===L&&L.n===n)liveCast({k:'go',n,m,lv});},700);liveGo(n,m,lv);}
+function liveOkLv(i){return Number.isInteger(i)&&i!==8&&!!LV[i]&&!LV[i].city&&!LV[i].race&&ORDER.includes(i);}
+function liveOpts(){const o=[];if(unlocked(8))o.push(8);for(const i of ORDER)if(i!==8&&liveOkLv(i)&&unlocked(i))o.push(i);if(!o.length)o.push(ORDER[0]);return o;}
+function liveLvName(i){return i===8?'Corrida MaxBike':LV[i]?LV[i].name:'';}
+function liveSel(){const L=LIVE;if(!L)return null;const o=liveOpts();if(L.sel==null||!o.includes(L.sel))L.sel=o[0];return L.sel;}
+function liveGo(n,m,lv){const L=LIVE;m=m==='city'?'city':m==='lv'&&liveOkLv(lv)?'lv':'race';L.m=m;L.lv=m==='lv'?lv:null;L.n=n;L.st='race';L.myFin=null;L.who=livePlayers().map(p=>({k:p.k,nm:p.nm,h:p.h}));for(const k in L.pl){L.pl[k].fin=null;L.pl[k].s=[];}
+  liveTrack();liveErrTx='';MODE={type:'live',m};start(m==='city'?CITY.id:m==='lv'?L.lv:8,true);toast(m==='city'?'Passeio na cidade com a sala '+L.code+'. Pedalem juntos!':m==='lv'?LV[L.lv].name+' ao vivo! Sala '+L.code+'. Quem chegar primeiro ganha.':'Corrida ao vivo! Sala '+L.code,2.6);}
+function liveFinish(){const L=LIVE;const rc=!!LVL.race;const ms=Math.max(1000,Math.round((P.time-(rc?3.6:0))*1000));state='win';hideBubbles();
+  if(rc){winCam.pos.set(P.x-Math.sin(P.rot)*6,4.2,P.z-Math.cos(P.rot)*6);winCam.look.set(P.x,1.2,P.z);}
+  else{const G=LVL.goal;if(!LVL.isBoss){P.x=G.x-0.7;P.z=G.z+1.3;P.y=G.y;P.rot=0;goldBike.position.set(G.x+1.05,G.y,G.z+1.2);goldBike.rotation.y=Math.PI/2;goldBike.visible=true;goalRing.visible=false;}
+    P.speed=0;P.spray=0;winCam.pos.set(P.x+Math.sin(P.rot)*5,P.y+2.2,P.z+Math.cos(P.rot)*5);winCam.look.set(P.x,P.y+1,P.z);updCamera(0,true);}
   if(L){L.myFin=ms;L.st='fin';liveCast({k:'fin',n:L.n,ms});liveTrack();}
   save.coins=(save.coins||0)+8;persist();sfx.win();setScreen('liveS');liveUI();}
 function livePlace(){const L=LIVE;if(!L)return 1;let n=1;for(const k of Object.keys(L.pl)){const q=L.pl[k];if(q.gone)continue;
@@ -3047,15 +3059,16 @@ function ghost(i){if(GHOSTS[i])return GHOSTS[i];const c=GHC[i%GHC.length];
   const cvs=document.createElement('canvas');cvs.width=256;cvs.height=64;const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cvs),depthTest:false,transparent:true}));sp.scale.set(2.6,0.65,1);sp.renderOrder=9;scene.add(sp);
   const g={p,b,sp,cvs,nm:'',x:0,z:0,r:0,v:0,vis(on){p.g.visible=on;b.visible=on;sp.visible=on;},label(t){if(t===g.nm)return;g.nm=t;const x=cvs.getContext('2d');x.clearRect(0,0,256,64);x.fillStyle='rgba(10,25,50,.75)';x.fillRect(8,8,240,48);x.fillStyle='#fff';x.font='bold 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,33);sp.material.map.needsUpdate=true;}};
   g.vis(false);GHOSTS[i]=g;return g;}
-function liveStep(dt){const L=LIVE,on=!!(L&&MODE&&MODE.type==='live'&&(LVL.race||LVL.city)&&(state==='play'||state==='pause'||state==='win'));
+function liveStep(dt){const L=LIVE,on=!!(L&&MODE&&MODE.type==='live'&&(LVL.race||LVL.city||(L.m==='lv'&&LVL.id===L.lv))&&(state==='play'||state==='pause'||state==='win'));const rd=!!(LVL.race||LVL.city);
   let i=0;
   if(on){const now=performance.now();
-    if(state==='play'&&L.st==='race'){L.sendT-=dt;if(L.sendT<=0){L.sendT=0.12;liveCast({k:'p',n:L.n,x:+P.x.toFixed(2),z:+P.z.toFixed(2),r:+P.rot.toFixed(3),v:+P.v.toFixed(2),pr:P.prog});}}
-    const who=L.m==='city'?livePlayers().map(p=>({k:p.k,nm:p.nm})):L.who;
+    if(state==='play'&&L.st==='race'){L.sendT-=dt;if(L.sendT<=0){L.sendT=0.12;liveCast({k:'p',n:L.n,x:+P.x.toFixed(2),y:+Math.max(-80,Math.min(300,P.y||0)).toFixed(2),z:+P.z.toFixed(2),r:+P.rot.toFixed(3),v:+Math.min(40,Math.abs(rd?P.v:P.speed)||0).toFixed(2),pr:rd?P.prog:P.got,w:P.onG?0:1});}}
+    const who=L.m==='race'?L.who:livePlayers().map(p=>({k:p.k,nm:p.nm}));
     for(const w of who){if(w.k===L.cid)continue;const q=L.pl[w.k];if(!q||q.gone||!q.s.length)continue;const g=ghost(i++);const s=q.s[q.s.length-1],age=Math.min(0.5,(now-s.at)/1000);
-      const tx=s.x+Math.sin(s.r)*s.v*age,tz=s.z+Math.cos(s.r)*s.v*age;if(!g.p.g.visible||Math.hypot(tx-g.x,tz-g.z)>15){g.x=tx;g.z=tz;g.r=s.r;}
-      const k=Math.min(1,dt*10);g.x+=(tx-g.x)*k;g.z+=(tz-g.z)*k;g.r+=angDiff(s.r,g.r)*k;g.v=s.v;g.vis(true);g.label(w.nm);
-      g.p.g.position.set(g.x,0.32,g.z);g.p.g.rotation.y=g.r;g.b.position.set(g.x,0,g.z);g.b.rotation.y=g.r;g.sp.position.set(g.x,2.6,g.z);animPerson(g.p,g.v,true,dt,{ride:true});}}
+      const tx=s.x+Math.sin(s.r)*s.v*age,tz=s.z+Math.cos(s.r)*s.v*age,ty=s.y||0;if(!g.p.g.visible||Math.hypot(tx-g.x,tz-g.z)>15){g.x=tx;g.z=tz;g.r=s.r;g.y=ty;}
+      const k=Math.min(1,dt*10);g.x+=(tx-g.x)*k;g.z+=(tz-g.z)*k;g.y=(g.y||0)+(ty-(g.y||0))*Math.min(1,dt*14);g.r+=angDiff(s.r,g.r)*k;g.v=s.v;g.vis(true);g.label(w.nm);
+      if(rd){g.p.g.position.set(g.x,g.y+0.32,g.z);g.b.position.set(g.x,g.y,g.z);g.b.rotation.y=g.r;}else{g.p.g.position.set(g.x,g.y,g.z);g.b.visible=false;}
+      g.p.g.rotation.y=g.r;g.sp.position.set(g.x,g.y+2.6,g.z);animPerson(g.p,g.v,rd?true:!s.w,dt,{ride:rd});}}
   for(;i<GHOSTS.length;i++)GHOSTS[i].vis(false);}
 function liveUI(){const L=LIVE,act=$('liveS').style.display!=='none'||state==='win';
   $('lvJoin').style.display=L?'none':'';$('lvCodeBig').textContent=L?'Sala '+L.code:'';$('lvLeave').style.display=L?'':'none';$('lvShare').style.display=L&&L.ok?'':'none';
@@ -3071,16 +3084,20 @@ function liveUI(){const L=LIVE,act=$('liveS').style.display!=='none'||state==='w
   rows.forEach((r,ix)=>{const d=document.createElement('div');d.className='rkr'+(r.mine?' me':'');const a=document.createElement('i');a.textContent=racing&&r.fin!=null?(ix+1)+'º':'';
     const b=document.createElement('b');b.textContent=r.p.nm+(r.p.k===host?' (dono da sala)':'');const c=document.createElement('span');
     c.textContent=racing?(r.fin!=null?fmtR(r.fin):(r.p.st==='race'?'pedalando…':'')):(r.p.h==='s'?'Sérgio':'Renato');d.append(a,b,c);list.appendChild(d);});
-  const amHost=host===me,hp=L.pres[host],tourOn=hp&&hp.st==='race'&&hp.m==='city'&&hp.n>0;$('lvStart').style.display=amHost?'':'none';$('lvStart').textContent=L.n>0?'Correr de novo':'Começar corrida';
-  $('lvTour').style.display=amHost||tourOn?'':'none';$('lvTour').textContent=amHost?'Passear na cidade':'Entrar no passeio';
+  const amHost=host===me,hp=L.pres[host],tourOn=!amHost&&hp&&hp.st==='race'&&(hp.m==='city'||hp.m==='lv')&&hp.n>0&&hp.n>L.n,hsel=amHost?liveSel():hp?hp.sel:null;$('lvStart').style.display=amHost?'':'none';$('lvStart').textContent=L.n>0?'Correr de novo':'Começar';
+  $('lvTour').style.display=amHost||tourOn?'':'none';$('lvTour').textContent=amHost?'Passear na cidade':hp&&hp.m==='lv'?'Entrar na fase':'Entrar no passeio';
+  const pr=$('lvPickR'),pk=$('lvPick');pr.style.display=amHost||hsel!=null?'flex':'none';pk.style.display=amHost?'':'none';
+  if(amHost){$('lvPickT').textContent='Fase:';const o=liveOpts(),key=o.join(',');if(pk.dataset.k!==key){pk.dataset.k=key;pk.innerHTML='';for(const i of o){const op=document.createElement('option');op.value=i;op.textContent=liveLvName(i);pk.appendChild(op);}}pk.value=String(hsel);}
+  else $('lvPickT').textContent=hsel!=null?'Fase escolhida: '+liveLvName(hsel):'';
   if(liveErrTx)tx=liveErrTx;else if(ps.length<2)tx='Mande o código '+L.code+' para um amigo. Dá para começar o passeio na cidade e o amigo entra depois.';
-  else tx=amHost?'Todo mundo pronto? Escolha corrida ou passeio na cidade.':tourOn?'A sala está passeando pela cidade. Toque em Entrar no passeio.':'Esperando o dono da sala começar.';
+  else tx=amHost?'Todo mundo pronto? Escolha a fase e toque em Começar, ou passeie na cidade.':tourOn?(hp.m==='lv'?'A sala já está jogando '+liveLvName(hp.lv)+'. Toque em Entrar na fase.':'A sala está passeando pela cidade. Toque em Entrar no passeio.'):'Esperando o dono da sala começar.';
   if(L.st==='fin'&&L.myFin!=null){const pos=1+rows.filter(r=>!r.mine&&r.fin!=null&&r.fin<L.myFin).length;tx='Você chegou em '+pos+'º lugar com '+fmtR(L.myFin)+'. Ganhou 8 moedas.';}
   $('lvT').textContent=tx;}
 $('liveB').onclick=()=>{liveErrTx='';setScreen('liveS');liveUI();};
 $('lvNew').onclick=()=>{liveErrTx='';liveJoin(newCode());};
 $('lvGo').onclick=()=>{const c=$('lvCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c)){liveErr('O código tem 6 letras e números.');return;}liveErrTx='';liveJoin(c);};
-$('lvStart').onclick=()=>liveStart('race');$('lvTour').onclick=()=>liveStart('city');$('lvLeave').onclick=()=>{liveLeave();if(state==='win'){MODE=null;state='menu';resetLevel();}setScreen('liveS');liveUI();};
+$('lvStart').onclick=()=>liveStart('race');$('lvTour').onclick=()=>liveStart('city');
+$('lvPick').onchange=()=>{const L=LIVE,v=+$('lvPick').value;if(!L||liveHost()!==L.cid||!liveOpts().includes(v))return;L.sel=v;liveCast({k:'sel',lv:v});liveTrack();liveUI();};$('lvLeave').onclick=()=>{liveLeave();if(state==='win'){MODE=null;state='menu';resetLevel();}setScreen('liveS');liveUI();};
 $('liveBack').onclick=()=>{if(LIVE&&LIVE.st==='fin'){MODE=null;state='menu';resetLevel();}if(LIVE)liveLeave(true);setScreen('menu');updBest();};
 $('lvShare').onclick=()=>{const L=LIVE;if(!L)return;const url=SITE3D+'?sala='+L.code,txt='Corre comigo no MaxBike 3D! Sala '+L.code;
   if(navigator.share)navigator.share({title:'MaxBike 3D',text:txt,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Link copiado!',2),()=>toast('Código da sala: '+L.code,3));else toast('Código da sala: '+L.code,3);};
