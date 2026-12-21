@@ -238,6 +238,8 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 #winS .col{max-width:none;flex:1;gap:8px}
 #winS .big{width:100%;min-height:48px}
 #winS .sub{max-width:none}
+#shareB{background:linear-gradient(180deg,#ffd25a,#f0a830);color:#4a2306;text-shadow:none;box-shadow:0 3px 0 #9a5a12;font-family:'Lilita One',Nunito,sans-serif;font-size:17px}
+#chalS .card{width:min(460px,100%);text-align:center}
 #winS h1,#pauseS h1{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;color:#ffd25a;text-shadow:0 3px 0 #7a3b12}
 #talkS{flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:calc(var(--sb) + 10px);background:linear-gradient(to bottom,transparent 60%,rgba(0,0,0,.28))}
 #tBox{position:relative;display:flex;gap:12px;align-items:flex-start;width:min(660px,72vw);max-height:38vh;background:rgba(12,20,38,.62);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:10px 14px 10px 10px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.3)}
@@ -388,6 +390,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
     <div class="sub" id="winT"></div>
     <div class="sub small" id="onlT"></div>
     <button class="tog" id="onlB" style="display:none">Entrar para ir ao ranking</button>
+    <button class="tog" id="shareB">Compartilhar</button>
   </div>
   <div class="col">
     <button class="big" id="botB">Comemorar no boteco</button>
@@ -399,6 +402,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 </div>
 <div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shtabs" id="shopTabs"><button class="tog" data-k="cam">Camisas</button><button class="tog" data-k="bike">Bicicletas</button><button class="tog" data-k="extra">Extras</button></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
 <div class="screen dim" id="medS"><h1 style="font-size:26px">Medalhas</h1><div class="sub" id="medN"></div><div class="mdgrid" id="medGrid"></div><button class="tog" id="medBack">Voltar</button></div>
+<div class="screen dim" id="chalS"><div class="card"><h1 style="font-size:30px">Desafio!</h1><div class="sub" id="chalT"></div><button class="big" id="chalGo">Aceitar o desafio</button><button class="tog" id="chalNo">Agora não</button></div></div>
 <div class="screen" id="introS"><div id="introTx"></div><button class="tog" id="skipI">Pular intro</button></div>
 <div class="screen dim" id="lvS"><div class="wnav"><button class="mb alt" id="wPrev" aria-label="Mundo anterior">‹</button><div id="wHd"></div><button class="mb alt" id="wNext" aria-label="Próximo mundo">›</button></div><div class="lvls" id="lvGrid"></div><div class="wdots" id="wDots"></div><button class="tog" id="lvBack">Voltar</button></div>
 <div class="screen" id="talkS"><button class="tog" id="tSkip">Pular conversa</button><div id="tBox"><canvas id="tPor" width="104" height="104"></canvas><div id="tMain"><div id="tName"></div><div id="tTxt"></div><div id="tCh"></div></div><div id="tMore">▸</div></div></div>
@@ -423,9 +427,150 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 
 <script>window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&l.style.display!=='none'){l.innerHTML='';var a=document.createElement('div');a.textContent='Não consegui abrir o MaxBike 3D neste aparelho. Tente recarregar a página.';var b=document.createElement('div');b.style.cssText='font-size:11px;opacity:.75;margin-top:8px';b.textContent=String(window.__mbErr||e.message||'erro').slice(0,160);if(window.__mbErr)a.textContent='Este aparelho ou navegador não abriu o 3D (sem WebGL). Tente outro navegador ou atualize o aparelho.';l.appendChild(a);l.appendChild(b);}});</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
+<script data-card>
+/* MaxBike: card pra compartilhar (igual no 2D e no 3D) */
+(function(){
+'use strict';
+if(window.MBCard)return;
+var W=1080,H=1350,LF="'Lilita One',Nunito,sans-serif",NF="Nunito,system-ui,sans-serif";
+var cur={info:null,cv:null,file:null,url:null,gen:0,busy:false},fontsP=null;
+function fontsReady(){if(fontsP)return fontsP;var p=Promise.resolve();try{if(document.fonts&&document.fonts.load)p=Promise.all([document.fonts.load("80px 'Lilita One'"),document.fonts.load("900 40px Nunito")]);}catch(e){}
+  fontsP=Promise.race([p.catch(function(){}),new Promise(function(r){setTimeout(r,1500);})]);return fontsP;}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fitFont(c,t,max,size,pre,fam){var s=size;c.font=pre+s+'px '+fam;while(s>18&&c.measureText(t).width>max){s-=2;c.font=pre+s+'px '+fam;}return s;}
+function starP(c,x,y,r){c.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*0.46:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.closePath();}
+function seed(s){return function(){s=s*16807%2147483647;return (s-1)/2147483646;};}
+/* texto com contorno escuro e sombra, como nos títulos do jogo */
+function bigText(c,t,x,y,fill,sh,off){c.lineJoin='round';c.fillStyle=sh;c.fillText(t,x,y+off);c.lineWidth=off*1.2;c.strokeStyle=sh;c.strokeText(t,x,y);c.fillStyle=fill;c.fillText(t,x,y);}
+function bg(c,night){var g=c.createLinearGradient(0,0,0,H);
+  if(night){g.addColorStop(0,'#0c1233');g.addColorStop(.55,'#2a2457');g.addColorStop(1,'#5a2f5e');}
+  else{g.addColorStop(0,'#16224a');g.addColorStop(.5,'#3b3a72');g.addColorStop(.82,'#c0607a');g.addColorStop(1,'#f3a25a');}
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  var r=seed(11);c.fillStyle='rgba(255,255,255,.75)';for(var i=0;i<70;i++){var sx=r()*W,sy=r()*560,ss=r()*2.4+0.8;c.globalAlpha=0.25+r()*0.6;c.fillRect(sx,sy,ss,ss);}c.globalAlpha=1;
+  /* sol baixo */
+  var sg=c.createRadialGradient(860,1080,10,860,1080,360);sg.addColorStop(0,night?'rgba(255,230,180,.35)':'rgba(255,214,120,.9)');sg.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=sg;c.fillRect(0,600,W,H-600);
+  /* prédios */
+  for(var e=0;e<2;e++){var x=-30;var rr2=seed(e?5:3);while(x<W){var w=90+rr2()*140,h=(e?240:380)+rr2()*(e?230:280),top=H-170-h;
+      c.fillStyle=e?'#1a1d3a':'#2a2c55';c.fillRect(x,top,w,h+170);
+      if(e){c.fillStyle='#ffd77a';for(var yy=top+26;yy<H-190;yy+=52)for(var xx=x+16;xx<x+w-22;xx+=38)if(rr2()<0.42)c.fillRect(xx,yy,16,24);}
+      x+=w+16;}}
+}
+function confetti(c,x,y,w,h,n,s){var r=seed(s||9),cols=['#ffd25a','#e8503a','#5ee08a','#8fc8f0','#f7b8cf','#fff8e6'];
+  for(var i=0;i<n;i++){c.save();c.translate(x+r()*w,y+r()*h);c.rotate(r()*6.28);c.fillStyle=cols[i%cols.length];c.fillRect(-7,-3.5,14,7);c.restore();}}
+/* desenho padrão (quando não há foto nem arte do jogo): rua, chegada e uma bike */
+function defArt(c,x,y,w,h){var g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#7cc3ef');g.addColorStop(1,'#ffe3b3');c.fillStyle=g;c.fillRect(x,y,w,h);
+  c.fillStyle='#e9a46b';c.fillRect(x,y+h*0.5,w*0.3,h*0.4);c.fillStyle='#7fc6b4';c.fillRect(x+w*0.32,y+h*0.42,w*0.22,h*0.5);c.fillStyle='#f2c06a';c.fillRect(x+w*0.56,y+h*0.55,w*0.2,h*0.4);c.fillStyle='#e58fa6';c.fillRect(x+w*0.78,y+h*0.46,w*0.24,h*0.5);
+  c.fillStyle='#5a5f6e';c.fillRect(x,y+h*0.8,w,h*0.2);c.fillStyle='#ffd25a';for(var i=0;i<8;i++)c.fillRect(x+i*w/7.5,y+h*0.9,w/18,8);
+  c.save();c.translate(x+w*0.5,y+h*0.62);c.scale(h/560,h/560);c.lineCap='round';c.lineJoin='round';c.lineWidth=16;c.strokeStyle='#1d1d24';c.beginPath();c.arc(-150,40,85,0,7);c.stroke();c.beginPath();c.arc(150,40,85,0,7);c.stroke();
+  c.strokeStyle='#e8503a';c.beginPath();c.moveTo(-150,40);c.lineTo(-30,40);c.lineTo(80,-60);c.lineTo(-60,-60);c.lineTo(-150,40);c.moveTo(-30,40);c.lineTo(-60,-60);c.moveTo(80,-60);c.lineTo(150,40);c.moveTo(80,-60);c.lineTo(95,-105);c.lineTo(140,-110);c.moveTo(-85,-80);c.lineTo(-35,-80);c.stroke();c.restore();}
+function draw(o){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');if(!c||!c.fillRect)return null;
+  c.textAlign='center';c.textBaseline='alphabetic';
+  bg(c,o.night);
+  /* topo: nome do jogo */
+  c.font='86px '+LF;bigText(c,'Renato Bicicleta',540,128,'#ffd25a','#7a3b12',7);
+  c.font='50px '+LF;var tag=o.mode==='3d'?'MaxBike 3D':'MaxBike Clássico';bigText(c,tag,540,190,'#fff8e6','#2b1d0e',4);
+  /* foto da chegada */
+  var px=78,py=238,pw=924,ph=566;
+  c.save();c.translate(540,py+ph/2);c.rotate(-0.022);c.translate(-540,-(py+ph/2));
+  c.fillStyle='rgba(0,0,0,.35)';rr(c,px-8,py+4,pw+28,ph+30,40);c.fill();
+  c.fillStyle='#fff8e6';rr(c,px-14,py-14,pw+28,ph+28,40);c.fill();
+  c.save();rr(c,px,py,pw,ph,28);c.clip();
+  var ok=false;
+  if(o.photo){try{var iw=o.photo.width,ih=o.photo.height,k=Math.max(pw/iw,ph/ih),dw=iw*k,dh=ih*k;c.drawImage(o.photo,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh);ok=true;}catch(e){}}
+  if(!ok&&o.art){try{c.save();o.art(c,px,py,pw,ph);c.restore();ok=true;}catch(e){c.restore();}}
+  if(!ok)defArt(c,px,py,pw,ph);
+  var vg=c.createLinearGradient(0,py+ph*0.6,0,py+ph);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');c.fillStyle=vg;c.fillRect(px,py,pw,ph);
+  c.restore();
+  if(o.win)confetti(c,px-20,py-30,pw+40,90,26,3);
+  c.restore();
+  /* nome do jogador, como um adesivo */
+  if(o.name){c.save();c.translate(108,258);c.rotate(-0.08);var nm=String(o.name).slice(0,16);var fs=fitFont(c,nm,420,58,'',LF);var tw=c.measureText(nm).width;
+    c.fillStyle='rgba(0,0,0,.3)';rr(c,-8,-fs*0.95+8,tw+56,fs*1.45,30);c.fill();
+    c.fillStyle='#e8503a';rr(c,-14,-fs*0.95,tw+56,fs*1.45,30);c.fill();c.lineWidth=6;c.strokeStyle='#fff8e6';c.stroke();
+    c.textAlign='left';c.fillStyle='#fff8e6';c.fillText(nm,14,fs*0.28);c.restore();c.textAlign='center';}
+  /* colocação ou recorde, como uma medalha */
+  var badge=o.pos?{big:o.pos+'º',small:o.posSmall||'no ranking'}:o.rec?{big:'Novo',small:'recorde!'}:null;
+  if(badge){c.save();c.translate(938,262);c.rotate(0.12);
+    c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(6,10,112,0,7);c.fill();
+    var mg=c.createRadialGradient(-30,-40,10,0,0,112);mg.addColorStop(0,'#fff1a6');mg.addColorStop(.6,'#ffd25a');mg.addColorStop(1,'#d9961f');
+    c.fillStyle=mg;c.beginPath();for(var i=0;i<24;i++){var a=i*Math.PI/12,q=i%2?102:112;c.lineTo(Math.cos(a)*q,Math.sin(a)*q);}c.closePath();c.fill();
+    c.lineWidth=6;c.strokeStyle='#a8661a';c.beginPath();c.arc(0,0,84,0,7);c.stroke();
+    c.fillStyle='#5a2a08';fitFont(c,badge.big,140,o.pos?78:54,'',LF);c.fillText(badge.big,0,o.pos?16:8);
+    fitFont(c,badge.small,140,26,'900 ',NF);c.fillText(badge.small,0,o.pos?50:42);c.restore();}
+  /* fundo escuro atrás do tempo */
+  c.fillStyle='rgba(10,14,30,.62)';rr(c,70,838,940,312,34);c.fill();
+  /* fase */
+  fitFont(c,o.phase||'',900,46,'900 ',NF);c.fillStyle='#cfe8ff';c.fillText(o.phase||'',540,890);
+  /* tempo */
+  fitFont(c,o.time||'',900,186,'',LF);bigText(c,o.time||'',540,1052,'#5ee08a','#0d3b22',9);
+  /* estrelas */
+  if(o.stars!=null){for(var s=0;s<3;s++){var sx=540+(s-1)*112;c.fillStyle='rgba(0,0,0,.3)';starP(c,sx+3,1112,44);c.fill();c.fillStyle=s<o.stars?'#ffd25a':'rgba(255,255,255,.2)';starP(c,sx,1106,44);c.fill();if(s<o.stars){c.lineWidth=4;c.strokeStyle='#c98a17';c.stroke();}}}
+  /* faixa de baixo: o desafio */
+  c.fillStyle='rgba(10,14,30,.9)';c.fillRect(0,1172,W,H-1172);c.fillStyle='#ffd25a';c.fillRect(0,1172,W,7);
+  var cta=o.cta||'Duvido você me bater!';fitFont(c,cta,980,66,'',LF);c.fillStyle='#ffd25a';c.fillText(cta,540,1258);
+  var ft=o.foot||'toferraz-dev.github.io/maxbike';fitFont(c,ft,980,36,'900 ',NF);c.fillStyle='#fff8e6';c.fillText(ft,540,1316);
+  return cv;}
+
+/* ---------- tela de compartilhar ---------- */
+var sh=null,host=null;
+function css(){var st=document.createElement('style');st.textContent=
+'#mbcS{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(6,10,24,.86);padding:calc(var(--st,env(safe-area-inset-top)) + 12px) calc(var(--sr,env(safe-area-inset-right)) + 12px) calc(var(--sb,env(safe-area-inset-bottom)) + 12px) calc(var(--sl,env(safe-area-inset-left)) + 12px);box-sizing:border-box;font-family:Nunito,system-ui,sans-serif;color:#fff8e6;-webkit-user-select:none;user-select:none}'+
+'#mbcS.inh{position:absolute}#mbcS.on{display:flex}#mbcS *{box-sizing:border-box}'+
+'#mbcS .mbcB{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}'+
+'#mbcS .mbcI{position:relative;width:240px;height:300px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#1b2440;flex:none}'+
+'#mbcS .mbcI img{width:100%;height:100%;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}'+
+'#mbcS .mbcW{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#cfe8ff}'+
+'#mbcS .mbcC{display:flex;flex-direction:column;gap:8px;width:min(340px,100%)}'+
+'#mbcS .mbcR{display:flex;gap:8px}#mbcS .mbcR button{flex:1}'+
+'#mbcS button{font-family:"Lilita One",Nunito,sans-serif;font-size:18px;color:#fff8e6;background:linear-gradient(180deg,#3a5078,#28385a);border:0;border-radius:14px;min-height:46px;padding:8px 12px;box-shadow:0 4px 0 #121a2c;cursor:pointer;letter-spacing:.3px}'+
+'#mbcS button.mbcP{background:linear-gradient(180deg,#ffd25a,#f0a830);color:#4a2306;box-shadow:0 4px 0 #9a5a12;font-size:22px;min-height:54px}'+
+'#mbcS button:disabled{opacity:.5}#mbcS .mbcT{font-size:13px;font-weight:800;text-align:center;color:#cfe8ff;line-height:1.3}'+
+'#mbcS.wide .mbcB{flex-direction:row;gap:18px}';
+  document.head.appendChild(st);}
+function el(t,cl,tx){var e=document.createElement(t);if(cl)e.className=cl;if(tx!=null)e.textContent=tx;return e;}
+function build(){if(sh)return sh;css();var r=el('div');r.id='mbcS';var b=el('div','mbcB'),im=el('div','mbcI'),img=el('img'),wt=el('div','mbcW','Preparando o card…');img.alt='Card do MaxBike';im.appendChild(img);im.appendChild(wt);
+  var c=el('div','mbcC'),send=el('button','mbcP','Enviar'),row=el('div','mbcR'),save=el('button','','Salvar imagem'),copy=el('button','','Copiar link'),close=el('button','','Fechar'),tip=el('div','mbcT','No story do Instagram, cole o link no adesivo de link.');
+  row.appendChild(save);row.appendChild(copy);c.appendChild(send);c.appendChild(row);c.appendChild(close);c.appendChild(tip);b.appendChild(im);b.appendChild(c);r.appendChild(b);(host||document.body).appendChild(r);if(host)r.classList.add('inh');window.addEventListener('resize',function(){setTimeout(layout,60);});
+  ['pointerdown','touchstart','mousedown','click','touchend','pointerup'].forEach(function(ev){r.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});
+  r.addEventListener('click',function(e){if(e.target===r)hide();});
+  send.onclick=doSend;save.onclick=doSave;copy.onclick=doCopy;close.onclick=hide;
+  sh={r:r,im:im,tip:tip,img:img,wt:wt,send:send,save:save,copy:copy};return sh;}
+function layout(){if(!sh||!sh.r.classList.contains('on'))return;var r=sh.r,cs=getComputedStyle(r),w=r.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=r.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),wide=w>h*1.05;r.classList.toggle('wide',wide);
+  var ih=wide?Math.min(h,w*0.6*1.25,620):Math.min(h-260,(w)*1.25,620);ih=Math.max(160,ih);sh.im.style.height=Math.round(ih)+'px';sh.im.style.width=Math.round(ih*0.8)+'px';}
+function refresh(){if(!sh||!sh.r.classList.contains('on'))return;var ready=!!cur.url;sh.wt.style.display=ready?'none':'flex';if(ready&&sh.img.getAttribute('src')!==cur.url)sh.img.src=cur.url;sh.img.style.visibility=ready?'visible':'hidden';
+  sh.save.disabled=!ready;sh.send.disabled=!ready&&!!(cur.info&&!cur.failed);if(cur.failed)sh.wt.textContent='Não deu para fazer a imagem. O link vai do mesmo jeito.';}
+function hide(){if(sh)sh.r.classList.remove('on');}
+function canFiles(){try{return !!(cur.file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[cur.file]}));}catch(e){return false;}}
+function flash(b,t){var o=b.dataset.t||b.textContent;b.dataset.t=o;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;},2200);}
+function oops(e){if(e&&e.name==='AbortError')return;if(sh)sh.tip.textContent='Não deu para abrir o compartilhar aqui. Segure a imagem para salvar, ou use Copiar link.';}
+function doSend(){var i=cur.info||{},txt=i.text||'',title=i.title||'Renato Bicicleta - MaxBike';
+  if(canFiles()){navigator.share({files:[cur.file],title:title,text:txt}).catch(oops);return;}
+  if(navigator.share){navigator.share({title:title,text:txt}).catch(oops);return;}
+  try{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}catch(e){}}
+function doSave(){if(!cur.url)return;if(canFiles()){navigator.share({files:[cur.file]}).catch(oops);return;}
+  try{var a=document.createElement('a');a.href=cur.url;a.download='maxbike.png';document.body.appendChild(a);a.click();a.remove();}catch(e){}}
+function doCopy(){var l=(cur.info&&cur.info.link)||'';var ok=function(){flash(sh.copy,'Link copiado!');},fb=function(){try{var t=document.createElement('textarea');t.value=l;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,l.length);var r=document.execCommand('copy');t.remove();r?ok():flash(sh.copy,'Não deu');}catch(e){flash(sh.copy,'Não deu');}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(ok,fb);return;}}catch(e){}fb();}
+function render(){var g=++cur.gen,info=cur.info;if(info&&info.wait){refresh();return Promise.resolve();}cur.busy=true;
+  return fontsReady().then(function(){if(g!==cur.gen)return;var cv=null;try{cv=draw(info);}catch(e){cv=null;}
+    if(!cv||!cv.toBlob){cur.failed=true;cur.busy=false;refresh();return;}
+    return new Promise(function(res){cv.toBlob(function(b){if(g!==cur.gen){res();return;}cur.busy=false;if(!b){cur.failed=true;refresh();res();return;}
+      try{cur.file=new File([b],'maxbike.png',{type:'image/png'});}catch(e){cur.file=null;}
+      if(cur.url)try{URL.revokeObjectURL(cur.url);}catch(e){}cur.url=URL.createObjectURL(b);cur.cv=cv;cur.failed=false;refresh();res();},'image/png');});});}
+window.MBCard={W:W,H:H,draw:draw,
+  /* começa um card novo (fim de fase) */
+  prepare:function(info){cur.info=info;cur.file=null;cur.failed=false;if(cur.url){try{URL.revokeObjectURL(cur.url);}catch(e){}cur.url=null;}refresh();return render();},
+  /* troca só alguns dados (colocação que chegou, foto) */
+  update:function(p){if(!cur.info)return Promise.resolve();for(var k in p)cur.info[k]=p[k];return render();},
+  setHost:function(e){host=e;},
+  open:function(){build();sh.tip.textContent='No story do Instagram, cole o link no adesivo de link.';sh.r.classList.add('on');layout();sh.img.removeAttribute('src');refresh();},
+  close:hide,
+  get info(){return cur.info;},get url(){return cur.url;},get file(){return cur.file;},get ready(){return !!cur.url;}};
+})();
+</script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21t';
+var APPV='3d-2026.12.21u';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2675,7 +2820,7 @@ function setHero(h){save.hero=h==='s'?'s':'r';persist();HK=save.hero;NK=HK==='r'
   NPC.g.position.set(NPCPOS.x,0.15,NPCPOS.z);NPC.g.rotation.y=Math.PI/2;NPC.g.visible=!!(LVL.npc||LVL.buddy);sergioCup.visible=NPC===sergio;
   $('hR').classList.toggle('on',HK==='r');$('hS').classList.toggle('on',HK==='s');}
 function trailPt(){return [Math.round(P.rt*1000),+P.x.toFixed(1),+P.z.toFixed(1)];}
-function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();return;}P.trail.push(trailPt());state='win';netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
+function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();return;}P.trail.push(trailPt());state='win';cardRun++;netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
   const G=LVL.goal;P.x=G.x-0.7;P.z=G.z+1.3;P.y=G.y;P.rot=0;P.speed=0;P.spray=0;goldBike.position.set(G.x+1.05,G.y,G.z+1.2);goldBike.rotation.y=Math.PI/2;goldBike.visible=true;goalRing.visible=false;
   winCam.pos.set(G.x+0.2,G.y+1.7,G.z+5.9);winCam.look.set(G.x+0.2,G.y+1.0,G.z+1.2);
   updCamera(0,true);const t=P.time;const rec=save.lv[LVL.id]||{};const best=rec.best&&rec.best<t?rec.best:t;const isRec=!rec.best||t<rec.best;
@@ -2685,7 +2830,7 @@ function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();r
   if(MODE){const k=MODE.type==='daily'?dkey():wkey(),store=MODE.type==='daily'?save.daily:save.week;const old=store[k];store[k]=old&&old<t?old:t;
     for(const kk of Object.keys(store))if(kk!==k)delete store[kk];persist();$('winT').textContent=(MODE.type==='daily'?'Fase do Dia vencida! ':'Torneio da semana: ')+'tempo '+fmt(t)+(old&&old<t?' · seu melhor: '+fmt(old):' (seu melhor!)')+'. Você ganhou '+(gain+(MODE.type==='daily'?15:0))+' moedas.';}
   checkWinMedals();if(LVL.xmas)natalWin();
-  setScreen('winS');say(HK,LVL.xmas?'Feliz Natal, Papai Noel!':'Bike nova, vida nova!',4);updBest();}
+  setScreen('winS');say(HK,LVL.xmas?'Feliz Natal, Papai Noel!':'Bike nova, vida nova!',4);updBest();try{cardWin3d(t,st,isRec);}catch(e){}}
 function natalWin(){const nw=!owned('r_natal');if(nw){save.own.r_natal=1;save.own.s_natal=1;save.wear.r='r_natal';save.wear.s='s_natal';persist();applyWear();}
   $('winT').textContent+=nw?' Presente do Papai Noel: camisa de Natal para o Renato e o Sérgio! Já estão vestindo, e dá para trocar na Loja.':' A camisa de Natal já é sua. Chame os amigos: a fase de Natal vai até 6 de janeiro.';}
 const SHOP=[
@@ -2936,7 +3081,7 @@ $('onlB').onclick=()=>openAcc('win');
 /* bilhete no começo de cada partida e envio na vitória */
 function netStart(){P.runP=null;if(!save.acct||NET===false||(MODE&&MODE.type==='live')||LVL.city||LVL.xmas)return;
   P.runP=rpc('start_run_3d',{p_level:101+LVL.id}).then(r=>r&&r.ok?r.run_id:null).catch(()=>null);}
-function netWin(){const el=$('onlT'),b=$('onlB');b.style.display='none';el.textContent='';
+function netWin(){const cr=cardRun;const el=$('onlT'),b=$('onlB');b.style.display='none';el.textContent='';
   if(LVL.xmas){el.textContent='A fase de Natal é só para festejar: não vale para o ranking.';return;}
   if(!save.acct){if(NET!==false){el.textContent='Quer aparecer no ranking?';b.style.display='';}return;}
   const runP=P.runP;P.runP=null;
@@ -2950,8 +3095,41 @@ function netWin(){const el=$('onlT'),b=$('onlB');b.style.display='none';el.textC
     let rows=[];try{rows=mode==='day'?await rpc('get_ranking_day3d',{p_limit:50}):mode==='week'?await rpc('get_ranking_week3d',{p_limit:50}):await rpc('get_ranking_3d',{p_level:lv,p_limit:100});}catch(e){}
     const me=(rows||[]).find(x=>x.player_name.toLowerCase()===save.acct.name.toLowerCase());
     el.textContent=me?('Ranking'+(mode==='day'?' da Fase do Dia':mode==='week'?' da semana':'')+': você está em '+me.pos+'º lugar com '+fmtR(me.time_ms)+'.'):'Tempo enviado para o ranking!';
-    if(me&&me.pos===1)medal('top1');
+    if(me&&me.pos===1)medal('top1');if(me&&cr===cardRun)try{cardPos3d(me.pos,mode);}catch(e){}
   }).catch(()=>{el.textContent='Sem conexão agora, o tempo não foi enviado.';});}
+/* ===== card pra compartilhar + desafio pelo link ===== */
+let cardRun=0,CHAL=null,CHAL0=null;
+const CARD3D='https://toferraz-dev.github.io/maxbike/3d/';
+function cardName(){if(save.acct&&save.acct.name)return save.acct.name;try{const o=JSON.parse(localStorage.getItem('cipo-dourado')||'{}');if(o&&typeof o.name==='string'&&o.name.trim().length>=2)return o.name.trim().slice(0,16);}catch(e){}return '';}
+function cardWhat(id){const L=LV[id];return L.xmas?'a fase de Natal':L.race?'a Corrida MaxBike':L.isBoss?'o chefão '+L.name.replace(/^Chefão( final)?: */,''):'a Fase '+lvNum(id)+' ('+L.name+')';}
+function cardPhase(){const L=LVL;if(MODE&&MODE.type==='daily'){const d=dailyDef();return 'Fase do Dia · '+L.name+' '+d.mod.name;}if(MODE&&MODE.type==='week')return 'Torneio da semana · '+L.name;if(L.xmas)return 'Fase de Natal · '+L.name;if(L.race||L.isBoss)return L.name;return 'Fase '+lvNum(L.id)+' · '+L.name;}
+function cardText(i){if(i._xmas)return 'Alcancei o Papai Noel na fase de Natal do MaxBike 3D em '+i.time+'. Ela vai só até 6 de janeiro. Joga aqui: '+i.link;
+  return 'Fiz '+i._what+' do MaxBike 3D em '+i.time+(i._pt||'')+'. Duvido você me bater!'+(i._can?' Corre contra o meu tempo aqui: ':' Joga aqui: ')+i.link;}
+/* foto da chegada: desenha a cena de novo numa faixa do tamanho da foto do card e copia na hora */
+function cardShot(){const sz=new T.Vector2();renderer.getSize(sz);
+  try{const pr=renderer.getPixelRatio(),cw=canvas.width,ch=canvas.height,ar=924/566;let w=cw,h=Math.round(cw/ar);if(h>ch){h=ch;w=Math.round(ch*ar);}
+    const cam=camera.clone();cam.aspect=ar;cam.fov=50;cam.updateProjectionMatrix();
+    renderer.setViewport(0,0,w/pr,h/pr);renderer.setScissor(0,0,w/pr,h/pr);renderer.setScissorTest(true);renderer.render(scene,cam);
+    const out=document.createElement('canvas'),k=Math.min(1,1100/w);out.width=Math.round(w*k);out.height=Math.round(h*k);out.getContext('2d').drawImage(canvas,0,ch-h,w,h,0,0,out.width,out.height);
+    return out;}catch(e){return null;}
+  finally{try{renderer.setScissorTest(false);renderer.setViewport(0,0,sz.x,sz.y);renderer.render(scene,camera);}catch(e){}}}
+function cardWin3d(t,st,isRec){if(!window.MBCard)return;const run=cardRun,L=LVL,id=L.id,ms=Math.round(t*1000),nm=cardName();
+  if(CHAL&&CHAL.id===id&&!MODE){const d=(ms-CHAL.ms)/1000;$('winT').textContent+=d<0?' Você bateu o tempo de '+CHAL.name+' por '+(-d).toFixed(1)+'s!':' Faltaram '+Math.max(0.1,d).toFixed(1)+'s para bater '+CHAL.name+'. Tente de novo!';
+    if(CHAL.locked){delete save.lv[id];persist();$('nextB').style.display='none';updBest();}}
+  const can=!MODE&&!L.xmas&&!L.city&&ORDER.includes(id);
+  const link=can?CARD3D+'?d='+id+(nm?'&de='+encodeURIComponent(nm):'')+'&t='+ms:CARD3D;
+  const i={mode:'3d',name:nm,phase:cardPhase(),time:fmtR(ms),stars:st,pos:null,posSmall:'no ranking',rec:!!isRec,win:true,night:!!(L.xmas||(MODE&&MODE.mod==='noite')),
+    link,title:'MaxBike 3D',cta:L.xmas?'Vem pegar o Papai Noel!':'Duvido você me bater!',wait:true,
+    _what:MODE&&MODE.type==='daily'?'a Fase do Dia':MODE&&MODE.type==='week'?'o torneio da semana':cardWhat(id),_can:can,_xmas:!!L.xmas,_pt:''};
+  i.text=cardText(i);MBCard.prepare(i);
+  setTimeout(()=>{if(run!==cardRun)return;const ph=state==='win'?cardShot():null;MBCard.update({photo:ph,wait:false});},650);}
+function cardPos3d(pos,mode){const i=window.MBCard&&MBCard.info;if(!i||i.mode!=='3d'||!pos)return;
+  i._pt=mode==='day'?' e estou em '+pos+'º lugar hoje':mode==='week'?' e estou em '+pos+'º na semana':' e fiquei em '+pos+'º no ranking';
+  MBCard.update({pos,posSmall:mode==='day'?'hoje':mode==='week'?'na semana':'no ranking',text:cardText(i)});}
+if(window.MBCard)MBCard.setHost(rootEl);
+$('shareB').onclick=()=>{if(window.MBCard)MBCard.open();};
+$('chalGo').onclick=()=>{if(!CHAL0)return;CHAL=Object.assign({},CHAL0,{locked:!unlocked(CHAL0.id)});CHAL0=null;start(CHAL.id);toast('Tempo para bater: '+fmtR(CHAL.ms)+' ('+CHAL.name+')',4);};
+$('chalNo').onclick=()=>{CHAL0=null;setScreen('menu');if(!save.introSeen&&!window.__mbGL)playIntro();};
 /* tela de ranking */
 let rkMode='lv',rkIdx=0;
 function rkSet(m){rkMode=m;for(const [id,k] of [['rkLv','lv'],['rkDay','day'],['rkWk','wk']])$(id).classList.toggle('on',k===m);$('rkPick').style.visibility=m==='lv'?'visible':'hidden';rkLoad();}
@@ -3103,6 +3281,7 @@ $('liveBack').onclick=()=>{if(LIVE&&LIVE.st==='fin'){MODE=null;state='menu';rese
 $('lvShare').onclick=()=>{const L=LIVE;if(!L)return;const url=SITE3D+'?sala='+L.code,txt='Corre comigo no MaxBike 3D! Sala '+L.code;
   if(navigator.share)navigator.share({title:'MaxBike 3D',text:txt,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Link copiado!',2),()=>toast('Código da sala: '+L.code,3));else toast('Código da sala: '+L.code,3);};
 try{const q=new URLSearchParams(location.search),c=String(q.get('sala')||'').toUpperCase();if(/^[A-HJ-NP-Z2-9]{6}$/.test(c)){q.delete('sala');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''));setScreen('liveS');liveJoin(c);}}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.has('d')){const d=parseInt(q.get('d'),10),tt=parseInt(q.get('t'),10),nn=String(q.get('de')||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16);q.delete('d');q.delete('de');q.delete('t');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''));if(!LIVE&&ORDER.includes(d)&&LV[d]&&!LV[d].city&&tt>0&&tt<36e5){CHAL0={id:d,name:nn.length>=2?nn:'Um amigo',ms:tt};if(state==='intro'){endIntro();save.introSeen=false;persist();}$('chalT').textContent=CHAL0.name+' fez '+cardWhat(d)+' em '+fmtR(tt)+'. Consegue fazer mais rápido?';setScreen('chalS');}}}catch(e){}
 })();
 /*END*/
 </script>
