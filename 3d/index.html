@@ -286,6 +286,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 #root.short .howd[open] .how::after{content:'Toque para fechar';grid-column:1/-1;text-align:center;font-weight:800;font-size:12px;opacity:.8}
 /* Loja */
 #root.short .card .shgrid{gap:6px}
+#root.short .card .shgrid.many{grid-template-columns:repeat(5,minmax(0,1fr))}
 #root.short .shc{padding:5px 6px;gap:2px;border-radius:12px}#root.short .shc b{font-size:12px;line-height:1.15}#root.short .shc span{font-size:10.5px;line-height:1.2}
 #root.short .sw{width:28px;height:28px}#root.short .sw.ic{font-size:15px}
 #root.short .shc .tog{min-height:30px;font-size:13px}
@@ -424,7 +425,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" crossorigin="anonymous"></script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21s';
+var APPV='3d-2026.12.21t';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2770,7 +2771,7 @@ function openShop(){rd2d();adopt2d();applyWear();const g=$('shopGrid');g.innerHT
     else if(it.id==='coracao'){bt.textContent='Comprado';bt.classList.add('on');}
     else{const k=it.id==='capacete'?'helmet':it.id;const on=!!save.wear[k];bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{save.wear[k]=!save.wear[k];persist();applyWear();openShop();};}
     c.append(sw,nm,ds,bt);g.appendChild(c);}
-  setScreen('shopS');}
+  g.classList.toggle('many',g.children.length>5);setScreen('shopS');}
 for(const b of document.querySelectorAll('#shopTabs button'))b.onclick=()=>{SHOPT=b.dataset.k;openShop();};
 addEventListener('storage',e=>{if(e.key!=='cipo-dourado')return;rd2d();try{applyWear();}catch(er){}if($('shopS').style.display==='flex')openShop();});
 adopt2d();setTimeout(()=>{try{applyWear();}catch(e){}},0);
