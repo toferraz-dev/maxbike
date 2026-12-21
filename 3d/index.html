@@ -367,6 +367,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
         <div class="srow"><div class="lb">Gráficos leves<small>Para celular mais fraco</small></div><button class="tgl" id="tGfx" aria-label="Gráficos leves"></button></div>
         <div class="srow"><div class="lb">Sombras<small>Desligue se esquentar</small></div><button class="tgl" id="tSha" aria-label="Sombras"></button></div>
         <div class="srow"><div class="lb">Céu da hora real<small>Sol e noite no horário de Brasília</small></div><button class="tgl" id="tSky" aria-label="Céu da hora real"></button></div>
+        <div class="srow"><div class="lb">Fantasma do recorde<small>Um Renato transparente refaz o melhor tempo</small></div><button class="tgl" id="tGh" aria-label="Fantasma do recorde"></button></div>
         <div class="srow"><div class="lb">Chuva, neblina e noite<small>O tempo muda todo dia em algumas fases</small></div><button class="tgl" id="tWx" aria-label="Chuva, neblina e noite"></button></div>
       </div>
       <div class="msec"><div class="shd">Extras</div>
@@ -577,7 +578,7 @@ window.MBCard={W:W,H:H,draw:draw,
 </script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21w';
+var APPV='3d-2026.12.21x';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2967,7 +2968,7 @@ function setScreen(id){for(const el of document.querySelectorAll('.screen'))el.s
 function resetLevel(){
   const st=LVL.cks[0];
   Object.assign(P,{x:st[0],y:0,z:st[1],vy:0,vx:0,vz:0,sq:0,jcut:false,rot:st[3]!=null?st[3]:Math.PI,onG:true,inv:0,kx:0,kz:0,hearts:maxH(),hurts:0,got:0,time:0,falls:0,spray:0,ck:0,speed:0,wave:0,soft:false,rt:0,tnext:1});P.trail=[[0,+st[0].toFixed(1),+st[1].toFixed(1)]];applyWear();
-  P.y=groundAt(st[0],st[1],(st[2]||0)+0.5);respawnT=0;$('fade').style.opacity=0;
+  P.y=groundAt(st[0],st[1],(st[2]||0)+0.5);respawnT=0;try{ghReset();}catch(e){}$('fade').style.opacity=0;
   for(const p of parts){p.got=false;p.g.visible=true;p.halo.visible=true;p.beam.visible=true;}
   for(const s of stumps){s.out=false;s.burn=1;s.fire.visible=true;s.smoke.material.opacity=0;s.c.top=s.y+0.72;}
   for(const m of LVL.movers)upMover(m,clock,true);if(LVL.reset)LVL.reset(LVL);trkReset();pzReset(LVL);budReset();P.hint=false;P.push=0;
@@ -3003,7 +3004,7 @@ function setHero(h){save.hero=h==='s'?'s':'r';persist();HK=save.hero;NK=HK==='r'
   NPC.g.position.set(NPCPOS.x,0.15,NPCPOS.z);NPC.g.rotation.y=Math.PI/2;NPC.g.visible=!!(LVL.npc||LVL.buddy);sergioCup.visible=NPC===sergio;
   $('hR').classList.toggle('on',HK==='r');$('hS').classList.toggle('on',HK==='s');}
 function trailPt(){return [Math.round(P.rt*1000),+P.x.toFixed(1),+P.z.toFixed(1)];}
-function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();return;}P.trail.push(trailPt());state='win';cardRun++;netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
+function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();return;}P.trail.push(trailPt());try{ghFin();}catch(e){}state='win';cardRun++;netWin();sfx.win();$('winH').textContent=LVL.xmas?'Feliz Natal!':LVL.race?'Você venceu a corrida!':LVL.isBoss?'Chefão derrotado!':'Bike montada!';
   const G=LVL.goal;P.x=G.x-0.7;P.z=G.z+1.3;P.y=G.y;P.rot=0;P.speed=0;P.spray=0;goldBike.position.set(G.x+1.05,G.y,G.z+1.2);goldBike.rotation.y=Math.PI/2;goldBike.visible=true;goalRing.visible=false;
   winCam.pos.set(G.x+0.2,G.y+1.7,G.z+5.9);winCam.look.set(G.x+0.2,G.y+1.0,G.z+1.2);
   updCamera(0,true);const t=P.time;const rec=save.lv[LVL.id]||{};const best=rec.best&&rec.best<t?rec.best:t;const isRec=!rec.best||t<rec.best;
@@ -3012,7 +3013,7 @@ function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();r
   $('winT').textContent='Tempo: '+fmt(t)+(isRec?' (recorde!)':' · Recorde: '+fmt(best))+(P.falls?' · Quedas: '+P.falls:'')+'. Você ganhou '+gain+' moedas para a loja.'+(nh?' Resolveu sem dica: +10.':'')+(LVL.isBoss?' Chefão derrotado!':'');
   if(MODE){const k=MODE.type==='daily'?dkey():wkey(),store=MODE.type==='daily'?save.daily:save.week;const old=store[k];store[k]=old&&old<t?old:t;
     for(const kk of Object.keys(store))if(kk!==k)delete store[kk];persist();$('winT').textContent=(MODE.type==='daily'?'Fase do Dia vencida! ':'Torneio da semana: ')+'tempo '+fmt(t)+(old&&old<t?' · seu melhor: '+fmt(old):' (seu melhor!)')+'. Você ganhou '+(gain+(MODE.type==='daily'?15:0))+' moedas.';}
-  checkWinMedals();if(LVL.xmas)natalWin();
+  try{ghWin(t);}catch(e){}checkWinMedals();if(LVL.xmas)natalWin();
   setScreen('winS');say(HK,LVL.xmas?'Feliz Natal, Papai Noel!':'Bike nova, vida nova!',4);updBest();try{cardWin3d(t,st,isRec);}catch(e){}}
 function natalWin(){const nw=!owned('r_natal');if(nw){save.own.r_natal=1;save.own.s_natal=1;save.wear.r='r_natal';save.wear.s='s_natal';persist();applyWear();}
   $('winT').textContent+=nw?' Presente do Papai Noel: camisa de Natal para o Renato e o Sérgio! Já estão vestindo, e dá para trocar na Loja.':' A camisa de Natal já é sua. Chame os amigos: a fase de Natal vai até 6 de janeiro.';}
@@ -3147,7 +3148,7 @@ function introStep(dt){introT+=dt;let k=0;while(k<INTRO.length-2&&introT>INTRO[k
 function endIntro(){state='menu';resetLevel();setScreen('menu');updBest();updCamera(0,true);}
 function toMenu(){if(LIVE)liveLeave();MODE=null;menuPane='jogar';state='menu';resetLevel();setScreen('menu');updBest();}
 function updBest(){if($('menu').style.display==='flex')updMenu();const n=LV.filter((l,i)=>!l.city&&!l.xmas&&save.lv[i]).length;$('bestM').textContent=(n?'Fases completas: '+n+' de '+LVN+' · ':'')+'MaxBike 3D, versão '+APPV.replace('3d-','');const vt=$('vtag');if(vt)vt.textContent='versão '+APPV.replace('3d-','');}
-function syncToggles(){wxSync();$('tSky').classList.toggle('on',save.sky!=='dia');$('tGfx').classList.toggle('on',save.gfx==='lo');for(const [a,b,k] of [['tMus','pMus','music'],['tSfx','pSfx','sfx'],['tSha','pSha','shadows']]){$(a).classList.toggle('on',!!save[k]);$(b).classList.toggle('on',!!save[k]);}}
+function syncToggles(){if($('tGh'))$('tGh').classList.toggle('on',save.ghost!==false);wxSync();$('tSky').classList.toggle('on',save.sky!=='dia');$('tGfx').classList.toggle('on',save.gfx==='lo');for(const [a,b,k] of [['tMus','pMus','music'],['tSfx','pSfx','sfx'],['tSha','pSha','shadows']]){$(a).classList.toggle('on',!!save[k]);$(b).classList.toggle('on',!!save[k]);}}
 function toggle(k){save[k]=!save[k];persist();syncToggles();if(k==='shadows'){renderer.shadowMap.enabled=save.shadows;sun.castShadow=save.shadows;scene.traverse(n=>{if(n.material){const m=Array.isArray(n.material)?n.material:[n.material];m.forEach(x=>x.needsUpdate=true);}});}}
 $('playB').onclick=()=>start(contLevel());$('medB').onclick=openMedals;$('medBack').onclick=()=>setScreen('menu');$('introB').onclick=playIntro;$('skipI').onclick=endIntro;$('againB').onclick=()=>{if(MODE&&MODE.type==='daily')startDaily();else if(MODE&&MODE.type==='week')startWeek();else start(LVL.id);};$('nextB').onclick=()=>start(nextOf(LVL.id));$('shopBack').onclick=()=>{setScreen('menu');updBest();};$('win2shop').onclick=()=>{toMenu();openShop();};$('lvBack').onclick=()=>setScreen('menu');$('win2lv').onclick=()=>{toMenu();openLevels();};$('contB').onclick=resume;$('restB').onclick=()=>{if(MODE&&MODE.type==='daily')startDaily();else if(MODE&&MODE.type==='week')startWeek();else start(LVL.id);};$('menuB').onclick=toMenu;$('win2menu').onclick=toMenu;$('pauseB').onclick=pause;
 function setCam(m){save.cam=m==='fixa'?'fixa':'livre';persist();$('cLiv').classList.toggle('on',save.cam==='livre');$('cFix').classList.toggle('on',save.cam==='fixa');$('camB').textContent=save.cam==='fixa'?'Câmera fixa':'Câmera livre';}
@@ -3201,7 +3202,7 @@ window.addEventListener('orientationchange',()=>setTimeout(resize,250));
 window.addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);setInterval(()=>{if(innerWidth+'x'+innerHeight!==vpLast)resize();},600);
 function step(dt){
   clock+=dt;
-  liveStep(dt);
+  liveStep(dt);try{ghStep(dt);}catch(e){}
   if(state==='play'){
     P.rt+=dt;if(P.rt>=P.tnext){P.tnext+=1;if(P.trail.length<1400)P.trail.push(trailPt());}
     if(respawnT>0){respawnT-=dt;if(respawnT<=0)respawn();}
@@ -3313,6 +3314,95 @@ if(window.MBCard)MBCard.setHost(rootEl);
 $('shareB').onclick=()=>{if(window.MBCard)MBCard.open();};
 $('chalGo').onclick=()=>{if(!CHAL0)return;CHAL=Object.assign({},CHAL0,{locked:!unlocked(CHAL0.id)});CHAL0=null;start(CHAL.id);toast('Tempo para bater: '+fmtR(CHAL.ms)+' ('+CHAL.name+')',4);};
 $('chalNo').onclick=()=>{CHAL0=null;setScreen('menu');if(!save.introSeen&&!window.__mbGL)playIntro();};
+/* ===== fantasma do recorde ===== */
+/* Um Renato transparente refaz uma partida: o 1º do ranking da fase (trajeto de 1 ponto por segundo do servidor),
+   o amigo do link de desafio, quem você tocar no ranking, ou o seu próprio recorde (gravado aqui, 5 pontos por segundo). */
+const GH={pts:null,own:false,nm:'',ms:0,i:0,x:0,y:0,z:0,r:0,v:0,px:0,pz:0,done:false,hid:true,rec:[],recT:0,recOk:false,pick:null,cache:{},req:0,obj:null};
+function ghOn(){return save.ghost!==false;}
+function ghLocal(){try{const o=JSON.parse(localStorage.getItem('mb3d_gh')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function ghVis(on){const o=GH.obj;if(!o)return;o.p.g.visible=on;o.sp.visible=on;}
+function ghObj(){if(GH.obj)return GH.obj;
+  const p=person({shirt:0x2f80ed,pants:0x1b2a4a,belt:0x3b2412,shoes:0x2a1a10,skin:0xe0aa82,skin2:0xd39a72,hairC:0x3b2416,brow:0x2b190f,placket:0x2466c4,collar:0x2a72d6,scale:0.92});
+  p.g.traverse(q=>{if(q.isMesh){const m=q.material.clone();m.transparent=true;m.opacity=0.55;m.depthWrite=false;if(m.emissive){m.emissive.setHex(0x4a86c8);m.emissiveIntensity=0.55;}else if(m.color)m.color.lerp(new T.Color(0x9cc7ff),0.35);q.material=m;q.castShadow=false;q.receiveShadow=false;q.renderOrder=3;}});
+  if(p.helmet)p.helmet.visible=false;p.g.userData.dyn=true;scene.add(p.g);
+  const cvs=document.createElement('canvas');cvs.width=320;cvs.height=64;
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cvs),depthTest:false,transparent:true,opacity:0.92}));sp.scale.set(3.1,0.62,1);sp.renderOrder=9;sp.userData.dyn=true;scene.add(sp);
+  GH.obj={p,sp,cvs,nm:''};ghVis(false);return GH.obj;}
+function ghLabel(t){const o=ghObj();if(o.nm===t)return;o.nm=t;const x=o.cvs.getContext('2d');x.clearRect(0,0,320,64);
+  x.font='bold 28px sans-serif';const w=Math.min(312,x.measureText(t).width+34);x.fillStyle='rgba(20,45,85,.72)';x.fillRect(160-w/2,8,w,48);
+  x.fillStyle='#e8f1ff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,33,300);o.sp.material.map.needsUpdate=true;}
+async function ghRpc(id,name){ /* sem mexer em NET: se a função ainda não existir no servidor, só não tem fantasma */
+  const k=id+'|'+(name||'').toLowerCase(),c=GH.cache[k];if(c&&Date.now()-c.at<180000)return c.r;
+  let r=null;const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),8000);
+  try{const q=await fetch(SB+'/rest/v1/rpc/get_ghost_3d',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_level:101+id,p_name:name||null}),signal:ctl?ctl.signal:undefined});
+    if(q.ok){const j=await q.json();if(j&&j.ok&&Array.isArray(j.trail)&&j.trail.length>=2)r={player_name:String(j.player_name||'').slice(0,20),time_ms:+j.time_ms||0,trail:j.trail};}}catch(e){r=null;}finally{clearTimeout(tm);}
+  GH.cache[k]={at:Date.now(),r};return r;}
+function ghSet(raw,own,nm,ms){const a=[];
+  for(const p of raw.slice(0,4500)){if(!Array.isArray(p))continue;const t=+p[0];if(!isFinite(t))continue;
+    let x,y,z;if(p.length>=4){x=+p[1];y=+p[2];z=+p[3];}else{x=+p[1];z=+p[2];y=null;}
+    if(!isFinite(x)||!isFinite(z)||(a.length&&t<a[a.length-1][0]))continue;
+    if(y==null||!isFinite(y))y=a.length?null:groundAt(x,z,(LVL.cks[0][2]||0)+0.5); /* altura dos outros pontos: calculada na hora (plataformas e água se mexem) */
+    a.push([t,x,y,z]);}
+  if(a.length<2)return;
+  GH.pts=a;GH.yk=1;GH.own=own;GH.dense=raw.length>0&&Array.isArray(raw[0])&&raw[0].length>=4;GH.nm=nm;GH.ms=ms;GH.i=0;GH.done=false;GH.hid=true;GH.x=a[0][1];GH.y=a[0][2];GH.z=a[0][3];GH.px=GH.x;GH.pz=GH.z;GH.v=0;
+  const s=LVL.cks[0];GH.r=s[3]!=null?s[3]:Math.PI;ghLabel(own?'Seu recorde · '+fmtR(ms):nm+' · '+fmtR(ms));}
+function ghReset(){const L=LVL;GH.req++;GH.need=null;GH.pts=null;GH.done=false;ghVis(false);
+  GH.rec=[[0,+P.x.toFixed(2),+P.y.toFixed(2),+P.z.toFixed(2)]];GH.recT=0.2;GH.recOk=!MODE&&!L.race&&!L.city;
+  if(GH.pick&&GH.pick.id!==L.id)GH.pick=null;
+  if(MODE||L.race||L.city)return;
+  const want=CHAL&&CHAL.id===L.id?CHAL.name:GH.pick?GH.pick.name:null;
+  if(!want&&!ghOn())return;
+  const req=GH.req,own=ghLocal()[L.id],me=save.acct&&save.acct.name?save.acct.name.toLowerCase():'';
+  const okOwn=own&&Array.isArray(own.pts)&&own.pts.length>=2&&own.ms>0;
+  const useOwn=()=>{if(req===GH.req&&okOwn)ghSet(own.pts,true,'',own.ms);};
+  if(!want)useOwn(); /* já aparece o seu recorde; se o 1º do ranking for outra pessoa, troca quando chegar */
+  if(L.xmas||NET===false||!window.fetch){if(want)useOwn();return;}
+  GH.need=()=>ghRpc(L.id,want&&want!=='Um amigo'?want:null).then(r=>{if(req!==GH.req||state==='menu')return;
+    if(!r||(want&&r.player_name.toLowerCase()!==want.toLowerCase())){if(want)useOwn();return;}
+    const mine=!!me&&r.player_name.toLowerCase()===me;
+    if(mine&&okOwn&&own.ms<=r.time_ms+50){if(want)useOwn();return;}
+    ghSet(r.trail,mine,r.player_name,r.time_ms);
+    if(!mine&&!(CHAL&&CHAL.id===L.id))toast('Fantasma de '+r.player_name+': '+fmtR(r.time_ms),3);}).catch(()=>{if(want)useOwn();});} /* busca só quando a partida começa de verdade */
+function ghStep(dt){
+  if(state==='play'&&GH.recOk&&P.rt>=GH.recT){GH.recT+=0.2;if(GH.rec.length<4000)GH.rec.push([Math.round(P.rt*1000),+P.x.toFixed(2),+P.y.toFixed(2),+P.z.toFixed(2)]);else GH.recOk=false;}
+  if(state==='play'&&GH.need){const f=GH.need;GH.need=null;f();}
+  const a=GH.pts;
+  if(!a||(state!=='play'&&state!=='pause')){if(GH.obj&&GH.obj.p.g.visible)ghVis(false);return;}
+  if(state!=='play')return;
+  const o=ghObj(),t=P.rt*1000,n=a.length;
+  while(GH.i<n-2&&a[GH.i+1][0]<=t)GH.i++;
+  for(;GH.yk<=Math.min(GH.i+1,n-1);GH.yk++){const q=a[GH.yk];if(q[2]!=null)continue;const py=a[GH.yk-1][2];let y=groundAt(q[1],q[3],py+2.6);if(LVL.base<-20&&y<=LVL.base+0.01)y=py;q[2]=y;}
+  let x,y,z,show=true;
+  if(t>=a[n-1][0]){x=a[n-1][1];y=a[n-1][2];z=a[n-1][3];
+    if(!GH.done){GH.done=true;toast((GH.own?'Seu recorde':'O fantasma de '+GH.nm)+' chegou: '+fmtR(GH.ms),2.5);}}
+  else{const A=a[GH.i],B=a[GH.i+1],sp=Math.max(1,B[0]-A[0]),u=Math.max(0,Math.min(1,(t-A[0])/sp));
+    const d=Math.hypot(B[1]-A[1],B[3]-A[3]),lim=(GH.dense?14:16)*sp/1000+1.5;
+    if(d>lim){show=false;x=B[1];y=B[2];z=B[3];} /* caiu e voltou na bandeira: some e reaparece */
+    else if(GH.dense){x=A[1]+(B[1]-A[1])*u;y=A[2]+(B[2]-A[2])*u;z=A[3]+(B[3]-A[3])*u;}
+    else{const P0=GH.i>0&&Math.hypot(A[1]-a[GH.i-1][1],A[3]-a[GH.i-1][3])<=lim?a[GH.i-1]:A,P3=GH.i+2<n&&Math.hypot(a[GH.i+2][1]-B[1],a[GH.i+2][3]-B[3])<=lim?a[GH.i+2]:B;
+      const cr=(p0,p1,p2,p3)=>{const u2=u*u,u3=u2*u;return 0.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);};
+      x=cr(P0[1],A[1],B[1],P3[1]);z=cr(P0[3],A[3],B[3],P3[3]);y=A[2]+(B[2]-A[2])*u+(B[2]>A[2]+0.4?Math.sin(Math.PI*u)*0.7:0);}}
+  if(!show){GH.hid=true;ghVis(false);GH.x=x;GH.y=y;GH.z=z;GH.px=x;GH.pz=z;return;}
+  const mv=Math.hypot(x-GH.px,z-GH.pz);
+  if(GH.hid){GH.hid=false;ghVis(true);}
+  else if(mv>0.004){GH.r+=angDiff(Math.atan2(x-GH.px,z-GH.pz),GH.r)*Math.min(1,dt*12);GH.r=Math.atan2(Math.sin(GH.r),Math.cos(GH.r));}
+  GH.v+=(Math.min(14,mv/Math.max(dt,1e-3))-GH.v)*Math.min(1,dt*8);GH.px=x;GH.pz=z;GH.x=x;GH.y=y;GH.z=z;
+  if(!GH.dense&&GH.i+1<n){const A=a[GH.i],B=a[GH.i+1],gy=groundAt(x,z,Math.max(A[2],B[2])+1.0);if(gy>LVL.base+0.01&&Math.abs(gy-y)<2.5)y=gy;GH.y=y;}
+  const onG=GH.dense?y<=groundAt(x,z,y+0.3)+0.25:true;
+  o.p.g.position.set(x,y,z);o.p.g.rotation.y=GH.r;o.sp.position.set(x,y+2.35,z);animPerson(o.p,GH.done?0:GH.v,onG,dt,{});}
+function ghFin(){ /* chamado na chegada, antes do herói ir para a bike dourada */
+  if(GH.recOk&&GH.rec.length>=2)GH.rec.push([Math.round(P.rt*1000),+P.x.toFixed(2),+P.y.toFixed(2),+P.z.toFixed(2)]);}
+function ghWin(t){const ms=Math.round(t*1000),L=LVL;
+  if(GH.recOk&&GH.rec.length>=3){GH.recOk=false;const all=ghLocal(),o=all[L.id];
+    if(!o||!(o.ms>0)||ms<o.ms){all[L.id]={ms,pts:GH.rec};try{localStorage.setItem('mb3d_gh',JSON.stringify(all));}catch(e){try{localStorage.setItem('mb3d_gh',JSON.stringify({[L.id]:{ms,pts:GH.rec}}));}catch(e2){}}}}
+  if(!GH.pts||(CHAL&&CHAL.id===L.id))return;
+  const d=(ms-GH.ms)/1000;
+  $('winT').textContent+=GH.own?(d<0?' Você venceu o seu fantasma por '+(-d).toFixed(1)+'s.':''):
+    d<0?' Você venceu o fantasma de '+GH.nm+' por '+(-d).toFixed(1)+'s!':' O fantasma de '+GH.nm+' foi '+Math.max(0.1,d).toFixed(1)+'s mais rápido.';}
+$('tGh').onclick=()=>{save.ghost=save.ghost===false;persist();syncToggles();if(!ghOn()&&!GH.pick&&!CHAL){GH.pts=null;ghVis(false);}};
+$('rkList').addEventListener('click',e=>{if(rkMode!=='lv')return;const row=e.target.closest('.rkr'),b=row&&row.querySelector('b');if(!b)return;
+  const i=ORDER[rkIdx],nm=b.textContent;if(!unlocked(i)){toast('Libere essa fase para correr contra o fantasma.',3);return;}
+  GH.pick={id:i,name:nm};start(i);});
 /* tela de ranking */
 let rkMode='lv',rkIdx=0;
 function rkSet(m){rkMode=m;for(const [id,k] of [['rkLv','lv'],['rkDay','day'],['rkWk','wk']])$(id).classList.toggle('on',k===m);$('rkPick').style.visibility=m==='lv'?'visible':'hidden';rkLoad();}
@@ -3326,6 +3416,7 @@ async function rkLoad(){const list=$('rkList');list.innerHTML='<div class="sub s
   if(!rows||!rows.length){const d=document.createElement('div');d.className='sub small';d.textContent='Ninguém no ranking ainda. Seja o primeiro!';list.appendChild(d);return;}
   const mine=save.acct&&save.acct.name.toLowerCase();
   const mk=r=>{const d=document.createElement('div');d.className='rkr'+(mine&&r.player_name.toLowerCase()===mine?' me':'');const a=document.createElement('i');a.textContent=r.pos+'º';const b=document.createElement('b');b.textContent=r.player_name;const c=document.createElement('span');c.textContent=fmtR(r.time_ms);d.append(a,b,c);return d;};
+  if(rkMode==='lv'){const h=document.createElement('div');h.className='sub small';h.textContent='Toque num nome para correr contra o fantasma.';list.appendChild(h);}
   const top=rows.slice(0,10),gr=document.createElement('div');gr.className='rkcols'+(top.length<=5?' one':'');for(const r of top)gr.appendChild(mk(r));list.appendChild(gr);
   const me=mine&&rows.slice(10).find(r=>r.player_name.toLowerCase()===mine);if(me)list.appendChild(mk(me));}
 function openRank(){setScreen('rankS');rkSet(rkMode);}
