@@ -309,6 +309,17 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 #root.short #accS input,#root.short #liveS input{height:42px;font-size:16px}
 #root.short #winS .card{gap:14px}#root.short #stars{font-size:36px}
 .vtag{position:absolute;top:calc(var(--st) + 3px);right:calc(var(--sr) + 18px);font-size:11px;font-weight:800;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #0008;pointer-events:none;z-index:5}
+
+/* Desafio do Dia */
+.dcard{gap:8px;text-align:left}.dhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.dhd h1{margin:0}
+.dleft{background:#ff4b3e;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:5px 12px;white-space:nowrap;box-shadow:0 3px 0 #a8241b}
+.dsm{font-size:12.5px;font-weight:800;color:#c9d3e6}.dsm:empty{display:none}
+.dinv{background:rgba(255,210,90,.18);border:1.5px solid #ffd25a;border-radius:12px;padding:6px 10px;font-weight:900;font-size:14px;color:#ffe9a8}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.dcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dlv{font:400 22px/1.1 'Lilita One',sans-serif;color:#ffd25a}.dme{font-weight:900;font-size:15px}.dstr{font-weight:900;font-size:13.5px;color:#9be07a}
+.dtit{font-weight:900;font-size:14px;color:#ffd25a}.drk{display:flex;flex-direction:column;gap:4px}.drk .rkr{padding:4px 10px;font-size:14px}.drk .sub{align-self:flex-start}
+#dayS .row{margin-top:2px}#dayS .row .big{min-width:150px;min-height:46px}#dayS .big:disabled{opacity:.55;font-size:14px}
+#xDay.nw .ic{position:relative}#xDay.nw .ic::after{content:'';position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#ff4b3e;border:2px solid #fff}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
 </head>
@@ -411,6 +422,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 <div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shtabs" id="shopTabs"><button class="tog" data-k="cam">Camisas</button><button class="tog" data-k="bike">Bicicletas</button><button class="tog" data-k="extra">Extras</button></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
 <div class="screen dim" id="medS"><h1 style="font-size:26px">Medalhas</h1><div class="sub" id="medN"></div><div class="mdgrid" id="medGrid"></div><button class="tog" id="medBack">Voltar</button></div>
 <div class="screen dim" id="chalS"><div class="card"><h1 style="font-size:30px">Desafio!</h1><div class="sub" id="chalT"></div><button class="big" id="chalGo">Aceitar o desafio</button><button class="tog" id="chalNo">Agora não</button></div></div>
+<div class="screen dim" id="dayS"><div class="card dcard"><div class="dhd"><div><h1 style="font-size:26px">Fase do Dia</h1><div class="dsm" id="dDate"></div></div><span class="dleft" id="dLeft"></span></div><div class="dinv" id="dInv" style="display:none"></div><div class="dgrid"><div class="dcol"><div class="dsm">Igual pra todo mundo, só hoje</div><div class="dlv" id="dLv"></div><div class="dsm" id="dMod"></div><div class="dme" id="dMe"></div><div class="dstr" id="dStr"></div><div class="dsm" id="dAccT">Entre com sua conta pra seu tempo valer no ranking de hoje.</div></div><div class="dcol"><div class="dtit">Ranking de hoje</div><div class="drk" id="dRk"></div><div class="dsm" id="dYest"></div></div></div><div class="row"><button class="big" id="dGo">Jogar</button><button class="tog" id="dInvB">Chamar amigos</button><button class="tog" id="dAcc">Entrar</button><button class="tog" id="dRkB">Ranking</button><button class="tog" id="dBack">Voltar</button></div></div></div>
 <div class="screen" id="introS"><div id="introTx"></div><button class="tog" id="skipI">Pular intro</button></div>
 <div class="screen dim" id="lvS"><div class="wnav"><button class="mb alt" id="wPrev" aria-label="Mundo anterior">‹</button><div id="wHd"></div><button class="mb alt" id="wNext" aria-label="Próximo mundo">›</button></div><div class="lvls" id="lvGrid"></div><div class="wdots" id="wDots"></div><button class="tog" id="lvBack">Voltar</button></div>
 <div class="screen" id="talkS"><button class="tog" id="tSkip">Pular conversa</button><div id="tBox"><canvas id="tPor" width="104" height="104"></canvas><div id="tMain"><div id="tName"></div><div id="tTxt"></div><div id="tCh"></div></div><div id="tMore">▸</div></div></div>
@@ -578,7 +590,7 @@ window.MBCard={W:W,H:H,draw:draw,
 </script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.21x';
+var APPV='3d-2026.12.21y';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -1236,13 +1248,13 @@ function updMenu(){const stars=LV.reduce((a,l,i)=>a+(!l.city&&!l.xmas&&save.lv[i
   $('mStars').innerHTML='<span class="st">★</span> '+stars+' de '+LVN*3;$('mCoins').innerHTML='<span class="st">●</span> '+(save.coins||0)+' moedas';$('tCoins').textContent=save.coins||0;
   const c=contLevel();$('contSub').textContent=(save.lv[c]?'Jogar de novo: ':'')+(LV[c].isBoss||LV[c].race?'':'Fase '+lvNum(c)+': ')+LV[c].name;
   const op=!!save.lv[0],dd=dailyDef(),wd=weekDef(),dt=save.daily[dkey()],wt=save.week[wkey()];
-  $('xDay').disabled=!op;$('xDayD').textContent=LV[dd.lv].name+' '+dd.mod.name;$('xDayS').textContent=!op?'Termine a fase 1 para liberar':dt?'Seu tempo hoje: '+fmt(dt):'Vale até a meia-noite';$('xDayS').classList.toggle('ok',!!dt);
+  $('xDay').disabled=!op;$('xDayD').textContent=LV[dd.lv].name+' '+dd.mod.name;$('xDayS').textContent=!op?'Termine a fase 1 para liberar':dt?'Seu tempo hoje: '+fmt(dt):'Vale até a meia-noite';$('xDayS').classList.toggle('ok',!!dt);try{dayMenu(op,dt);}catch(e){}
   $('xWeek').disabled=!op;$('xWeekD').textContent=LV[wd.lv].name;$('xWeekS').textContent=!op?'Termine a fase 1 para liberar':wt?'Seu melhor: '+fmt(wt):'Melhor tempo da semana';$('xWeekS').classList.toggle('ok',!!wt);
   $('xCityS').textContent=(save.stat.deliv?'Entregas feitas: '+save.stat.deliv+' · ':'')+'Entregas e portais das fases';
   $('medN2').textContent=MEDALS.filter(m=>save.med[m[0]]).length+' de '+MEDALS.length;
   {const xo=natalOn();$('xXmas').classList.toggle('hide',!xo);if(xo){const n=natalLeft(),r=save.lv[NATAL.id];$('xXmasD').textContent='Papai Noel de bicicleta · até 6 de janeiro'+(r&&r.best?' · recorde '+fmt(r.best):'');$('xXmasS').textContent=(owned('r_natal')?'Camisa de Natal é sua':'Prêmio: camisa de Natal')+(n>1?' · faltam '+n+' dias':n===1?' · só até amanhã':' · último dia!');}}}
 $('xXmas').onclick=()=>{if(!natalOn()){updMenu();return;}start(NATAL.id);};
-$('xCity').onclick=()=>openCity();$('xDay').onclick=()=>startDaily();$('xWeek').onclick=()=>startWeek();
+$('xCity').onclick=()=>openCity();$('xDay').onclick=()=>openDay();$('xWeek').onclick=()=>startWeek();
 /* peças de construção das fases */
 function crateAt(x,z,s,y){y=y||0;const m=rbx(s,s,s,0xc08a4b,x,y+s/2,z,null,0.12,3);rbx(s*1.03,s*0.12,s*1.03,0x8d5a2b,x,y+s*0.9,z,null,0.4,2);rbx(s*1.03,s*0.1,s*1.03,0x8d5a2b,x,y+s*0.1,z,null,0.4,2);col(x-s/2,x+s/2,z-s/2,z+s/2,y+s,'crate');return m;}
 const GRASS=(()=>{const [c,x]=cv(128,128);x.fillStyle='#7cb342';x.fillRect(0,0,128,128);for(let i=0;i<500;i++){x.fillStyle=Math.random()<.5?'rgba(255,255,255,.08)':'rgba(0,60,0,.12)';x.fillRect(Math.random()*128,Math.random()*128,2,3);}return tex(c);})();
@@ -3013,7 +3025,7 @@ function win(){if(MODE&&MODE.type==='live'&&!LVL.race&&!LVL.city){liveFinish();r
   $('winT').textContent='Tempo: '+fmt(t)+(isRec?' (recorde!)':' · Recorde: '+fmt(best))+(P.falls?' · Quedas: '+P.falls:'')+'. Você ganhou '+gain+' moedas para a loja.'+(nh?' Resolveu sem dica: +10.':'')+(LVL.isBoss?' Chefão derrotado!':'');
   if(MODE){const k=MODE.type==='daily'?dkey():wkey(),store=MODE.type==='daily'?save.daily:save.week;const old=store[k];store[k]=old&&old<t?old:t;
     for(const kk of Object.keys(store))if(kk!==k)delete store[kk];persist();$('winT').textContent=(MODE.type==='daily'?'Fase do Dia vencida! ':'Torneio da semana: ')+'tempo '+fmt(t)+(old&&old<t?' · seu melhor: '+fmt(old):' (seu melhor!)')+'. Você ganhou '+(gain+(MODE.type==='daily'?15:0))+' moedas.';}
-  try{ghWin(t);}catch(e){}checkWinMedals();if(LVL.xmas)natalWin();
+  try{dayWin(t);}catch(e){}try{ghWin(t);}catch(e){}checkWinMedals();if(LVL.xmas)natalWin();
   setScreen('winS');say(HK,LVL.xmas?'Feliz Natal, Papai Noel!':'Bike nova, vida nova!',4);updBest();try{cardWin3d(t,st,isRec);}catch(e){}}
 function natalWin(){const nw=!owned('r_natal');if(nw){save.own.r_natal=1;save.own.s_natal=1;save.wear.r='r_natal';save.wear.s='s_natal';persist();applyWear();}
   $('winT').textContent+=nw?' Presente do Papai Noel: camisa de Natal para o Renato e o Sérgio! Já estão vestindo, e dá para trocar na Loja.':' A camisa de Natal já é sua. Chame os amigos: a fase de Natal vai até 6 de janeiro.';}
@@ -3120,8 +3132,8 @@ function checkWinMedals(){const id=LVL.id;if(id===0)medal('f1');if([0,1,2,3,4].e
   if([0,1,2,3,4].every(i=>save.lv[i]&&save.lv[i].stars>=3))medal('allstars');if(HK==='s'&&!LVL.isBoss)medal('sergio');if(!P.hurts&&!LVL.isBoss&&!LVL.race)medal('nohit');if(MODE&&MODE.type==='daily')medal('daily');}
 /* Fase do Dia e torneio da semana (guardados no aparelho) */
 let MODE=null;
-function spDay(){let s;try{s=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){s='';}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){const d=new Date(Date.now()-3*3600e3);s=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');}
+function spDay(){let s;try{s=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(dayNow()));}catch(e){s='';}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){const d=new Date(dayNow()-3*3600e3);s=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');}
   const [y,m,d]=s.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,14))/864e5);}
 function dayStr(n){const t=new Date(Date.UTC(2026,11,14)+n*864e5);return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}
 function weekN(){const n=spDay();const dow=((new Date(Date.UTC(2026,11,14)+n*864e5).getUTCDay())+6)%7;return Math.floor((n-dow)/7);}
@@ -3131,7 +3143,7 @@ function hashStr(x){let h=7;for(const ch of x)h=(h*31+ch.charCodeAt(0))>>>0;retu
 const DMODS=[{id:'noite',name:'à noite'},{id:'coracao',name:'com um coração só'},{id:'relogio',name:'contra o relógio'},{id:'rapido',name:'com tudo mais rápido'}];
 function dailyDef(){const n=spDay();return {lv:((n*3+1)%5+5)%5,mod:DMODS[((n*7+2)%4+4)%4]};}
 function weekDef(){const w=weekN();return {lv:((w*2+3)%5+5)%5};}
-function startDaily(){const d=dailyDef();MODE={type:'daily',mod:d.mod.id,limit:LV[d.lv].par*1.15};start(d.lv,true);if(d.mod.id==='noite')applyEnv(NIGHT);toast('Fase do Dia: '+LV[d.lv].name+' '+d.mod.name+'!',4);}
+function startDaily(){const d=dailyDef();MODE={type:'daily',mod:d.mod.id,limit:LV[d.lv].par*1.15,locked:!save.lv[0]&&!unlocked(d.lv)};start(d.lv,true);if(d.mod.id==='noite')applyEnv(NIGHT);toast('Fase do Dia: '+LV[d.lv].name+' '+d.mod.name+'!',4);}
 function startWeek(){const w=weekDef();MODE={type:'week'};start(w.lv,true);toast('Torneio da semana: '+LV[w.lv].name+'. Faça seu melhor tempo!',4);}
 const NIGHT={fixed:true,top:0x0b1430,hor:0x1d2746,near:25,far:110,hs:0x8090c8,hg:0x2a2018,hi:0.85,sc:0xaab8ff,si:0.8};
 function modeLose(){state='win';clearOnl();hideBubbles();$('winH').textContent='Acabou o tempo!';$('stars').innerHTML='<span>★★★</span>';$('winT').textContent='A Fase do Dia era contra o relógio. Tente de novo, o desafio vale até a meia-noite.';$('nextB').style.display='none';$('botB').style.display='none';
@@ -3257,10 +3269,10 @@ async function accGo(fn){if(accBusy)return;const name=$('accName').value.trim(),
   accBusy=true;$('accT').textContent='Conferindo…';
   try{const r=await rpc(fn,fn==='register_player'?{p_name:name,p_pin:pin,p_progress:{}}:{p_name:name,p_pin:pin});
     if(!r||!r.ok){$('accT').textContent=errTx(r&&r.error);}else{save.acct={name:r.name,token:r.token};persist();$('accPin').value='';accLabel();toast('Oi, '+r.name+'!',2);
-      if(accBackTo==='win'){setScreen('winS');$('onlB').style.display='none';$('onlT').textContent='Pronto! Seus próximos tempos vão para o ranking.';}else openAcc();}
+      if(accBackTo==='day'){openDay();}else if(accBackTo==='win'){setScreen('winS');$('onlB').style.display='none';$('onlT').textContent='Pronto! Seus próximos tempos vão para o ranking.';}else openAcc();}
   }catch(e){$('accT').textContent=NET===false?OFFTX:'Sem conexão agora. Tente de novo.';}accBusy=false;}
 $('accB').onclick=()=>openAcc('menu');$('accIn').onclick=()=>accGo('login_player');$('accNew').onclick=()=>accGo('register_player');
-$('accOut').onclick=()=>{save.acct=null;persist();accLabel();openAcc();};$('accBack').onclick=()=>{if(accBackTo==='win')setScreen('winS');else setScreen('menu');};
+$('accOut').onclick=()=>{save.acct=null;persist();accLabel();openAcc();};$('accBack').onclick=()=>{if(accBackTo==='day')openDay();else if(accBackTo==='win')setScreen('winS');else setScreen('menu');};
 $('onlB').onclick=()=>openAcc('win');
 /* bilhete no começo de cada partida e envio na vitória */
 function netStart(){P.runP=null;if(!save.acct||NET===false||(MODE&&MODE.type==='live')||LVL.city||LVL.xmas)return;
@@ -3288,7 +3300,7 @@ function cardName(){if(save.acct&&save.acct.name)return save.acct.name;try{const
 function cardWhat(id){const L=LV[id];return L.xmas?'a fase de Natal':L.race?'a Corrida MaxBike':L.isBoss?'o chefão '+L.name.replace(/^Chefão( final)?: */,''):'a Fase '+lvNum(id)+' ('+L.name+')';}
 function cardPhase(){const L=LVL;if(MODE&&MODE.type==='daily'){const d=dailyDef();return 'Fase do Dia · '+L.name+' '+d.mod.name;}if(MODE&&MODE.type==='week')return 'Torneio da semana · '+L.name;if(L.xmas)return 'Fase de Natal · '+L.name;if(L.race||L.isBoss)return L.name;return 'Fase '+lvNum(L.id)+' · '+L.name;}
 function cardText(i){if(i._xmas)return 'Alcancei o Papai Noel na fase de Natal do MaxBike 3D em '+i.time+'. Ela vai só até 6 de janeiro. Joga aqui: '+i.link;
-  return 'Fiz '+i._what+' do MaxBike 3D em '+i.time+(i._pt||'')+'. Duvido você me bater!'+(i._can?' Corre contra o meu tempo aqui: ':' Joga aqui: ')+i.link;}
+  return 'Fiz '+i._what+' do MaxBike 3D em '+i.time+(i._pt||'')+'. Duvido você me bater!'+(i._day?' Vale só hoje, corre contra o meu tempo aqui: ':i._can?' Corre contra o meu tempo aqui: ':' Joga aqui: ')+i.link;}
 /* foto da chegada: desenha a cena de novo numa faixa do tamanho da foto do card e copia na hora */
 function cardShot(){const sz=new T.Vector2();renderer.getSize(sz);
   try{const pr=renderer.getPixelRatio(),cw=canvas.width,ch=canvas.height,ar=924/566;let w=cw,h=Math.round(cw/ar);if(h>ch){h=ch;w=Math.round(ch*ar);}
@@ -3301,13 +3313,13 @@ function cardWin3d(t,st,isRec){if(!window.MBCard)return;const run=cardRun,L=LVL,
   if(CHAL&&CHAL.id===id&&!MODE){const d=(ms-CHAL.ms)/1000;$('winT').textContent+=d<0?' Você bateu o tempo de '+CHAL.name+' por '+(-d).toFixed(1)+'s!':' Faltaram '+Math.max(0.1,d).toFixed(1)+'s para bater '+CHAL.name+'. Tente de novo!';
     if(CHAL.locked){delete save.lv[id];persist();$('nextB').style.display='none';updBest();}}
   const can=!MODE&&!L.xmas&&!L.city&&ORDER.includes(id);
-  const link=can?CARD3D+'?d='+id+(nm?'&de='+encodeURIComponent(nm):'')+'&t='+ms:CARD3D;
+  const link=can?CARD3D+'?d='+id+(nm?'&de='+encodeURIComponent(nm):'')+'&t='+ms:(MODE&&MODE.type==='daily'?dayLink(nm,ms):CARD3D);
   const i={mode:'3d',name:nm,phase:cardPhase(),time:fmtR(ms),stars:st,pos:null,posSmall:'no ranking',rec:!!isRec,win:true,night:!!(L.xmas||(MODE&&MODE.mod==='noite')),
     link,title:'MaxBike 3D',cta:L.xmas?'Vem pegar o Papai Noel!':'Duvido você me bater!',wait:true,
-    _what:MODE&&MODE.type==='daily'?'a Fase do Dia':MODE&&MODE.type==='week'?'o torneio da semana':cardWhat(id),_can:can,_xmas:!!L.xmas,_pt:''};
+    _what:MODE&&MODE.type==='daily'?'a Fase do Dia':MODE&&MODE.type==='week'?'o torneio da semana':cardWhat(id),_can:can||!!(MODE&&MODE.type==='daily'),_day:!!(MODE&&MODE.type==='daily'),_xmas:!!L.xmas,_pt:''};
   i.text=cardText(i);MBCard.prepare(i);
   setTimeout(()=>{if(run!==cardRun)return;const ph=state==='win'?cardShot():null;MBCard.update({photo:ph,wait:false});},650);}
-function cardPos3d(pos,mode){const i=window.MBCard&&MBCard.info;if(!i||i.mode!=='3d'||!pos)return;
+function cardPos3d(pos,mode){if(mode==='day'&&pos){save.dpos={k:dkey(),p:pos};persist();}const i=window.MBCard&&MBCard.info;if(!i||i.mode!=='3d'||!pos)return;
   i._pt=mode==='day'?' e estou em '+pos+'º lugar hoje':mode==='week'?' e estou em '+pos+'º na semana':' e fiquei em '+pos+'º no ranking';
   MBCard.update({pos,posSmall:mode==='day'?'hoje':mode==='week'?'na semana':'no ranking',text:cardText(i)});}
 if(window.MBCard)MBCard.setHost(rootEl);
@@ -3403,6 +3415,81 @@ $('tGh').onclick=()=>{save.ghost=save.ghost===false;persist();syncToggles();if(!
 $('rkList').addEventListener('click',e=>{if(rkMode!=='lv')return;const row=e.target.closest('.rkr'),b=row&&row.querySelector('b');if(!b)return;
   const i=ORDER[rkIdx],nm=b.textContent;if(!unlocked(i)){toast('Libere essa fase para correr contra o fantasma.',3);return;}
   GH.pick={id:i,name:nm};start(i);});
+/* ===== Desafio do Dia: tela antes de jogar, ranking de hoje, dias seguidos e link para chamar amigos ===== */
+var DINV=null,DRK={rows:null,k:'',busy:false},DTM=null;
+const DMODTX={noite:'À noite: o farol ajuda a ver o caminho.',coracao:'Com um coração só: cada batida te leva de volta à bandeira, com +10 s.',relogio:'',rapido:'Com tudo mais rápido: o herói corre 20% mais, cuidado nas curvas.'};
+function dayNow(){return Date.now()+(typeof SRVOFF==='number'?SRVOFF:0);}
+function dayLeftMs(){const t=dayNow()-3*3600e3;return 864e5-(((t%864e5)+864e5)%864e5);}
+function dayLeftTx(){const m=Math.max(1,Math.ceil(dayLeftMs()/60000)),h=Math.floor(m/60);return h>0?h+'h '+String(m%60).padStart(2,'0')+'min':m+' min';}
+function dayNice(n){try{return new Date(Date.UTC(2026,11,14)+n*864e5).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});}catch(e){return dayStr(n).split('-').reverse().join('/');}}
+function dayShort(k){const p=String(k).split('-');return p.length===3?p[2]+'/'+p[1]:k;}
+function dayStreak(){const s=save.dstr,n=spDay();if(!s||typeof s.d!=='number')return {n:0,today:false,alive:false};return {n:s.n||0,today:s.d===n,alive:s.d===n||s.d===n-1};}
+function dayBonus(n){return Math.min(25,5*Math.max(0,n-1));}
+function dayInvToday(){return !!(DINV&&DINV.day===dkey());}
+function dayCan(){return !!save.lv[0]||dayInvToday()||dailyDef().lv===0;}
+function dayLink(nm,ms){return CARD3D+'?dia='+dkey()+(nm?'&de='+encodeURIComponent(nm):'')+(ms?'&t='+ms:'');}
+function dayPos(){const p=save.dpos;return p&&p.k===dkey()?p.p:0;}
+/* menu: o cartão da Fase do Dia abre a tela do desafio */
+function dayMenu(op,dt){const b=$('xDay');b.disabled=false;const st=dayStreak(),s=$('xDayS'),ps=dayPos();
+  b.classList.toggle('nw',dayCan()&&!dt);
+  if(dt)s.textContent='Seu tempo hoje: '+fmt(dt)+(ps?' · '+ps+'º lugar':'')+(st.today&&st.n>1?' · '+st.n+' dias seguidos':'');
+  else if(!dayCan())s.textContent='Veja o ranking de hoje · termine a fase 1 para jogar';
+  else if(st.alive&&st.n>0)s.textContent=st.n+(st.n>1?' dias seguidos':' dia')+' · jogue hoje pra não perder';
+  else s.textContent='Novo desafio · acaba em '+dayLeftTx();}
+function openDay(){setScreen('dayS');dayFill();dayLoad();clearInterval(DTM);DTM=setInterval(()=>{if($('dayS').style.display!=='flex'){clearInterval(DTM);return;}$('dLeft').textContent='Acaba em '+dayLeftTx();},20000);}
+function dayFill(){const d=dailyDef(),L=LV[d.lv],n=spDay(),k=dkey(),dt=save.daily[k],st=dayStreak(),ps=dayPos();
+  $('dDate').textContent=dayNice(n);$('dLeft').textContent='Acaba em '+dayLeftTx();
+  $('dLv').textContent=L.name+' '+d.mod.name;
+  $('dMod').textContent=d.mod.id==='relogio'?'Contra o relógio: chegue em até '+fmt(L.par*1.15)+'.':DMODTX[d.mod.id]||'';
+  const inv=$('dInv');inv.style.display='none';
+  if(DINV){inv.style.display='';inv.textContent=DINV.day===k?(DINV.ms?DINV.name+' fez o desafio de hoje em '+fmtR(DINV.ms)+'. Consegue bater?':DINV.name+' te chamou pro desafio de hoje!'):'O desafio que '+DINV.name+' mandou era do dia '+dayShort(DINV.day)+'. O de hoje é outra fase:';}
+  $('dMe').textContent=dt?'Seu tempo hoje: '+fmt(dt)+(ps?' · '+ps+'º lugar':''):'Você ainda não jogou hoje.';
+  const nx=st.today?st.n+1:st.alive?st.n+1:1;
+  $('dStr').textContent=st.today?(st.n>1?st.n+' dias seguidos! ':'')+'Volte amanhã: o próximo dia vale +'+(15+dayBonus(st.n+1))+' moedas.':st.alive&&st.n>0?st.n+(st.n>1?' dias seguidos':' dia')+'. Vença hoje pra não perder a sequência (+'+(15+dayBonus(nx))+' moedas).':'Vença hoje e ganhe +15 moedas. Cada dia seguido vale mais.';
+  const can=dayCan();if(!can&&!dt)$('dStr').textContent='Termine a fase 1 pra jogar o desafio de cada dia e ganhar moedas.';$('dGo').disabled=!can;$('dGo').textContent=!can?'Termine a fase 1 para jogar':dt?'Jogar de novo':'Jogar';
+  $('dAcc').style.display=save.acct?'none':'';$('dAccT').style.display=save.acct?'none':'';
+  dayRows();}
+function dayRows(){const box=$('dRk');box.innerHTML='';const k=dkey();
+  const msg=t=>{const d=document.createElement('div');d.className='sub small';d.textContent=t;box.appendChild(d);};
+  if(DRK.k!==k||!DRK.rows){msg(NET===false?'O ranking aparece no site do jogo.':'Carregando…');return;}
+  const rows=DRK.rows,mine=save.acct&&save.acct.name.toLowerCase();
+  if(!rows.length)msg('Ninguém jogou hoje ainda. Seja o primeiro!');
+  const mk=r=>{const d=document.createElement('div');d.className='rkr'+(mine&&r.player_name.toLowerCase()===mine?' me':'');const a=document.createElement('i');a.textContent=r.pos+'º';const b=document.createElement('b');b.textContent=r.player_name;const c=document.createElement('span');c.textContent=fmtR(r.time_ms);d.append(a,b,c);return d;};
+  for(const r of rows.slice(0,5))box.appendChild(mk(r));
+  const me=mine&&rows.slice(5).find(r=>r.player_name.toLowerCase()===mine);if(me)box.appendChild(mk(me));
+  const y=DRK.y;$('dYest').textContent=y?'Campeão de ontem: '+y.player_name+' ('+fmtR(y.time_ms)+')':'';}
+async function dayLoad(){if(DRK.busy)return;DRK.busy=true;
+  try{const inf=await rpc('mb3d_info',{});if(inf&&inf.ok&&inf.now){const sv=Date.parse(inf.now);if(sv&&Math.abs(sv-Date.now()-SRVOFF)>60e3){SRVOFF=sv-Date.now();}}}catch(e){}
+  const k=dkey();
+  try{const [rows,y]=await Promise.all([rpc('get_ranking_day3d',{p_limit:50}),rpc('get_ranking_day3d',{p_day:dayStr(spDay()-1),p_limit:1}).catch(()=>null)]);
+    DRK={rows:Array.isArray(rows)?rows:[],y:Array.isArray(y)&&y[0]?y[0]:null,k,busy:false};
+    const mine=save.acct&&save.acct.name.toLowerCase(),me=mine&&DRK.rows.find(r=>r.player_name.toLowerCase()===mine);if(me){save.dpos={k,p:me.pos};persist();}
+  }catch(e){DRK.busy=false;}
+  DRK.busy=false;if($('dayS').style.display==='flex')dayFill();}
+function dayGo(){if(!dayCan())return;startDaily();if(dayInvToday()&&DINV.ms)setTimeout(()=>{if(state==='play')toast('Tempo para bater: '+fmtR(DINV.ms)+' ('+DINV.name+')',4);},4400);}
+function dayShare(){const nm=cardName(),k=dkey(),dt=save.daily[k],ms=dt?Math.round(dt*1000):0,url=dayLink(nm,ms),d=dailyDef();
+  const txt=(dt?'Fiz a Fase do Dia do MaxBike 3D em '+fmtR(ms)+(dayPos()?' e estou em '+dayPos()+'º lugar hoje':'')+'. Duvido você me bater! Vale só hoje:':'Bora jogar a Fase do Dia do MaxBike 3D? Hoje é '+LV[d.lv].name+' '+d.mod.name+', vale só até a meia-noite:');
+  if(navigator.share)navigator.share({title:'MaxBike 3D',text:txt,url}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Link copiado! Mande pros amigos.',2.4),()=>toast('Não consegui copiar o link.',2));
+  else toast('Não consegui copiar o link.',2);}
+/* vitória na Fase do Dia: sequência de dias, moedas extras e comparação com quem chamou */
+function dayWin(t){if(!MODE||MODE.type!=='daily')return;const n=spDay(),s=save.dstr;let add=0,line='';
+  if(!s||s.d!==n){const c=s&&s.d===n-1?(s.n||0)+1:1;save.dstr={d:n,n:c};add=dayBonus(c);if(add){save.coins=(save.coins||0)+add;save.stat.earned=(save.stat.earned||0)+add;}
+    line=c>1?' '+c+' dias seguidos'+(add?': +'+add+' moedas extras.':'!'):' Volte amanhã pra começar uma sequência e ganhar mais moedas.';}
+  if(MODE.locked){delete save.lv[LVL.id];$('nextB').style.display='none';}
+  persist();try{updBest();}catch(e){}
+  if(line)$('winT').textContent+=line;
+  if(dayInvToday()&&DINV.ms){const d=(Math.round(t*1000)-DINV.ms)/1000;$('winT').textContent+=d<0?' Você bateu o tempo de '+DINV.name+' por '+(-d).toFixed(1)+'s!':' Faltaram '+Math.max(0.1,d).toFixed(1)+'s para bater '+DINV.name+'.';}}
+/* link do amigo: ?dia=AAAA-MM-DD&de=NOME&t=MS */
+function dayFromLink(){const q=new URLSearchParams(location.search);if(!q.has('dia'))return false;
+  const dd=String(q.get('dia')||''),tt=parseInt(q.get('t'),10),nn=String(q.get('de')||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16);
+  q.delete('dia');q.delete('de');q.delete('t');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dd)||(typeof LIVE!=='undefined'&&LIVE))return false;
+  DINV={day:dd,name:nn.length>=2?nn:'Um amigo',ms:tt>0&&tt<36e5?tt:0};
+  if(state==='intro'){endIntro();save.introSeen=false;persist();}
+  openDay();return true;}
+$('dGo').onclick=dayGo;$('dInvB').onclick=dayShare;$('dRkB').onclick=()=>{rkMode='day';openRank();};
+$('dAcc').onclick=()=>openAcc('day');$('dBack').onclick=()=>{if(DINV&&!save.introSeen&&!window.__mbGL){DINV=null;setScreen('menu');playIntro();return;}setScreen('menu');};
 /* tela de ranking */
 let rkMode='lv',rkIdx=0;
 function rkSet(m){rkMode=m;for(const [id,k] of [['rkLv','lv'],['rkDay','day'],['rkWk','wk']])$(id).classList.toggle('on',k===m);$('rkPick').style.visibility=m==='lv'?'visible':'hidden';rkLoad();}
@@ -3555,6 +3642,7 @@ $('liveBack').onclick=()=>{if(LIVE&&LIVE.st==='fin'){MODE=null;state='menu';rese
 $('lvShare').onclick=()=>{const L=LIVE;if(!L)return;const url=SITE3D+'?sala='+L.code,txt='Corre comigo no MaxBike 3D! Sala '+L.code;
   if(navigator.share)navigator.share({title:'MaxBike 3D',text:txt,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Link copiado!',2),()=>toast('Código da sala: '+L.code,3));else toast('Código da sala: '+L.code,3);};
 try{const q=new URLSearchParams(location.search),c=String(q.get('sala')||'').toUpperCase();if(/^[A-HJ-NP-Z2-9]{6}$/.test(c)){q.delete('sala');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''));setScreen('liveS');liveJoin(c);}}catch(e){}
+try{dayFromLink();}catch(e){}
 try{const q=new URLSearchParams(location.search);if(q.has('d')){const d=parseInt(q.get('d'),10),tt=parseInt(q.get('t'),10),nn=String(q.get('de')||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16);q.delete('d');q.delete('de');q.delete('t');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''));if(!LIVE&&ORDER.includes(d)&&LV[d]&&!LV[d].city&&tt>0&&tt<36e5){CHAL0={id:d,name:nn.length>=2?nn:'Um amigo',ms:tt};if(state==='intro'){endIntro();save.introSeen=false;persist();}$('chalT').textContent=CHAL0.name+' fez '+cardWhat(d)+' em '+fmtR(tt)+'. Consegue fazer mais rápido?';setScreen('chalS');}}}catch(e){}
 })();
 /*END*/
