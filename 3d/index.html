@@ -295,6 +295,27 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 /* Loja */
 #root.short .card .shgrid{gap:6px}
 #root.short .card .shgrid.many{grid-template-columns:repeat(5,minmax(0,1fr))}
+.shgrid.gar{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:7px}
+.shgrid.gar .bkwrap{grid-row:1/span 3;grid-column:1;display:flex}
+.bkst{flex:1;border-radius:14px;background:linear-gradient(180deg,#3a5078,#28385a);box-shadow:0 3px 0 #121a2c;padding:8px 10px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.bkh{font-family:'Lilita One',sans-serif;color:#ffd25a;font-size:18px;font-weight:400}
+.bkr{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.bkr span{width:68px;flex:none}
+.bkr i{position:relative;flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.38)}
+.bkr em{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffb703,#ffd25a);border-radius:5px;transition:width .3s}
+.bkr u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;border-radius:1px}
+.bkcv{width:100%;height:auto;border-radius:10px;display:block;background:#1f3152}
+.bkst small{font-size:10.5px;opacity:.88;line-height:1.25;margin-top:auto}
+.shc.bkc{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;text-align:left;column-gap:7px;row-gap:3px;padding:6px 7px}
+.shc.bkc .sw{grid-row:1/span 2;width:30px;height:30px;align-self:start}
+.shc.bkc b{line-height:1.15}
+.shc.bkc .tog{grid-column:1/span 2;min-height:30px;width:100%;padding:0 6px}
+.shc.bkc.cur{box-shadow:0 0 0 2px #ffd25a,0 3px 0 #121a2c}
+.sw.bki{background:#1f3152!important}
+.sw.bki svg{width:72%;height:72%}
+.shc .bkd{display:flex;flex-direction:column;gap:1px;min-height:0;opacity:1}
+.bkd em{font-style:normal;font-size:11.5px;line-height:1.2;font-weight:700}
+.bkg{color:#9df2b0}.bkb{color:#ffb4a6}
 #root.short .shc{padding:5px 6px;gap:2px;border-radius:12px}#root.short .shc b{font-size:12px;line-height:1.15}#root.short .shc span{font-size:10.5px;line-height:1.2}
 #root.short .sw{width:28px;height:28px}#root.short .sw.ic{font-size:15px}
 #root.short .shc .tog{min-height:30px;font-size:13px}
@@ -420,7 +441,7 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
     <button class="tog" id="win2menu">Voltar ao início</button>
   </div>
 </div>
-<div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shtabs" id="shopTabs"><button class="tog" data-k="cam">Camisas</button><button class="tog" data-k="bike">Bicicletas</button><button class="tog" data-k="extra">Extras</button></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
+<div class="screen dim" id="shopS"><h1 style="font-size:26px">Loja MaxBike</h1><div class="sub" id="coinS"></div><div class="shtabs" id="shopTabs"><button class="tog" data-k="cam">Camisas</button><button class="tog" data-k="bike">Bicicletas</button><button class="tog" data-k="gar">Garagem</button><button class="tog" data-k="extra">Extras</button></div><div class="shgrid" id="shopGrid"></div><button class="tog" id="shopBack">Voltar</button></div>
 <div class="screen dim" id="medS"><h1 style="font-size:26px">Medalhas</h1><div class="sub" id="medN"></div><div class="mdgrid" id="medGrid"></div><button class="tog" id="medBack">Voltar</button></div>
 <div class="screen dim" id="chalS"><div class="card"><h1 style="font-size:30px">Desafio!</h1><div class="sub" id="chalT"></div><button class="big" id="chalGo">Aceitar o desafio</button><button class="tog" id="chalNo">Agora não</button></div></div>
 <div class="screen dim" id="dayS"><div class="card dcard"><div class="dhd"><div><h1 style="font-size:26px">Fase do Dia</h1><div class="dsm" id="dDate"></div></div><span class="dleft" id="dLeft"></span></div><div class="dinv" id="dInv" style="display:none"></div><div class="dgrid"><div class="dcol"><div class="dsm">Igual pra todo mundo, só hoje</div><div class="dlv" id="dLv"></div><div class="dsm" id="dMod"></div><div class="dme" id="dMe"></div><div class="dstr" id="dStr"></div><div class="dsm" id="dAccT">Entre com sua conta pra seu tempo valer no ranking de hoje.</div></div><div class="dcol"><div class="dtit">Ranking de hoje</div><div class="drk" id="dRk"></div><div class="dsm" id="dYest"></div></div></div><div class="row"><button class="big" id="dGo">Jogar</button><button class="tog" id="dInvB">Chamar amigos</button><button class="tog" id="dAcc">Entrar</button><button class="tog" id="dRkB">Ranking</button><button class="tog" id="dBack">Voltar</button></div></div></div>
@@ -591,7 +612,7 @@ window.MBCard={W:W,H:H,draw:draw,
 </script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.22a';
+var APPV='3d-2026.12.22b';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -2346,9 +2367,9 @@ function cityUpdate(dt,L){
 function cityStep(dt){
   let jx=inp.jx,jy=inp.jy;const [kx,ky]=keyAxes();if(kx||ky){jx=kx;jy=ky;}
   const thr=jy>0.12?Math.min(1,jy*1.2):0,brake=jy<-0.3;
-  P.rot-=(Math.abs(jx)>0.12?jx:0)*2.3*dt*(0.45+0.55*Math.min(1,Math.abs(P.v)/6));
-  let top=thr*12.5*spdMul();if(brake)top=P.v>0.6?0:-3;
-  P.v+=(top-P.v)*Math.min(1,dt*(brake&&P.v>0.6?3.2:top>P.v?1.3:1.6));
+  P.rot-=(Math.abs(jx)>0.12?jx:0)*2.3*BK.turn*dt*(0.45+0.55*Math.min(1,Math.abs(P.v)/6));
+  let top=thr*12.5*bkTop(jx);if(brake)top=P.v>0.6?0:-3;
+  P.v+=(top-P.v)*Math.min(1,dt*(brake&&P.v>0.6?3.2:top>P.v?1.3*BK.acc:1.6));
   const ox=P.x,oz=P.z;const _wd=wxDir(dt);P.x+=_wd[0]*P.v*dt+P.kx*dt;P.z+=_wd[1]*P.v*dt+P.kz*dt;const kd=Math.pow(0.02,dt);P.kx*=kd;P.kz*=kd;
   pushOut();const moved=Math.hypot(P.x-ox,P.z-oz),exp=Math.abs(P.v)*dt;if(exp>0.05&&moved<exp*0.5)P.v*=Math.pow(0.05,dt);
   trkAir(dt);
@@ -2513,10 +2534,10 @@ function racePlace(){if(MODE&&MODE.type==='live')return livePlace();const L=LVL;
 function raceStep(dt){const L=LVL;
   let jx=inp.jx,jy=inp.jy;const [kx,ky]=keyAxes();if(kx||ky){jx=kx;jy=ky;}
   const go=L.count<=0&&!P.raceDone;
-  if(go){P.rot-=(Math.abs(jx)>0.12?jx:0)*2.4*dt*(0.6+0.4*Math.min(1,P.v/8));
-    let top=jy<-0.4?3:13.2*spdMul();if(P.boost>0){P.boost-=dt;top=20;}
-    P.v+=(top-P.v)*Math.min(1,dt*(top>P.v?1.1:2.5));
-    if(inp.act&&!trkAct()){inp.act=false;if(P.turbo>0&&P.boost<=0){P.turbo--;P.boost=1.6;P.v=Math.max(P.v,16);sfx.jump();toast('Turbo!',0.8);}else if(P.turbo<=0)toast('Acabou o turbo',1);}
+  if(go){P.rot-=(Math.abs(jx)>0.12?jx:0)*2.4*BK.turn*dt*(0.6+0.4*Math.min(1,P.v/8));
+    let top=jy<-0.4?3:13.2*bkTop(jx);if(P.boost>0){P.boost-=dt;top=20;}
+    P.v+=(top-P.v)*Math.min(1,dt*(top>P.v?1.1*BK.acc:2.5));
+    if(inp.act&&!trkAct()){inp.act=false;if(P.turbo>0&&P.boost<=0){P.turbo--;P.boost=1.6*BK.boost;P.v=Math.max(P.v,16);sfx.jump();toast('Turbo!',0.8);}else if(P.turbo<=0)toast('Acabou o turbo',1);}
     for(const [x,z] of L.pads)if(Math.abs(P.x-x)<1.6&&Math.abs(P.z-z)<1.9&&P.boost<0.6){P.boost=1.0;P.v=Math.max(P.v,17);}
   }else{P.v*=Math.pow(0.2,dt);inp.act=false;}
   const ox=P.x,oz=P.z;const _wd=wxDir(dt);P.x+=_wd[0]*P.v*dt+P.kx*dt;P.z+=_wd[1]*P.v*dt+P.kz*dt;const kd=Math.pow(0.02,dt);P.kx*=kd;P.kz*=kd;
@@ -2749,7 +2770,7 @@ function wxPost(e){const k=WXS.k,wet=k==='chuva';WETU.value=wet?1:0;WXG=wet?0.5:
   for(const c of sky.children)if(c.isSprite&&c!==sunGlow){c.material.color.set(wet?(WXS.dark?0x3a4150:0x858e98):k==='neblina'?0xe2e7eb:0xffffff);c.material.opacity=wet?0.97:k==='neblina'?0.25:0.85;}
   try{DUST.u.uC.value.set(wet?0xcfd9e2:0xc9b99c);if(wet)DUSTL=WXS.dark?0.35:0.8;}catch(x){}
   const L=wxLight();L.s.visible=WXS.dark;if(L.beam)L.beam.visible=WXS.dark;if(L.lens)L.lens.visible=WXS.dark;}
-function wxDir(dt){if(WXG>=1||P.sdir==null){P.sdir=P.rot;}else{const d=angDiff(P.rot,P.sdir);if(Math.abs(d)>1.3)P.sdir=P.rot;else P.sdir+=d*Math.min(1,dt*5.5);}return [Math.sin(P.sdir),Math.cos(P.sdir)];}
+function wxDir(dt){if(WXG>=1||P.sdir==null){P.sdir=P.rot;}else{const d=angDiff(P.rot,P.sdir);if(Math.abs(d)>1.3)P.sdir=P.rot;else P.sdir+=d*Math.min(1,dt*5.5*BK.grip);}return [Math.sin(P.sdir),Math.cos(P.sdir)];}
 const _wxV=new T.Vector3();
 function wxStep(dt,riding){
   if(WXR&&WXR.visible){const u=WXR.material.uniforms;u.uT.value=clock%600;u.uC.value.copy(camera.getWorldPosition(_wxV));}
@@ -3232,9 +3253,9 @@ function swatch(sw,it){const hx=c=>'#'+c.toString(16).padStart(6,'0');
   else if(it.id==='s_regata')sw.style.background='linear-gradient(90deg,#c98d64 0 24%,#f6f3ec 24% 76%,#c98d64 76%)';
   else sw.style.background=hx(it.color);}
 var SHOPT='cam';
-function openShop(){rd2d();adopt2d();applyWear();const g=$('shopGrid');g.innerHTML='';$('coinS').textContent='Moedas: '+save.coins;
+function openShop(){rd2d();adopt2d();applyWear();const g=$('shopGrid');g.innerHTML='';g.classList.remove('gar');$('coinS').textContent='Moedas: '+save.coins;
   for(const b of document.querySelectorAll('#shopTabs button'))b.classList.toggle('on',b.dataset.k===SHOPT);
-  for(const it of SHOP){const cat=it.hero?'cam':it.kind==='bike'?'bike':'extra';if(cat!==SHOPT)continue;
+  if(SHOPT==='gar')openGarage(g);else for(const it of SHOP){const cat=it.hero?'cam':it.kind==='bike'?'bike':'extra';if(cat!==SHOPT)continue;
     if(it.hero&&it.hero!==HK)continue;if(it.xmas&&!owned(it.id)&&!natalOn())continue;const c=document.createElement('div');c.className='shc';
     const sw=document.createElement('div');sw.className='sw';swatch(sw,it);
     const nm=document.createElement('b');nm.textContent=it.name;const ds=document.createElement('span');
@@ -3248,10 +3269,104 @@ function openShop(){rd2d();adopt2d();applyWear();const g=$('shopGrid');g.innerHT
     else if(it.id==='coracao'){bt.textContent='Comprado';bt.classList.add('on');}
     else{const k=it.id==='capacete'?'helmet':it.id;const on=!!save.wear[k];bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{save.wear[k]=!save.wear[k];persist();applyWear();openShop();};}
     c.append(sw,nm,ds,bt);g.appendChild(c);}
-  g.classList.toggle('many',g.children.length>5);setScreen('shopS');}
+  g.classList.toggle('many',SHOPT!=='gar'&&g.children.length>5);setScreen('shopS');}
 for(const b of document.querySelectorAll('#shopTabs button'))b.onclick=()=>{SHOPT=b.dataset.k;openShop();};
 addEventListener('storage',e=>{if(e.key!=='cipo-dourado')return;rd2d();try{applyWear();}catch(er){}if($('shopS').style.display==='flex')openShop();});
 adopt2d();setTimeout(()=>{try{applyWear();}catch(e){}},0);
+/* ===== Garagem da bike: pneu, guidão e marcha ===== */
+/* cada peça ganha numa coisa e perde em outra; nenhuma passa muito da velocidade da bike original.
+   Na Corrida (a única corrida de bike com ranking) as combinações ficam com o tempo parecido com o da bike original (testado com robô, no seco e na chuva). */
+const BKP=[
+  {id:'pn_def',slot:'pn',name:'Pneu original',price:0,good:'Equilibrado',bad:''},
+  {id:'pn_trilha',slot:'pn',name:'Pneu de trilha',price:45,good:'Agarra na chuva',bad:'Arranca mais devagar'},
+  {id:'pn_liso',slot:'pn',name:'Pneu liso',price:45,good:'Arranca rápido',bad:'Escorrega na chuva'},
+  {id:'gd_def',slot:'gd',name:'Guidão original',price:0,good:'Equilibrado',bad:''},
+  {id:'gd_bmx',slot:'gd',name:'Guidão BMX',price:55,good:'Manobras mais rápidas',bad:'Curva mais aberta'},
+  {id:'gd_corr',slot:'gd',name:'Guidão de corrida',price:55,good:'Curva fechada',bad:'Perde força na curva'},
+  {id:'mc_def',slot:'mc',name:'Marcha original',price:0,good:'Equilibrada',bad:''},
+  {id:'mc_leve',slot:'mc',name:'Marcha leve',price:65,good:'Arranca muito rápido',bad:'Menos velocidade na reta'},
+  {id:'mc_pes',slot:'mc',name:'Marcha pesada',price:65,good:'Mais velocidade na reta',bad:'Demora pra embalar'}];
+/* fatores: top = velocidade máxima, acc = arranque, turn = curva, grip = segura na chuva, trick = duração da manobra, cl = perde velocidade virando forte, boost = duração do turbo */
+const BKF={pn_def:{},pn_trilha:{acc:0.88,grip:1.7,turn:1.03},pn_liso:{acc:1.12,grip:0.55,top:0.985},
+  gd_def:{},gd_bmx:{trick:0.8,turn:0.9},gd_corr:{turn:1.22,cl:0.14},
+  mc_def:{},mc_leve:{acc:1.45,top:0.95},mc_pes:{top:1.035,acc:0.62,boost:0.8}};
+const BKSLOTS=[['pn','Pneu'],['gd','Guidão'],['mc','Marcha']];
+const BK={top:1,acc:1,turn:1,grip:1,trick:1,cl:0,boost:1};
+function bkOwned(id){return /_def$/.test(id)||!!(save.own&&save.own[id]);}
+function bkGet(sl){const v=save.bk&&save.bk[sl];return v&&bkOwned(v)&&BKP.some(p=>p.id===v&&p.slot===sl)?v:sl+'_def';}
+function bkCalc(ids){const o={top:1,acc:1,turn:1,grip:1,trick:1,cl:0,boost:1};
+  for(const id of ids){const f=BKF[id]||{};for(const k in f){if(k==='cl')o.cl+=f[k];else o[k]*=f[k];}}return o;}
+function bkApply(){Object.assign(BK,bkCalc(BKSLOTS.map(s=>bkGet(s[0]))));TRKD.flip.d=0.52*BK.trick;TRKD.spin.d=0.42*BK.trick;try{bkLook();}catch(e){}}
+/* velocidade máxima da bike: as peças, e não o tênis (o tênis é para correr a pé) */
+function bkTop(jx){return BK.top*(1-BK.cl*Math.max(0,Math.min(1,(Math.abs(jx||0)-0.5)*2)))*(MODE&&MODE.mod==='rapido'?1.2:1);}
+/* ---- aparência das peças na bike do Renato ---- */
+function bkSeg(a,b,r,m,par){const d=new T.Vector3().subVectors(b,a),L=d.length();const t=mk(new T.CylinderGeometry(r,r,L,8),m,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,par);t.quaternion.setFromUnitVectors(_up,d.normalize());return t;}
+function bkBuild(b){if(b.userData.bk)return b.userData.bk;const V=(x,y,z)=>new T.Vector3(x,y,z),R={pn:{},gd:{},mc:{}};
+  const blk=M(0x1a1a1a),chrome=Mshiny(0xd9dee4,90),dark=M(0x222222);
+  /* pneus: trilha (grosso, com cravos) e liso (fino, com faixa amarela) */
+  R.pn.def=[];R.pn.pn_trilha=[];R.pn.pn_liso=[];
+  for(const wg of b.userData.wheels){for(const o of wg.children)if(o.isMesh&&o.geometry&&o.geometry.type==='TorusGeometry'&&o.geometry.parameters.radius>0.33)R.pn.def.push(o);
+    const tg=new T.Group();wg.add(tg);mk(new T.TorusGeometry(0.34,0.072,8,28),M(0x2a2420),0,0,0,tg).rotation.y=Math.PI/2;
+    const kn=new T.BoxGeometry(0.15,0.045,0.06);for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const k=mk(kn,M(0x1c1814),0,Math.sin(a)*0.405,Math.cos(a)*0.405,tg);k.rotation.x=-a;}
+    tg.visible=false;R.pn.pn_trilha.push(tg);
+    const lg=new T.Group();wg.add(lg);mk(new T.TorusGeometry(0.345,0.034,8,30),blk,0,0,0,lg).rotation.y=Math.PI/2;
+    for(const sx of [-1,1])mk(new T.TorusGeometry(0.328,0.007,5,30),M(0xffc300),sx*0.03,0,0,lg).rotation.y=Math.PI/2;
+    lg.visible=false;R.pn.pn_liso.push(lg);}
+  /* guidão: o original é a barra reta e as manoplas na altura 1.05 */
+  R.gd.def=[];for(const o of b.children)if(o.isMesh&&Math.abs(o.position.y-1.05)<0.01&&Math.abs(o.position.z-0.36)<0.01)R.gd.def.push(o);
+  const bm=new T.Group();b.add(bm);
+  for(const sx of [-1,1]){bkSeg(V(sx*0.07,1.05,0.36),V(sx*0.2,1.24,0.36),0.022,chrome,bm);rbx(0.1,0.055,0.055,M(0x2b6fd6),sx*0.34,1.24,0.36,bm,0.48,2);}
+  bkSeg(V(-0.32,1.24,0.36),V(0.32,1.24,0.36),0.022,chrome,bm);bkSeg(V(-0.13,1.15,0.36),V(0.13,1.15,0.36),0.018,chrome,bm);bkSeg(V(-0.08,1.05,0.36),V(0.08,1.05,0.36),0.03,dark,bm);
+  bm.visible=false;R.gd.gd_bmx=[bm];
+  const dr=new T.Group();b.add(dr);bkSeg(V(-0.21,1.05,0.36),V(0.21,1.05,0.36),0.022,blk,dr);
+  for(const sx of [-1,1]){let p=V(sx*0.21,1.05,0.36);const pts=[V(sx*0.21,1.05,0.44)];for(let i=1;i<=5;i++){const a=i/5*Math.PI;pts.push(V(sx*0.21,0.965+Math.cos(a)*0.085,0.44+Math.sin(a)*0.085));}pts.push(V(sx*0.21,0.88,0.37));
+    for(const q of pts){bkSeg(p,q,0.022,blk,dr);p=q;}rbx(0.035,0.05,0.07,M(0x3a3a3a),sx*0.21,1.06,0.36,dr,0.4,2);}
+  dr.visible=false;R.gd.gd_corr=[dr];
+  /* marcha: leve = catraca grande atrás; pesada = coroa grande na frente (gira com o pedal) */
+  R.mc.def=[];const lv=new T.Group();lv.position.set(0.06,0.38,-0.55);b.add(lv);
+  [0.15,0.12,0.09,0.065].forEach((r,i)=>{cyl(r,r,0.012,i%2?0x9aa1a8:0xc9ced4,i*0.016,0,0,lv,18).rotation.z=Math.PI/2;});lv.visible=false;R.mc.mc_leve=[lv];
+  const cg=b.userData.crank,hv=new T.Group();(cg||b).add(hv);hv.position.set(0.06,0,0);
+  cyl(0.19,0.19,0.014,0xc9ced4,0,0,0,hv,28).rotation.z=Math.PI/2;mk(new T.TorusGeometry(0.19,0.014,5,36),M(0x55595e),0,0,0,hv).rotation.y=Math.PI/2;
+  for(let i=0;i<5;i++){const s=rbx(0.012,0.3,0.03,M(0x8a9097),0.008,0,0,hv,0.2,1);s.rotation.x=i/5*Math.PI;}
+  hv.visible=false;R.mc.mc_pes=[hv];
+  b.userData.bk=R;return R;}
+function bkShow(b,ids){const R=bkBuild(b);for(const [sl] of BKSLOTS){const cur=ids[sl];for(const k in R[sl]){const on=k==='def'?cur===sl+'_def':k===cur;for(const o of R[sl][k])o.visible=on;}}}
+function bkLook(){const ids={};for(const [sl] of BKSLOTS)ids[sl]=bkGet(sl);bkShow(heroBike,ids);}
+/* ---- tela da garagem (aba da Loja) ---- */
+const BKSTAT=[['Velocidade','top',f=>50+(f.top-1)*600],['Arranque','acc',f=>50+(f.acc-1)*40],['Curva','turn',f=>50+(f.turn-1)*110-f.cl*120],['Na chuva','grip',f=>50+Math.log2(f.grip)*22],['Manobras','trick',f=>50+(1/f.trick-1)*160]];
+function bkIcon(sl,id){const st='fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if(sl==='pn')return '<svg viewBox="0 0 24 24" '+st+'><circle cx="12" cy="12" r="'+(id==='pn_liso'?8.5:9)+'" stroke-width="'+(id==='pn_trilha'?3.6:id==='pn_liso'?1.6:2.6)+'"/><circle cx="12" cy="12" r="2.2"/>'+(id==='pn_trilha'?'<path d="M12 .8v2.4M12 20.8v2.4M.8 12h2.4M20.8 12h2.4M4.1 4.1l1.7 1.7M18.2 18.2l1.7 1.7M4.1 19.9l1.7-1.7M18.2 5.8l1.7-1.7"/>':id==='pn_liso'?'<circle cx="12" cy="12" r="6.3" stroke="#ffc300" stroke-width="1.2"/>':'')+'</svg>';
+  if(sl==='gd')return '<svg viewBox="0 0 24 24" '+st+'>'+(id==='gd_bmx'?'<path d="M9 17 6 8M15 17l3-9M3 8h18M7.5 12.5h9M12 17v5"/>':id==='gd_corr'?'<path d="M5 9h14M5 9c-3 0-3 7 0 7M19 9c3 0 3 7 0 7M12 9v12"/>':'<path d="M3 10h18M2 10h3M19 10h3M12 10v11"/>')+'</svg>';
+  return '<svg viewBox="0 0 24 24" '+st+'><circle cx="12" cy="12" r="'+(id==='mc_leve'?4.5:id==='mc_pes'?8.5:6.5)+'"/><circle cx="12" cy="12" r="1.6"/>'+(id==='mc_leve'?'<circle cx="12" cy="12" r="7.5" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="12" r="10" stroke-dasharray="1.6 1.6"/>':'<circle cx="12" cy="12" r="'+(id==='mc_pes'?10.4:8.4)+'" stroke-dasharray="1.6 1.6"/>')+'</svg>';}
+function bkStatsHtml(){const f=BK;let h='<div class="bkst"><b class="bkh">Sua bike</b><canvas class="bkcv" width="320" height="150"></canvas>';
+  for(const [nm,k,fn] of BKSTAT){const v=Math.max(8,Math.min(96,fn(f)));h+='<div class="bkr"><span>'+nm+'</span><i><em style="width:'+v.toFixed(0)+'%"></em><u></u></i></div>';}
+  return h+'<small>A risca branca é a bike original. As peças foram ajustadas para não dar vantagem na Corrida do ranking.</small></div>';}
+/* foto da bike montada: desenha num canto do canvas do jogo e copia na hora (igual à foto do card) */
+let BKSC=null;
+function bkSnap(cv){if(!cv||typeof renderer==='undefined')return;const sz=new T.Vector2();renderer.getSize(sz);let b=null;
+  try{if(!BKSC){const sc=new T.Scene();sc.background=new T.Color(0x1f3152);sc.add(new T.HemisphereLight(0xffffff,0x3a4a66,1.5));const dl=new T.DirectionalLight(0xfff2dd,2.4);dl.position.set(4,6,3);sc.add(dl);const fl=new T.DirectionalLight(0x9fc4ff,0.9);fl.position.set(-3,2,-4);sc.add(fl);
+      const fl2=new T.Mesh(new T.CircleGeometry(1.25,40),new T.MeshBasicMaterial({color:0x14223b}));fl2.rotation.x=-Math.PI/2;sc.add(fl2);BKSC={sc,cam:new T.PerspectiveCamera(26,cv.width/cv.height,0.1,40)};}
+    const {sc,cam}=BKSC;const ud=heroBike.userData;heroBike.userData={};try{b=heroBike.clone();}finally{heroBike.userData=ud;}
+    b.visible=true;b.position.set(0,0,0);b.rotation.set(0,-0.62,0);b.scale.setScalar(1);sc.add(b);
+    cam.position.set(3.05,1.62,0.62);cam.lookAt(0,0.64,0.02);
+    const pr=renderer.getPixelRatio(),ch=canvas.height,w=cv.width,h=cv.height;
+    renderer.setViewport(0,0,w/pr,h/pr);renderer.setScissor(0,0,w/pr,h/pr);renderer.setScissorTest(true);renderer.render(sc,cam);
+    cv.getContext('2d').drawImage(canvas,0,ch-h,w,h,0,0,w,h);}
+  catch(e){}
+  finally{if(b&&BKSC)BKSC.sc.remove(b);try{renderer.setScissorTest(false);renderer.setViewport(0,0,sz.x,sz.y);renderer.render(scene,camera);}catch(e){}}}
+function openGarage(g){g.classList.add('gar');const st=document.createElement('div');st.className='bkwrap';st.innerHTML=bkStatsHtml();g.appendChild(st);
+  for(const [sl,snm] of BKSLOTS){const cur=bkGet(sl);
+    for(const it of BKP){if(it.slot!==sl)continue;const c=document.createElement('div');c.className='shc bkc'+(cur===it.id?' cur':'');
+      const sw=document.createElement('div');sw.className='sw ic bki';sw.innerHTML=bkIcon(sl,it.id);
+      const nm=document.createElement('b');nm.textContent=it.name;
+      const ds=document.createElement('span');ds.className='bkd';const gd=document.createElement('em');gd.className='bkg';gd.textContent=(it.bad?'+ ':'')+it.good;ds.appendChild(gd);
+      if(it.bad){const bd=document.createElement('em');bd.className='bkb';bd.textContent='− '+it.bad;ds.appendChild(bd);}
+      const bt=document.createElement('button');bt.className='tog';
+      if(!bkOwned(it.id)){bt.textContent='Comprar · '+it.price;bt.disabled=save.coins<it.price;bt.onclick=()=>{if(save.coins<it.price)return;save.coins-=it.price;save.own[it.id]=1;medal('shop');(save.bk||(save.bk={}))[sl]=it.id;persist();bkApply();sfx.coin();openShop();};}
+      else{const on=cur===it.id;bt.textContent=on?'Usando':'Usar';bt.classList.toggle('on',on);bt.onclick=()=>{(save.bk||(save.bk={}))[sl]=it.id;persist();bkApply();openShop();};}
+      c.append(sw,nm,ds,bt);g.appendChild(c);}}
+  bkSnap(st.querySelector('canvas'));}
+bkApply();
 const MEDALS=[
   ['entrega','Entregador','Fazer uma entrega da MaxBike'],['entrega10','Entregador de ouro','Fazer 10 entregas da MaxBike'],['turno','Turno MaxBike','Fechar um turno de 5 entregas'],['turno5','Entregador relâmpago','Turno perfeito: 5 entregas no prazo'],
   ['top1','Número 1','Ficar em 1º lugar num ranking online'],
