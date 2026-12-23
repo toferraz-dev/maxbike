@@ -295,7 +295,8 @@ button.chip{border-color:#f2c230;justify-self:start;max-width:100%}
 /* Loja */
 #root.short .card .shgrid{gap:6px}
 #root.short .card .shgrid.many{grid-template-columns:repeat(5,minmax(0,1fr))}
-.shgrid.gar{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:7px}
+.card.fitscroll{overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.shgrid.gar{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:7px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .shgrid.gar .bkwrap{grid-row:1/span 3;grid-column:1;display:flex}
 .bkst{flex:1;border-radius:14px;background:linear-gradient(180deg,#3a5078,#28385a);box-shadow:0 3px 0 #121a2c;padding:8px 10px;display:flex;flex-direction:column;gap:6px;text-align:left}
 .bkh{font-family:'Lilita One',sans-serif;color:#ffd25a;font-size:18px;font-weight:400}
@@ -612,7 +613,7 @@ window.MBCard={W:W,H:H,draw:draw,
 </script>
 <script>
 /*GAME*/
-var APPV='3d-2026.12.22b';
+var APPV='3d-2026.12.23a';
 (function(){
 'use strict';
 if(!window.THREE){window.__mbErr='A biblioteca 3D não carregou. Confira a internet e recarregue.';}
@@ -3278,14 +3279,14 @@ adopt2d();setTimeout(()=>{try{applyWear();}catch(e){}},0);
    Na Corrida (a única corrida de bike com ranking) as combinações ficam com o tempo parecido com o da bike original (testado com robô, no seco e na chuva). */
 const BKP=[
   {id:'pn_def',slot:'pn',name:'Pneu original',price:0,good:'Equilibrado',bad:''},
-  {id:'pn_trilha',slot:'pn',name:'Pneu de trilha',price:45,good:'Agarra na chuva',bad:'Arranca mais devagar'},
+  {id:'pn_trilha',slot:'pn',name:'Pneu de trilha',price:45,good:'Agarra na chuva',bad:'Arranca devagar'},
   {id:'pn_liso',slot:'pn',name:'Pneu liso',price:45,good:'Arranca rápido',bad:'Escorrega na chuva'},
   {id:'gd_def',slot:'gd',name:'Guidão original',price:0,good:'Equilibrado',bad:''},
-  {id:'gd_bmx',slot:'gd',name:'Guidão BMX',price:55,good:'Manobras mais rápidas',bad:'Curva mais aberta'},
-  {id:'gd_corr',slot:'gd',name:'Guidão de corrida',price:55,good:'Curva fechada',bad:'Perde força na curva'},
+  {id:'gd_bmx',slot:'gd',name:'Guidão BMX',price:55,good:'Manobra rápido',bad:'Curva aberta'},
+  {id:'gd_corr',slot:'gd',name:'Guidão de corrida',price:55,good:'Curva fechada',bad:'Freia na curva'},
   {id:'mc_def',slot:'mc',name:'Marcha original',price:0,good:'Equilibrada',bad:''},
-  {id:'mc_leve',slot:'mc',name:'Marcha leve',price:65,good:'Arranca muito rápido',bad:'Menos velocidade na reta'},
-  {id:'mc_pes',slot:'mc',name:'Marcha pesada',price:65,good:'Mais velocidade na reta',bad:'Demora pra embalar'}];
+  {id:'mc_leve',slot:'mc',name:'Marcha leve',price:65,good:'Arranca forte',bad:'Menos velocidade'},
+  {id:'mc_pes',slot:'mc',name:'Marcha pesada',price:65,good:'Mais velocidade',bad:'Demora a embalar'}];
 /* fatores: top = velocidade máxima, acc = arranque, turn = curva, grip = segura na chuva, trick = duração da manobra, cl = perde velocidade virando forte, boost = duração do turbo */
 const BKF={pn_def:{},pn_trilha:{acc:0.88,grip:1.7,turn:1.03},pn_liso:{acc:1.12,grip:0.55,top:0.985},
   gd_def:{},gd_bmx:{trick:0.8,turn:0.9},gd_corr:{turn:1.22,cl:0.14},
@@ -3340,7 +3341,7 @@ function bkIcon(sl,id){const st='fill="none" stroke="#fff" stroke-width="2" stro
   return '<svg viewBox="0 0 24 24" '+st+'><circle cx="12" cy="12" r="'+(id==='mc_leve'?4.5:id==='mc_pes'?8.5:6.5)+'"/><circle cx="12" cy="12" r="1.6"/>'+(id==='mc_leve'?'<circle cx="12" cy="12" r="7.5" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="12" r="10" stroke-dasharray="1.6 1.6"/>':'<circle cx="12" cy="12" r="'+(id==='mc_pes'?10.4:8.4)+'" stroke-dasharray="1.6 1.6"/>')+'</svg>';}
 function bkStatsHtml(){const f=BK;let h='<div class="bkst"><b class="bkh">Sua bike</b><canvas class="bkcv" width="320" height="150"></canvas>';
   for(const [nm,k,fn] of BKSTAT){const v=Math.max(8,Math.min(96,fn(f)));h+='<div class="bkr"><span>'+nm+'</span><i><em style="width:'+v.toFixed(0)+'%"></em><u></u></i></div>';}
-  return h+'<small>A risca branca é a bike original. As peças foram ajustadas para não dar vantagem na Corrida do ranking.</small></div>';}
+  return h+'<small>Risca branca: bike original. Nenhuma peça dá vantagem no ranking.</small></div>';}
 /* foto da bike montada: desenha num canto do canvas do jogo e copia na hora (igual à foto do card) */
 let BKSC=null;
 function bkSnap(cv){if(!cv||typeof renderer==='undefined')return;const sz=new T.Vector2();renderer.getSize(sz);let b=null;
@@ -3448,8 +3449,8 @@ let vpLast='';
 let fitQ=false;
 function fitSoon(){if(fitQ)return;fitQ=true;requestAnimationFrame(()=>{fitQ=false;fitScreens();});}
 function fitScreens(){for(const sc of document.querySelectorAll('.screen')){if(sc.style.display!=='flex')continue;const cd=sc.querySelector(':scope>.card');if(!cd)continue;
-  cd.style.zoom='';const cs=getComputedStyle(sc);const aw=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=sc.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const k=Math.min(1,ah/Math.max(1,cd.offsetHeight),aw/Math.max(1,cd.offsetWidth));if(k<0.995)cd.style.zoom=Math.max(0.55,k-0.01).toFixed(3);}}
+  cd.style.zoom='';cd.style.maxHeight='';cd.classList.remove('fitscroll');const cs=getComputedStyle(sc);const aw=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=sc.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const k=Math.min(1,ah/Math.max(1,cd.offsetHeight),aw/Math.max(1,cd.offsetWidth));if(k<0.995)cd.style.zoom=Math.max(0.55,k-0.01).toFixed(3);if(k<0.56){cd.classList.add('fitscroll');cd.style.maxHeight=Math.floor(ah/0.55-2)+'px';}}}
 try{new MutationObserver(fitSoon).observe(rootEl,{childList:true,subtree:true,characterData:true});}catch(e){}
 document.addEventListener('toggle',fitSoon,true);
 {const hw=document.querySelector('.howd');if(hw){const hv=hw.querySelector('.how');if(hv)hv.addEventListener('click',()=>{if(rootEl.classList.contains('short'))hw.open=false;});}}
